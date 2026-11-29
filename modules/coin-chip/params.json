@@ -696,17 +696,6 @@
       "group": "Borders and edge"
     },
     {
-      "name": "rimHeight",
-      "label": "Rim relief",
-      "type": "number",
-      "default": 0.3,
-      "min": 0,
-      "max": 1,
-      "step": 0.1,
-      "unit": "mm",
-      "group": "Borders and edge"
-    },
-    {
       "name": "edgeStripe",
       "label": "Poker edge stripes",
       "type": "enum",
@@ -952,14 +941,6 @@
       "unit": "mm",
       "group": "Colors and print",
       "description": "0 for AMS/MMU multicolor printing. Add clearance only when printing inlays separately."
-    },
-    {
-      "name": "explode",
-      "label": "Exploded arrangement preview",
-      "type": "boolean",
-      "default": false,
-      "group": "Colors and print",
-      "description": "Separate the components visually into color groups, for inspection; export in the assembled position for the normal printing preset."
     }
   ]
 }
