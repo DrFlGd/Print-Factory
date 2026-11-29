@@ -102,7 +102,7 @@ export async function faceInk(
       catch (err) { notes.push({ level: 'warning', message: 'Side ' + face.toUpperCase() + ': could not parse SVG: ' + String(err) }); }
     } else if (p.source === 'symbol' || mixed) {
       if (p.symbol === COIN_THUMB_ID) {
-        graphic.push(...svgRegions(ctx, coinThumbSvg, p.artColor));
+        graphic.push(...svgRegions(ctx, coinThumbSvg, p.artColor).map(g => ({ ...g, name: g.name.replace('SVG vector', 'icon') })));
       } else {
         const shapes = await symbolShapes(p.symbol, 100, ctx.inputs);
         graphic.push(...shapes.map((sh, i) => ({
