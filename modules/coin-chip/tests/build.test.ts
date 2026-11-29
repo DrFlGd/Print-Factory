@@ -29,7 +29,7 @@ describe('Coins & Poker Chips', () => {
     expect(r.parts.find(p => p.name === 'Coin core')).toBeDefined();
     expect(r.parts.some(p => p.name.startsWith('Front lettering'))).toBe(true);
     expect(r.parts.some(p => p.name.startsWith('Back icon'))).toBe(true);
-    expect(r.parts.some(p => p.name === 'Edge stripes')).toBe(true);
+    expect(r.parts.some(p => /barrel row/.test(p.name))).toBe(true);
     expect(new Set(r.parts.map(p => p.color.join(','))).size).toBeGreaterThanOrEqual(2);
     expect(r.parts.every(p => p.group === 'coin')).toBe(true);
     const b = partBounds(r.parts);
@@ -85,6 +85,52 @@ describe('Coins & Poker Chips', () => {
     expect(r.parts.some(x => x.group === 'back-half')).toBe(true);
     expect(r.parts.some(x => x.group === 'connector')).toBe(true);
     expect(r.diagnostics?.filter(d => d.level === 'error')).toEqual([]);
+  }, 60000);
+
+  it('includes all eight reference-derived casino styles', () => {
+    expect(presets.map(p => p.id)).toEqual(expect.arrayContaining([
+      'classic-six', 'classic-eight', 'suit-ring', 'dice-ring',
+      'blank-tournament', 'denomination-ring', 'apache-spot', 'minimal-clay',
+    ]));
+  });
+
+  it('can independently adjust face spot count, corner size and dash count', async () => {
+    const baseChip = await run({ barrelPattern: 'none', spotCount: 6, innerDashCount: 0,
+      innerRingStyle: 'none', rimSymbolType: 'none', border: 'none', aText: '', bSource: 'text', bText: '' });
+    const spots = await run({ barrelPattern: 'none', spotCount: 8, spotCornerRadius: 1.5,
+      innerDashCount: 16, innerRingStyle: 'dashed', rimSymbolType: 'none', border: 'none', aText: '', bSource: 'text', bText: '' });
+    const count = (r: typeof baseChip) => r.parts.reduce((n, part) => n + part.indices.length, 0);
+    expect(count(spots)).toBeGreaterThan(count(baseChip));
+    expect(spots.parts.some(p => p.name.includes('segmented inner ring'))).toBe(true);
+    expect(spots.diagnostics?.filter(d => d.level === 'error')).toEqual([]);
+  }, 60000);
+
+  it('creates a high-contrast suit ring and a pip dice ring as removable multicolor bodies', async () => {
+    const front = await run({ aText: '', bSource: 'text', bText: '', rimSymbolType: 'suits',
+      rimSymbolCount: 4, border: 'none', barrelPattern: 'none' });
+    const dice = await run({ aText: '', bSource: 'text', bText: '', rimSymbolType: 'dice',
+      rimSymbolCount: 6, border: 'none', barrelPattern: 'none' });
+    expect(front.parts.some(p => p.name.includes('repeated suits motifs'))).toBe(true);
+    expect(dice.parts.some(p => p.name.includes('repeated dice motifs'))).toBe(true);
+    expect(front.diagnostics?.filter(d => d.level === 'error')).toEqual([]);
+    expect(dice.diagnostics?.filter(d => d.level === 'error')).toEqual([]);
+  }, 60000);
+
+  it('supports Apache-style staggered barrel patches with a second filament color', async () => {
+    const r = await run({ aSource: 'text', aText: '', bSource: 'text', bText: '',
+      barrelPattern: 'apache', barrelPatternHeight: 2.8, barrelSegmentCount: 12,
+      barrelPatternColor: [250, 250, 250], barrelAltColor: [211, 52, 67] });
+    expect(r.parts.some(p => p.name.includes('barrel row'))).toBe(true);
+    expect(r.parts.some(p => p.name.includes('barrel alternate row'))).toBe(true);
+    expect(r.parts.some(p => p.color.join(',') === '211,52,67')).toBe(true);
+  }, 60000);
+
+  it('retains barrel patterns on both separately printable halves', async () => {
+    const r = await run({ separateFaces: true, barrelPattern: 'segmented',
+      barrelSegmentCount: 8, aSource: 'text', aText: '', bSource: 'text', bText: '' });
+    expect(r.parts.some(p => p.group === 'front-half' && p.name.includes('barrel'))).toBe(true);
+    expect(r.parts.some(p => p.group === 'back-half' && p.name.includes('barrel'))).toBe(true);
+    expect(r.parts.some(p => p.group === 'connector')).toBe(true);
   }, 60000);
 
   it('builds engraved and raised styles as well as flush inlay', async () => {
