@@ -25,7 +25,7 @@ function distinctColors(ctx: Ctx, details: { section: CrossSection; color: RGB; 
     if (!clean.isEmpty()) result.unshift({ ...item, section: clean });
     covered = covered.add(item.section);
   }
-  return mergeRegions(ctx, result);
+  return mergeRegions(ctx, [...result].reverse());
 }
 
 function shapeFace(ctx: Ctx, p: Params, height: number): Manifold {
