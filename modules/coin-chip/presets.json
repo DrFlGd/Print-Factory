@@ -1,0 +1,217 @@
+[
+  {
+    "id": "all-in",
+    "name": "Are you all in?",
+    "description": "Classic poker chip with the question on the front and a thumbs-up on the reverse.",
+    "values": {}
+  },
+  {
+    "id": "challenge",
+    "name": "Challenge coin",
+    "description": "Gold-edged presentation coin with a star and honor/service engraving.",
+    "values": {
+      "style": "challenge",
+      "diameter": 50,
+      "thickness": 4.2,
+      "profile": "rounded",
+      "border": "laurel",
+      "aSource": "mixed",
+      "aText": "EXCELLENCE",
+      "aSymbol": "tabler:star",
+      "bSource": "mixed",
+      "bText": "HONOR\nSERVICE",
+      "bSymbol": "tabler:shield-check",
+      "bodyColor": [
+        33,
+        43,
+        63
+      ],
+      "rimColor": [
+        209,
+        170,
+        72
+      ],
+      "aTextColor": [
+        241,
+        202,
+        98
+      ],
+      "bTextColor": [
+        241,
+        202,
+        98
+      ]
+    }
+  },
+  {
+    "id": "heads-tails",
+    "name": "Heads or tails",
+    "description": "Two-sided decision coin with big, legible choices.",
+    "values": {
+      "style": "decision",
+      "diameter": 35,
+      "border": "single",
+      "edgeStripe": "none",
+      "aSource": "text",
+      "aText": "HEADS",
+      "bSource": "text",
+      "bText": "TAILS",
+      "aTextColor": [
+        231,
+        188,
+        77
+      ],
+      "bTextColor": [
+        231,
+        188,
+        77
+      ]
+    }
+  },
+  {
+    "id": "yes-no",
+    "name": "Yes / no",
+    "description": "Clear, reusable yes-or-no decision token.",
+    "values": {
+      "style": "decision",
+      "diameter": 34,
+      "border": "single",
+      "edgeStripe": "none",
+      "aSource": "text",
+      "aText": "YES",
+      "bSource": "text",
+      "bText": "NO",
+      "aTextColor": [
+        37,
+        158,
+        107
+      ],
+      "bTextColor": [
+        213,
+        49,
+        61
+      ]
+    }
+  },
+  {
+    "id": "thumbs",
+    "name": "Thumbs up / down",
+    "description": "Two pictograms for quick votes.",
+    "values": {
+      "style": "decision",
+      "border": "single",
+      "edgeStripe": "none",
+      "aSource": "symbol",
+      "aSymbol": "tabler:thumb-up",
+      "bSource": "symbol",
+      "bSymbol": "tabler:thumb-down",
+      "aArtColor": [
+        37,
+        158,
+        107
+      ],
+      "bArtColor": [
+        213,
+        49,
+        61
+      ]
+    }
+  },
+  {
+    "id": "coffee",
+    "name": "Coffee token",
+    "description": "A redeemable coffee voucher for events or cafés.",
+    "values": {
+      "style": "token",
+      "diameter": 38,
+      "border": "double",
+      "edgeStripe": "none",
+      "aSource": "mixed",
+      "aText": "FREE\nCOFFEE",
+      "aSymbol": "tabler:mug",
+      "bSource": "text",
+      "bText": "ONE\nCUP",
+      "bodyColor": [
+        91,
+        54,
+        39
+      ],
+      "rimColor": [
+        214,
+        160,
+        94
+      ],
+      "aTextColor": [
+        249,
+        228,
+        193
+      ]
+    }
+  },
+  {
+    "id": "drink",
+    "name": "Drink ticket",
+    "description": "One-drink reward token, with a gift on the back.",
+    "values": {
+      "style": "token",
+      "diameter": 38,
+      "border": "double",
+      "edgeStripe": "none",
+      "aSource": "text",
+      "aText": "ONE\nDRINK",
+      "bSource": "symbol",
+      "bSymbol": "tabler:mug"
+    }
+  },
+  {
+    "id": "winner",
+    "name": "Winner / try again",
+    "description": "Party or game prize coin.",
+    "values": {
+      "style": "token",
+      "diameter": 38,
+      "border": "stars",
+      "edgeStripe": "none",
+      "aSource": "mixed",
+      "aText": "WINNER",
+      "aSymbol": "tabler:trophy",
+      "bSource": "text",
+      "bText": "TRY\nAGAIN",
+      "bodyColor": [
+        35,
+        64,
+        103
+      ]
+    }
+  },
+  {
+    "id": "flip",
+    "name": "Go for it / wait",
+    "description": "Decision coin for indecisive moments.",
+    "values": {
+      "style": "decision",
+      "diameter": 35,
+      "border": "single",
+      "edgeStripe": "none",
+      "aSource": "text",
+      "aText": "GO FOR\nIT",
+      "bSource": "text",
+      "bText": "WAIT"
+    }
+  },
+  {
+    "id": "two-halves",
+    "name": "Print separately — sample coin",
+    "description": "Two face-up printable halves with a locating socket and boss.",
+    "values": {
+      "separateFaces": true,
+      "aSource": "text",
+      "aText": "HELLO",
+      "bSource": "symbol",
+      "bSymbol": "tabler:heart",
+      "surface": "inlay",
+      "border": "single",
+      "edgeStripe": "none"
+    }
+  }
+]
