@@ -102,7 +102,7 @@
       "border": "single",
       "edgeStripe": "none",
       "aSource": "symbol",
-      "aSymbol": "tabler:thumb-up",
+      "aSymbol": "coin:thumb-up",
       "bSource": "symbol",
       "bSymbol": "tabler:thumb-down",
       "aArtColor": [
