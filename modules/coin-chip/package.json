@@ -1,0 +1,17 @@
+{
+  "name": "@pf/module-coin-chip",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "dependencies": {
+    "@pf/core": "workspace:*",
+    "@pf/engine-manifold": "workspace:*",
+    "@pf/shapes": "workspace:*",
+    "@pf/text": "workspace:*",
+    "@pf/symbols": "workspace:*",
+    "@pf/shell": "workspace:*"
+  }
+}

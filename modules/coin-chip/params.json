@@ -1,0 +1,946 @@
+{
+  "groups": [
+    "Coin / chip",
+    "Side A (front)",
+    "Side B (back)",
+    "Borders and edge",
+    "Colors and print"
+  ],
+  "parameters": [
+    {
+      "name": "style",
+      "label": "Product style",
+      "type": "enum",
+      "default": "poker",
+      "group": "Coin / chip",
+      "options": [
+        {
+          "value": "poker",
+          "label": "Poker chip"
+        },
+        {
+          "value": "challenge",
+          "label": "Challenge coin"
+        },
+        {
+          "value": "decision",
+          "label": "Decision coin"
+        },
+        {
+          "value": "token",
+          "label": "Custom token"
+        }
+      ],
+      "widget": "cards"
+    },
+    {
+      "name": "diameter",
+      "label": "Diameter",
+      "type": "number",
+      "default": 40,
+      "min": 24,
+      "max": 90,
+      "step": 1,
+      "unit": "mm",
+      "group": "Coin / chip"
+    },
+    {
+      "name": "thickness",
+      "label": "Thickness",
+      "type": "number",
+      "default": 3.4,
+      "min": 2.4,
+      "max": 8,
+      "step": 0.2,
+      "unit": "mm",
+      "group": "Coin / chip"
+    },
+    {
+      "name": "profile",
+      "label": "Edge profile",
+      "type": "enum",
+      "default": "bevel",
+      "group": "Coin / chip",
+      "options": [
+        {
+          "value": "flat",
+          "label": "Flat"
+        },
+        {
+          "value": "bevel",
+          "label": "Chamfered"
+        },
+        {
+          "value": "rounded",
+          "label": "Rounded"
+        }
+      ]
+    },
+    {
+      "name": "surface",
+      "label": "Artwork finish",
+      "type": "enum",
+      "default": "inlay",
+      "group": "Coin / chip",
+      "options": [
+        {
+          "value": "inlay",
+          "label": "Flush multicolor inlay",
+          "description": "Individual color bodies fit into shallow pockets on both faces"
+        },
+        {
+          "value": "emboss",
+          "label": "Raised relief",
+          "description": "Art stands above both faces"
+        },
+        {
+          "value": "engrave",
+          "label": "Engraved",
+          "description": "No color inserts; art cut into the faces"
+        }
+      ],
+      "widget": "cards"
+    },
+    {
+      "name": "artDepth",
+      "label": "Artwork depth",
+      "type": "number",
+      "default": 0.7,
+      "min": 0.3,
+      "max": 1.6,
+      "step": 0.1,
+      "unit": "mm",
+      "group": "Coin / chip"
+    },
+    {
+      "name": "safeMargin",
+      "label": "Inside rim margin",
+      "type": "number",
+      "default": 2.2,
+      "min": 1,
+      "max": 7,
+      "step": 0.2,
+      "unit": "mm",
+      "group": "Coin / chip"
+    },
+    {
+      "name": "separateFaces",
+      "label": "Separate two printable halves",
+      "type": "boolean",
+      "default": false,
+      "group": "Coin / chip",
+      "description": "For easy single-sided printing. Two halves align with a centering boss/socket and glue together; unlike the assembled one-piece coin, both designs print face up."
+    },
+    {
+      "name": "joinClearance",
+      "label": "Half alignment clearance",
+      "type": "number",
+      "default": 0.2,
+      "min": 0.1,
+      "max": 0.6,
+      "step": 0.05,
+      "unit": "mm",
+      "group": "Coin / chip",
+      "showIf": "separateFaces"
+    },
+    {
+      "name": "aSource",
+      "label": "Artwork source",
+      "type": "enum",
+      "default": "text",
+      "group": "Side A (front)",
+      "options": [
+        {
+          "value": "text",
+          "label": "Text"
+        },
+        {
+          "value": "symbol",
+          "label": "Icon / emoji"
+        },
+        {
+          "value": "svg",
+          "label": "SVG vector"
+        },
+        {
+          "value": "picture",
+          "label": "Picture"
+        },
+        {
+          "value": "mixed",
+          "label": "Text + icon / image"
+        }
+      ],
+      "widget": "cards"
+    },
+    {
+      "name": "aText",
+      "label": "Main text",
+      "type": "string",
+      "default": "ARE YOU\nALL IN?",
+      "group": "Side A (front)",
+      "maxLength": 85,
+      "multiline": true
+    },
+    {
+      "name": "aFont",
+      "label": "Font",
+      "group": "Side A (front)",
+      "type": "font",
+      "default": "montserrat-700",
+      "showIf": "aSource == 'text' || aSource == 'mixed'"
+    },
+    {
+      "name": "aSymbol",
+      "label": "Icon / emoji",
+      "group": "Side A (front)",
+      "type": "symbol",
+      "default": "tabler:star",
+      "optional": true,
+      "showIf": "aSource == 'symbol' || aSource == 'mixed'"
+    },
+    {
+      "name": "aTextScale",
+      "label": "Text size",
+      "type": "number",
+      "default": 100,
+      "min": 40,
+      "max": 140,
+      "step": 5,
+      "unit": "%",
+      "group": "Side A (front)",
+      "showIf": "aSource == 'text' || aSource == 'mixed'"
+    },
+    {
+      "name": "aArtScale",
+      "label": "Artwork size",
+      "type": "number",
+      "default": 100,
+      "min": 25,
+      "max": 130,
+      "step": 5,
+      "unit": "%",
+      "group": "Side A (front)",
+      "showIf": "aSource != 'text'"
+    },
+    {
+      "name": "aOffsetX",
+      "label": "Left / right",
+      "type": "number",
+      "default": 0,
+      "min": -14,
+      "max": 14,
+      "step": 0.5,
+      "unit": "mm",
+      "group": "Side A (front)"
+    },
+    {
+      "name": "aOffsetY",
+      "label": "Up / down",
+      "type": "number",
+      "default": 0,
+      "min": -14,
+      "max": 14,
+      "step": 0.5,
+      "unit": "mm",
+      "group": "Side A (front)"
+    },
+    {
+      "name": "aRotation",
+      "label": "Rotation",
+      "type": "number",
+      "default": 0,
+      "min": -180,
+      "max": 180,
+      "step": 5,
+      "unit": "deg",
+      "group": "Side A (front)"
+    },
+    {
+      "name": "aMirror",
+      "label": "Mirror horizontally",
+      "type": "boolean",
+      "default": false,
+      "group": "Side A (front)"
+    },
+    {
+      "name": "aTextColor",
+      "label": "Text filament",
+      "type": "color",
+      "default": [
+        245,
+        245,
+        245
+      ],
+      "group": "Side A (front)",
+      "palette": [
+        [
+          245,
+          245,
+          245
+        ],
+        [
+          22,
+          27,
+          38
+        ],
+        [
+          227,
+          181,
+          72
+        ],
+        [
+          213,
+          49,
+          61
+        ],
+        [
+          35,
+          104,
+          186
+        ],
+        [
+          37,
+          158,
+          107
+        ],
+        [
+          248,
+          139,
+          48
+        ],
+        [
+          165,
+          83,
+          195
+        ],
+        [
+          184,
+          188,
+          194
+        ],
+        [
+          138,
+          90,
+          54
+        ]
+      ]
+    },
+    {
+      "name": "aArtColor",
+      "label": "Image / icon filament",
+      "type": "color",
+      "default": [
+        234,
+        187,
+        71
+      ],
+      "group": "Side A (front)",
+      "palette": [
+        [
+          245,
+          245,
+          245
+        ],
+        [
+          22,
+          27,
+          38
+        ],
+        [
+          227,
+          181,
+          72
+        ],
+        [
+          213,
+          49,
+          61
+        ],
+        [
+          35,
+          104,
+          186
+        ],
+        [
+          37,
+          158,
+          107
+        ],
+        [
+          248,
+          139,
+          48
+        ],
+        [
+          165,
+          83,
+          195
+        ],
+        [
+          184,
+          188,
+          194
+        ],
+        [
+          138,
+          90,
+          54
+        ]
+      ]
+    },
+    {
+      "name": "aNativeColors",
+      "label": "Keep traced image colors",
+      "type": "boolean",
+      "default": true,
+      "group": "Side A (front)",
+      "showIf": "aSource == 'picture' || aSource == 'mixed'"
+    },
+    {
+      "name": "bSource",
+      "label": "Artwork source",
+      "type": "enum",
+      "default": "symbol",
+      "group": "Side B (back)",
+      "options": [
+        {
+          "value": "text",
+          "label": "Text"
+        },
+        {
+          "value": "symbol",
+          "label": "Icon / emoji"
+        },
+        {
+          "value": "svg",
+          "label": "SVG vector"
+        },
+        {
+          "value": "picture",
+          "label": "Picture"
+        },
+        {
+          "value": "mixed",
+          "label": "Text + icon / image"
+        }
+      ],
+      "widget": "cards"
+    },
+    {
+      "name": "bText",
+      "label": "Main text",
+      "type": "string",
+      "default": "",
+      "group": "Side B (back)",
+      "maxLength": 85,
+      "multiline": true
+    },
+    {
+      "name": "bFont",
+      "label": "Font",
+      "group": "Side B (back)",
+      "type": "font",
+      "default": "montserrat-700",
+      "showIf": "bSource == 'text' || bSource == 'mixed'"
+    },
+    {
+      "name": "bSymbol",
+      "label": "Icon / emoji",
+      "group": "Side B (back)",
+      "type": "symbol",
+      "default": "tabler:thumb-up",
+      "optional": true,
+      "showIf": "bSource == 'symbol' || bSource == 'mixed'"
+    },
+    {
+      "name": "bTextScale",
+      "label": "Text size",
+      "type": "number",
+      "default": 100,
+      "min": 40,
+      "max": 140,
+      "step": 5,
+      "unit": "%",
+      "group": "Side B (back)",
+      "showIf": "bSource == 'text' || bSource == 'mixed'"
+    },
+    {
+      "name": "bArtScale",
+      "label": "Artwork size",
+      "type": "number",
+      "default": 100,
+      "min": 25,
+      "max": 130,
+      "step": 5,
+      "unit": "%",
+      "group": "Side B (back)",
+      "showIf": "bSource != 'text'"
+    },
+    {
+      "name": "bOffsetX",
+      "label": "Left / right",
+      "type": "number",
+      "default": 0,
+      "min": -14,
+      "max": 14,
+      "step": 0.5,
+      "unit": "mm",
+      "group": "Side B (back)"
+    },
+    {
+      "name": "bOffsetY",
+      "label": "Up / down",
+      "type": "number",
+      "default": 0,
+      "min": -14,
+      "max": 14,
+      "step": 0.5,
+      "unit": "mm",
+      "group": "Side B (back)"
+    },
+    {
+      "name": "bRotation",
+      "label": "Rotation",
+      "type": "number",
+      "default": 0,
+      "min": -180,
+      "max": 180,
+      "step": 5,
+      "unit": "deg",
+      "group": "Side B (back)"
+    },
+    {
+      "name": "bMirror",
+      "label": "Mirror horizontally",
+      "type": "boolean",
+      "default": false,
+      "group": "Side B (back)"
+    },
+    {
+      "name": "bTextColor",
+      "label": "Text filament",
+      "type": "color",
+      "default": [
+        234,
+        187,
+        71
+      ],
+      "group": "Side B (back)",
+      "palette": [
+        [
+          245,
+          245,
+          245
+        ],
+        [
+          22,
+          27,
+          38
+        ],
+        [
+          227,
+          181,
+          72
+        ],
+        [
+          213,
+          49,
+          61
+        ],
+        [
+          35,
+          104,
+          186
+        ],
+        [
+          37,
+          158,
+          107
+        ],
+        [
+          248,
+          139,
+          48
+        ],
+        [
+          165,
+          83,
+          195
+        ],
+        [
+          184,
+          188,
+          194
+        ],
+        [
+          138,
+          90,
+          54
+        ]
+      ]
+    },
+    {
+      "name": "bArtColor",
+      "label": "Image / icon filament",
+      "type": "color",
+      "default": [
+        234,
+        187,
+        71
+      ],
+      "group": "Side B (back)",
+      "palette": [
+        [
+          245,
+          245,
+          245
+        ],
+        [
+          22,
+          27,
+          38
+        ],
+        [
+          227,
+          181,
+          72
+        ],
+        [
+          213,
+          49,
+          61
+        ],
+        [
+          35,
+          104,
+          186
+        ],
+        [
+          37,
+          158,
+          107
+        ],
+        [
+          248,
+          139,
+          48
+        ],
+        [
+          165,
+          83,
+          195
+        ],
+        [
+          184,
+          188,
+          194
+        ],
+        [
+          138,
+          90,
+          54
+        ]
+      ]
+    },
+    {
+      "name": "bNativeColors",
+      "label": "Keep traced image colors",
+      "type": "boolean",
+      "default": true,
+      "group": "Side B (back)",
+      "showIf": "bSource == 'picture' || bSource == 'mixed'"
+    },
+    {
+      "name": "border",
+      "label": "Decorative border",
+      "type": "enum",
+      "default": "double",
+      "group": "Borders and edge",
+      "options": [
+        {
+          "value": "none",
+          "label": "None"
+        },
+        {
+          "value": "single",
+          "label": "Single ring"
+        },
+        {
+          "value": "double",
+          "label": "Double ring"
+        },
+        {
+          "value": "rope",
+          "label": "Rope pattern"
+        },
+        {
+          "value": "stars",
+          "label": "Star studs"
+        },
+        {
+          "value": "laurel",
+          "label": "Laurel crest"
+        }
+      ]
+    },
+    {
+      "name": "rimWidth",
+      "label": "Rim width",
+      "type": "number",
+      "default": 3.5,
+      "min": 1,
+      "max": 8,
+      "step": 0.25,
+      "unit": "mm",
+      "group": "Borders and edge"
+    },
+    {
+      "name": "edgeStripe",
+      "label": "Poker edge stripes",
+      "type": "enum",
+      "default": "segments",
+      "group": "Borders and edge",
+      "options": [
+        {
+          "value": "none",
+          "label": "None"
+        },
+        {
+          "value": "segments",
+          "label": "Classic edge stripes"
+        },
+        {
+          "value": "thin",
+          "label": "Thin pinstripes"
+        }
+      ],
+      "showIf": "style == 'poker'"
+    },
+    {
+      "name": "stripeCount",
+      "label": "Stripe count",
+      "type": "number",
+      "default": 8,
+      "min": 4,
+      "max": 16,
+      "step": 1,
+      "unit": "",
+      "group": "Borders and edge",
+      "showIf": "style == 'poker' && edgeStripe != 'none'"
+    },
+    {
+      "name": "stripeWidth",
+      "label": "Stripe width",
+      "type": "number",
+      "default": 3.2,
+      "min": 1,
+      "max": 7,
+      "step": 0.25,
+      "unit": "mm",
+      "group": "Borders and edge",
+      "showIf": "style == 'poker' && edgeStripe != 'none'"
+    },
+    {
+      "name": "bodyColor",
+      "label": "Main body",
+      "type": "color",
+      "default": [
+        22,
+        27,
+        38
+      ],
+      "group": "Colors and print",
+      "palette": [
+        [
+          245,
+          245,
+          245
+        ],
+        [
+          22,
+          27,
+          38
+        ],
+        [
+          227,
+          181,
+          72
+        ],
+        [
+          213,
+          49,
+          61
+        ],
+        [
+          35,
+          104,
+          186
+        ],
+        [
+          37,
+          158,
+          107
+        ],
+        [
+          248,
+          139,
+          48
+        ],
+        [
+          165,
+          83,
+          195
+        ],
+        [
+          184,
+          188,
+          194
+        ],
+        [
+          138,
+          90,
+          54
+        ]
+      ]
+    },
+    {
+      "name": "rimColor",
+      "label": "Rim filament",
+      "type": "color",
+      "default": [
+        234,
+        187,
+        71
+      ],
+      "group": "Colors and print",
+      "palette": [
+        [
+          245,
+          245,
+          245
+        ],
+        [
+          22,
+          27,
+          38
+        ],
+        [
+          227,
+          181,
+          72
+        ],
+        [
+          213,
+          49,
+          61
+        ],
+        [
+          35,
+          104,
+          186
+        ],
+        [
+          37,
+          158,
+          107
+        ],
+        [
+          248,
+          139,
+          48
+        ],
+        [
+          165,
+          83,
+          195
+        ],
+        [
+          184,
+          188,
+          194
+        ],
+        [
+          138,
+          90,
+          54
+        ]
+      ]
+    },
+    {
+      "name": "stripeColor",
+      "label": "Edge stripe filament",
+      "type": "color",
+      "default": [
+        245,
+        245,
+        245
+      ],
+      "group": "Colors and print",
+      "palette": [
+        [
+          245,
+          245,
+          245
+        ],
+        [
+          22,
+          27,
+          38
+        ],
+        [
+          227,
+          181,
+          72
+        ],
+        [
+          213,
+          49,
+          61
+        ],
+        [
+          35,
+          104,
+          186
+        ],
+        [
+          37,
+          158,
+          107
+        ],
+        [
+          248,
+          139,
+          48
+        ],
+        [
+          165,
+          83,
+          195
+        ],
+        [
+          184,
+          188,
+          194
+        ],
+        [
+          138,
+          90,
+          54
+        ]
+      ]
+    },
+    {
+      "name": "insertClearance",
+      "label": "Optional loose-insert clearance",
+      "type": "number",
+      "default": 0,
+      "min": 0,
+      "max": 0.25,
+      "step": 0.05,
+      "unit": "mm",
+      "group": "Colors and print",
+      "description": "0 for AMS/MMU multicolor printing. Add clearance only when printing inlays separately."
+    }
+  ]
+}
