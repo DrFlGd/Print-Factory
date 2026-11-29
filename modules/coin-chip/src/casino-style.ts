@@ -146,10 +146,15 @@ function cSpot(ctx: Ctx, radius: number, x: number, y: number) {
 
 /** Flat arc patches carved into the *cylindrical* side, arranged by height. */
 export function barrelDecorations(ctx: Ctx, p: Params, totalThickness: number, zOrigin = 0): BarrelDetail[] {
+  // Old projects used edgeStripe/stripeCount/stripeWidth/stripeColor and only
+  // placed them on poker chips; preserve that behavior exactly.
+  if (p.barrelPattern === 'legacy' && p.style !== 'poker') return [];
   const pattern = p.barrelPattern === 'legacy' ?
     (p.edgeStripe === 'none' ? 'none' : 'classic') : p.barrelPattern;
   if (pattern === 'none') return [];
   const R = p.diameter / 2;
+  const activeWidth = p.barrelPattern === 'legacy' ? p.stripeWidth * (p.edgeStripe === 'thin' ? .38 : 1) : p.barrelPatternWidth;
+  const activeColor = p.barrelPattern === 'legacy' ? p.stripeColor : p.barrelPatternColor;
   const n = Math.max(4, Math.round(p.barrelPattern === 'legacy' ? p.stripeCount : p.barrelSegmentCount));
   const count = pattern === 'denomination' ? Math.max(4, Math.round(n / 2)) : n;
   const rows = pattern === 'apache' ? 4 : pattern === 'segmented' ? 2 : 1;
@@ -164,7 +169,7 @@ export function barrelDecorations(ctx: Ctx, p: Params, totalThickness: number, z
       const pitch = 2 * Math.PI / count;
       const a = (i + (pattern === 'apache' ? row * .5 : 0)) * pitch + p.barrelPatternOffset * Math.PI / 180;
       const radial = Math.min(.45, (pattern === 'apache' ? p.barrelPatternWidth * .45 :
-        pattern === 'segmented' ? p.barrelPatternWidth * .6 : (p.barrelPattern === 'legacy' ? p.stripeWidth : p.barrelPatternWidth)) / (2 * R));
+        pattern === 'segmented' ? activeWidth * .6 : activeWidth) / (2 * R));
       const span = pattern === 'alternating' ? Math.min(pitch * .46, radial) : Math.min(pitch * .42, radial);
       const pts: number[] = [];
       for (let j = 0; j <= 6; j++) {
@@ -180,7 +185,7 @@ export function barrelDecorations(ctx: Ctx, p: Params, totalThickness: number, z
     const z = baseZ + row * patchHeight;
     const to3d = (sections: CrossSection[]) =>
       ctx.extrude(ctx.CrossSection.union(sections), patchHeight + .012, z - .006);
-    if (aParts.length) parts.push({ solid: to3d(aParts), color: p.barrelPatternColor, name: 'barrel row ' + (row + 1) });
+    if (aParts.length) parts.push({ solid: to3d(aParts), color: activeColor, name: 'barrel row ' + (row + 1) });
     if (bParts.length) parts.push({ solid: to3d(bParts), color: p.barrelAltColor, name: 'barrel alternate row ' + (row + 1) });
   }
   return parts;
