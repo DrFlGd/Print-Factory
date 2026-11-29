@@ -56,7 +56,7 @@ export const modules: ModuleEntry[] = [
     thumbnail: thumb5,
   },
   {
-    manifest: {"id":"coin-chip","name":"Coins & Poker Chips","summary":"Two-sided multicolor poker chips and coins with text, SVGs, pictures, casino spot/ring/barrel designs and four preview modes.","version":"1.1.0","engine":"manifold","process":"3d-print","category":"gifts","tags":["poker chips","coins","challenge coins","heads tails","multicolor","two sided","text","image","vector","inlay","3mf","casino","edge stripes","dice ring","card suits","poker chips preview"],"exports":["3mf","stl","obj","svg","dxf","zip"],"thumbnail":{"preset":"all-in"},"license":"MIT","credits":"Original Print Factory generator using the bundled MIT-licensed Tabler symbols."},
+    manifest: {"id":"coin-chip","name":"Coins & Poker Chips","summary":"Two-sided multicolor poker chips and coins with text, SVGs, pictures, casino spot/ring/barrel designs and four preview modes.","version":"1.2.0","engine":"manifold","process":"3d-print","category":"gifts","tags":["poker chips","coins","challenge coins","heads tails","multicolor","two sided","text","image","vector","inlay","3mf","casino","edge stripes","dice ring","card suits","poker chips preview"],"exports":["3mf","stl","obj","svg","dxf","zip"],"thumbnail":{"preset":"all-in"},"license":"MIT","credits":"Original Print Factory generator using the bundled MIT-licensed Tabler symbols."},
     load: () => import('../../../modules/coin-chip/src/index'),
   },
   {
