@@ -137,7 +137,15 @@ describe('Coins & Poker Chips', () => {
     for (const surface of ['engrave', 'emboss', 'inlay'] as const) {
       const r = await run({ surface, aSource: 'text', aText: 'YES',
         bSource: 'text', bText: 'NO', border: 'none', edgeStripe: 'none' });
-      expect(r.parts.length).toBe(surface === 'engrave' ? 1 : 3);
+      if (surface === 'engrave') {
+        expect(r.parts).toHaveLength(1);
+      } else {
+        // Extra casino spot/ring bodies now have their own filament colors.
+        // Verify both face designs exist, not an obsolete fixed part count.
+        expect(r.parts.length).toBeGreaterThanOrEqual(3);
+        expect(r.parts.some(p => p.name.startsWith('Front lettering'))).toBe(true);
+        expect(r.parts.some(p => p.name.startsWith('Back lettering'))).toBe(true);
+      }
       expect(r.diagnostics?.filter(d => d.level === 'error')).toEqual([]);
     }
   }, 60000);
