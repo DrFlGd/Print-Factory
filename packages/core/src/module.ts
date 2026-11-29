@@ -89,8 +89,12 @@ export interface ModuleUI {
    * which resolves null.
    */
   preview(values: Partial<ParamValues>): Promise<BuildResult | null>;
-  /** A picture of parts from the iso view: a PNG data URL with a clear background. */
-  picture(parts: readonly Part[], opts?: { width?: number; height?: number }): Promise<string>;
+  /** A PNG snapshot of parts from the requested orientation; transparent background. */
+  picture(parts: readonly Part[], opts?: { width?: number; height?: number; view?: 'iso' | 'top' | 'bottom' | 'side' }): Promise<string>;
+  /** Adjust the interactive 3D camera without modifying printable mesh data. */
+  view3d(preset: 'iso' | 'top' | 'bottom' | 'front' | 'side'): void;
+  /** Move the 3D camera around the current model for preview animation only. */
+  orbit3d(phase: number): void;
 }
 
 export interface ModuleDefinition {
