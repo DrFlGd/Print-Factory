@@ -7,6 +7,7 @@ import type { Diagnostic, RGB } from '@pf/core';
 import type { CrossSection } from '@pf/engine-manifold';
 import { parseSvg } from '@pf/shapes';
 import { symbolShapes } from '@pf/symbols';
+import { COIN_THUMB_ID, coinThumbSvg } from './thumb-art';
 import { text as fontText } from '@pf/text';
 import type { Ctx, ColorFace, FaceParams, PreparedArt } from './types';
 
@@ -100,12 +101,16 @@ export async function faceInk(
       try { graphic.push(...svgRegions(ctx, ctx.inputs[face + 'Svg'] as string, p.artColor)); }
       catch (err) { notes.push({ level: 'warning', message: 'Side ' + face.toUpperCase() + ': could not parse SVG: ' + String(err) }); }
     } else if (p.source === 'symbol' || mixed) {
-      const shapes = await symbolShapes(p.symbol, 100, ctx.inputs);
-      graphic.push(...shapes.map((sh, i) => ({
-        section: ctx.cs(sh.contours, sh.fillRule),
-        color: p.artColor, name: 'icon ' + (i + 1),
-      })));
-      if (!shapes.length) notes.push({ level: 'warning', message: 'Side ' + face.toUpperCase() + ': no icon found; select another.' });
+      if (p.symbol === COIN_THUMB_ID) {
+        graphic.push(...svgRegions(ctx, coinThumbSvg, p.artColor));
+      } else {
+        const shapes = await symbolShapes(p.symbol, 100, ctx.inputs);
+        graphic.push(...shapes.map((sh, i) => ({
+          section: ctx.cs(sh.contours, sh.fillRule),
+          color: p.artColor, name: 'icon ' + (i + 1),
+        })));
+        if (!shapes.length) notes.push({ level: 'warning', message: 'Side ' + face.toUpperCase() + ': no icon found; select another.' });
+      }
     } else if (p.source === 'svg') notes.push({ level: 'warning', message: 'Side ' + face.toUpperCase() + ': choose a vector SVG file in the artwork panel.' });
     else if (p.source === 'picture') notes.push({ level: 'warning', message: 'Side ' + face.toUpperCase() + ': choose and trace a picture in the artwork panel.' });
     // Every imported graphic region shares a coordinate system. Compute one bounding
