@@ -1,0 +1,35 @@
+{
+  "id": "coin-chip",
+  "name": "Coins & Poker Chips",
+  "summary": "Custom double-sided multicolor poker chips, challenge coins and decision tokens with text, icons, SVGs and traced pictures on either face.",
+  "version": "1.0.0",
+  "engine": "manifold",
+  "process": "3d-print",
+  "category": "gifts",
+  "tags": [
+    "poker chips",
+    "coins",
+    "challenge coins",
+    "heads tails",
+    "multicolor",
+    "two sided",
+    "text",
+    "image",
+    "vector",
+    "inlay",
+    "3mf"
+  ],
+  "exports": [
+    "3mf",
+    "stl",
+    "obj",
+    "svg",
+    "dxf",
+    "zip"
+  ],
+  "thumbnail": {
+    "preset": "all-in"
+  },
+  "license": "MIT",
+  "credits": "Original Print Factory generator using the bundled MIT-licensed Tabler symbols."
+}
