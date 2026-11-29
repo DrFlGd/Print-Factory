@@ -213,5 +213,368 @@
       "border": "single",
       "edgeStripe": "none"
     }
+  },
+  {
+    "id": "classic-six",
+    "name": "Classic 6 Stripe",
+    "description": "Blue and ivory six-spot casino chip, broken inner white dash ring, open custom center.",
+    "values": {
+      "style": "poker",
+      "diameter": 40,
+      "bodyColor": [
+        36,
+        62,
+        157
+      ],
+      "bandColor": [
+        36,
+        62,
+        157
+      ],
+      "spotCount": 6,
+      "spotLength": 6,
+      "spotWidth": 8,
+      "spotCornerRadius": 1,
+      "spotColor": [
+        249,
+        245,
+        232
+      ],
+      "innerDashCount": 16,
+      "innerDashWidth": 3.5,
+      "innerDashLength": 0.9,
+      "innerDashColor": [
+        249,
+        245,
+        232
+      ],
+      "border": "single",
+      "barrelPattern": "classic",
+      "barrelSegmentCount": 6,
+      "barrelPatternColor": [
+        249,
+        245,
+        232
+      ],
+      "aSource": "text",
+      "aText": "",
+      "bSource": "text",
+      "bText": ""
+    }
+  },
+  {
+    "id": "classic-eight",
+    "name": "Classic 8 Stripe",
+    "description": "Eight narrower white inserts around a red chip with a dashed medallion border.",
+    "values": {
+      "style": "poker",
+      "diameter": 40,
+      "bodyColor": [
+        181,
+        31,
+        44
+      ],
+      "spotCount": 8,
+      "spotLength": 6,
+      "spotWidth": 5.5,
+      "spotCornerRadius": 0.55,
+      "spotColor": [
+        249,
+        245,
+        232
+      ],
+      "innerDashCount": 20,
+      "innerDashColor": [
+        249,
+        245,
+        232
+      ],
+      "border": "double",
+      "rimColor": [
+        249,
+        245,
+        232
+      ],
+      "barrelPattern": "classic",
+      "barrelSegmentCount": 8,
+      "barrelPatternColor": [
+        249,
+        245,
+        232
+      ],
+      "aSource": "text",
+      "aText": "",
+      "bSource": "text",
+      "bText": ""
+    }
+  },
+  {
+    "id": "suit-ring",
+    "name": "Suit Ring",
+    "description": "Red casino style featuring clubs, diamonds, hearts and spades between the six edge spots.",
+    "values": {
+      "bodyColor": [
+        170,
+        31,
+        39
+      ],
+      "spotCount": 6,
+      "spotWidth": 6,
+      "spotLength": 5.2,
+      "rimSymbolType": "suits",
+      "rimSymbolCount": 4,
+      "rimSymbolSize": 3.2,
+      "rimSymbolOffset": 45,
+      "rimSymbolColor": [
+        249,
+        245,
+        232
+      ],
+      "innerDashCount": 14,
+      "innerDashColor": [
+        249,
+        245,
+        232
+      ],
+      "barrelPattern": "classic",
+      "barrelSegmentCount": 6,
+      "barrelPatternColor": [
+        249,
+        245,
+        232
+      ],
+      "aSource": "text",
+      "aText": "",
+      "bSource": "text",
+      "bText": ""
+    }
+  },
+  {
+    "id": "dice-ring",
+    "name": "Dice Ring",
+    "description": "Blue or red casino insert chip with repeated miniature pip dice on the outer field.",
+    "values": {
+      "bodyColor": [
+        28,
+        66,
+        156
+      ],
+      "spotCount": 6,
+      "spotWidth": 5.6,
+      "rimSymbolType": "dice",
+      "rimSymbolCount": 6,
+      "rimSymbolSize": 3.5,
+      "rimSymbolOffset": 30,
+      "rimSymbolColor": [
+        246,
+        246,
+        243
+      ],
+      "spotRotationOffset": 0,
+      "innerDashCount": 18,
+      "barrelPattern": "segmented",
+      "barrelSegmentCount": 6,
+      "barrelPatternColor": [
+        249,
+        245,
+        232
+      ],
+      "aSource": "text",
+      "aText": "",
+      "bSource": "text",
+      "bText": ""
+    }
+  },
+  {
+    "id": "blank-tournament",
+    "name": "Blank Tournament",
+    "description": "High-contrast black and ivory chip, six bold face spots and tidy inner segmented ring, ready for your custom logo.",
+    "values": {
+      "bodyColor": [
+        16,
+        18,
+        23
+      ],
+      "rimColor": [
+        246,
+        242,
+        230
+      ],
+      "spotColor": [
+        246,
+        242,
+        230
+      ],
+      "spotCount": 6,
+      "spotWidth": 8,
+      "spotLength": 6.4,
+      "spotCornerRadius": 0.7,
+      "innerDashCount": 16,
+      "innerDashWidth": 3.6,
+      "innerDashLength": 1.2,
+      "innerDashColor": [
+        246,
+        242,
+        230
+      ],
+      "border": "single",
+      "barrelPattern": "classic",
+      "barrelSegmentCount": 6,
+      "barrelPatternColor": [
+        246,
+        242,
+        230
+      ],
+      "aSource": "text",
+      "aText": "",
+      "bSource": "text",
+      "bText": ""
+    }
+  },
+  {
+    "id": "denomination-ring",
+    "name": "Denomination Ring",
+    "description": "Authentic green $25 chip with a white spot ring and readable denomination printed on both faces.",
+    "values": {
+      "bodyColor": [
+        30,
+        132,
+        86
+      ],
+      "spotCount": 8,
+      "spotColor": [
+        246,
+        245,
+        232
+      ],
+      "spotWidth": 5.5,
+      "innerDashCount": 18,
+      "innerDashColor": [
+        246,
+        245,
+        232
+      ],
+      "centerFieldDiameter": 25,
+      "aSource": "text",
+      "aText": "25",
+      "aTextColor": [
+        246,
+        245,
+        232
+      ],
+      "bSource": "text",
+      "bText": "25",
+      "bTextColor": [
+        246,
+        245,
+        232
+      ],
+      "barrelPattern": "denomination",
+      "barrelSegmentCount": 8,
+      "barrelPatternColor": [
+        246,
+        245,
+        232
+      ]
+    }
+  },
+  {
+    "id": "apache-spot",
+    "name": "Apache Spot",
+    "description": "Multi-row staggered side mosaics, bright two-color barrel patches and alternating face accents.",
+    "values": {
+      "bodyColor": [
+        39,
+        70,
+        143
+      ],
+      "faceBandStyle": "solid",
+      "bandColor": [
+        39,
+        70,
+        143
+      ],
+      "spotCount": 8,
+      "spotWidth": 5,
+      "spotLength": 6,
+      "alternateSpots": true,
+      "spotColor": [
+        243,
+        237,
+        229
+      ],
+      "alternateSpotColor": [
+        232,
+        112,
+        120
+      ],
+      "innerDashCount": 14,
+      "barrelPattern": "apache",
+      "barrelSegmentCount": 22,
+      "barrelPatternWidth": 2.4,
+      "barrelPatternHeight": 3.1,
+      "barrelPatternColor": [
+        244,
+        237,
+        230
+      ],
+      "barrelAltColor": [
+        232,
+        112,
+        120
+      ],
+      "aSource": "text",
+      "aText": "",
+      "bSource": "text",
+      "bText": ""
+    }
+  },
+  {
+    "id": "minimal-clay",
+    "name": "Minimal Clay Style",
+    "description": "Understated classic casino chip with a quiet solid inlay ring and four simple edge markers.",
+    "values": {
+      "style": "poker",
+      "diameter": 40,
+      "profile": "rounded",
+      "bodyColor": [
+        46,
+        51,
+        59
+      ],
+      "faceBandStyle": "none",
+      "spotCount": 4,
+      "spotWidth": 5,
+      "spotLength": 5,
+      "spotCornerRadius": 1,
+      "spotColor": [
+        242,
+        239,
+        226
+      ],
+      "innerRingStyle": "solid",
+      "innerDashCount": 0,
+      "innerDashColor": [
+        242,
+        239,
+        226
+      ],
+      "rimColor": [
+        242,
+        239,
+        226
+      ],
+      "barrelPattern": "classic",
+      "barrelSegmentCount": 4,
+      "barrelPatternColor": [
+        242,
+        239,
+        226
+      ],
+      "aSource": "text",
+      "aText": "",
+      "bSource": "text",
+      "bText": ""
+    }
   }
 ]
