@@ -1,8 +1,8 @@
 {
   "id": "coin-chip",
   "name": "Coins & Poker Chips",
-  "summary": "Custom double-sided multicolor poker chips, challenge coins and decision tokens with text, icons, SVGs and traced pictures on either face.",
-  "version": "1.0.0",
+  "summary": "Two-sided multicolor poker chips and coins with text, SVGs, pictures, casino spot/ring/barrel designs and four preview modes.",
+  "version": "1.1.0",
   "engine": "manifold",
   "process": "3d-print",
   "category": "gifts",
@@ -17,7 +17,12 @@
     "image",
     "vector",
     "inlay",
-    "3mf"
+    "3mf",
+    "casino",
+    "edge stripes",
+    "dice ring",
+    "card suits",
+    "poker chips preview"
   ],
   "exports": [
     "3mf",
