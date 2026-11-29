@@ -16,7 +16,7 @@
     {
       "id": "print-factory",
       "name": "Print Factory",
-      "summary": "All 25 Print Factory generators in one app.",
+      "summary": "All 26 Print Factory generators in one app.",
       "process": "tool",
       "category": "collections",
       "icon": "apps/hub/public/favicon.svg",
@@ -415,6 +415,66 @@
         "modules/clicker/screenshots/2.jpg",
         "modules/clicker/screenshots/3.jpg"
       ]
+    },
+    {
+      "id": "pf-coin-chip",
+      "name": "Coins & Poker Chips",
+      "version": "1.0.0",
+      "summary": "Custom double-sided multicolor poker chips, challenge coins and decision tokens with text, icons, SVGs and traced pictures on either face.",
+      "process": "3d-print",
+      "exports": [
+        "3mf",
+        "stl",
+        "obj",
+        "svg",
+        "dxf"
+      ],
+      "distributions": [
+        {
+          "kind": "bundle",
+          "label": "Build from source",
+          "from": {
+            "type": "repo",
+            "repo": "DrFlGd/Print-Factory"
+          },
+          "entry": "index.html#/m/coin-chip",
+          "build": {
+            "output": "dist",
+            "steps": [
+              [
+                "npm",
+                "run",
+                "build"
+              ]
+            ]
+          }
+        },
+        {
+          "kind": "bundle",
+          "label": "Install release",
+          "from": {
+            "type": "release",
+            "tag": "web-*",
+            "asset": "print-factory-web-*.zip"
+          },
+          "entry": "index.html#/m/coin-chip"
+        }
+      ],
+      "category": "gifts",
+      "tags": [
+        "poker chips",
+        "coins",
+        "challenge coins",
+        "heads tails",
+        "multicolor",
+        "two sided",
+        "text",
+        "image",
+        "vector",
+        "inlay",
+        "3mf"
+      ],
+      "license": "MIT"
     },
     {
       "id": "pf-cookie-cutter",
