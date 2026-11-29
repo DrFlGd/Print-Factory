@@ -1,6 +1,8 @@
 import type { BuildResult, ModuleUI, PickedFile, Part } from '@pf/core';
 import { decodePicked, h, prepareImage, tracedPreview } from '@pf/shell';
 import type { PreparedImage } from '@pf/shell';
+import { symbolIndex, symbolSvg } from '@pf/symbols';
+import { COIN_THUMB_ID, coinThumbSvg } from './thumb-art';
 
 const svgPattern = /<svg[\s>]/i;
 const fileImage = /\.(png|jpe?g|webp|bmp|gif|avif|svg)$/i;
@@ -90,6 +92,94 @@ export function ui(api: ModuleUI): () => void {
   selectView('both');
   stops.push(() => { if (timer !== undefined) window.clearInterval(timer); previewRequest++; });
 
+
+  // The bundled icon library contains ~1,000 filled, printable vector pictograms.
+  // Provide a searchable browser instead of requiring users to know icon IDs.
+  function addIconBrowser(face: 'a' | 'b', panel: HTMLElement) {
+    type Icon = { id: string; name: string; category: string; tags: string[] };
+    let icons: Icon[] = [];
+    let request = 0;
+    let disposed = false;
+    const heading = h('strong', null, 'Emoji & icon library');
+    const explanation = h('p', { class: 'pf-muted' },
+      'Choose a solid vector icon for either coin face. Search by name or emoji meaning; these shapes print as real 3D geometry.');
+    const search = h('input', { type: 'search', placeholder: 'Search hearts, animals, food, sports…', 'aria-label': 'Search coin icons' }) as HTMLInputElement;
+    const category = h('select', { 'aria-label': 'Icon category' }) as HTMLSelectElement;
+    const count = h('p', { class: 'pf-muted' }, 'Loading icons…');
+    const results = h('div', {
+      style: 'display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:7px;max-height:330px;overflow:auto;padding:5px'
+    });
+    const wrap = h('div', { class: 'pf-coin-icons', style: 'margin-top:14px' },
+      heading, explanation,
+      h('div', { style: 'display:flex;gap:8px;flex-wrap:wrap;margin:8px 0' }, search, category),
+      count, results);
+    panel.append(wrap);
+
+    function selectIcon(id: string) {
+      api.set(face + 'Symbol', id);
+      const source = api.values()[face + 'Source'];
+      if (source !== 'mixed') api.set(face + 'Source', 'symbol');
+      api.toast('Icon selected for side ' + face.toUpperCase(), 'success');
+      void render();
+    }
+    async function render() {
+      const ticket = ++request;
+      const query = search.value.trim().toLowerCase();
+      const selectedCategory = category.value;
+      const filtered = icons.filter(icon =>
+        (!selectedCategory || icon.category === selectedCategory) &&
+        (!query || [icon.name, icon.category, ...icon.tags].join(' ').toLowerCase().includes(query)));
+      count.textContent = icons.length
+        ? filtered.length + ' icons found' + (filtered.length > 72 ? ' · showing first 72; narrow your search' : '')
+        : 'Loading icons…';
+      results.replaceChildren();
+      const current = String(api.values()[face + 'Symbol'] || '');
+      for (const icon of filtered.slice(0, 72)) {
+        const button = h('button', {
+          type: 'button', class: 'pf-btn',
+          title: icon.name, 'aria-label': 'Use ' + icon.name + ' on side ' + face.toUpperCase(),
+          'aria-pressed': String(current === icon.id),
+          style: 'display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:75px;white-space:normal;text-align:center;overflow-wrap:anywhere;' +
+            (current === icon.id ? 'outline:2px solid currentColor;' : '')
+        }, h('span', { style: 'font-size:11px;line-height:1.2' }, icon.name));
+        button.addEventListener('click', () => selectIcon(icon.id));
+        results.append(button);
+        // Render filled vector previews without loading a platform emoji font.
+        void (async () => {
+          try {
+            const svg = icon.id === COIN_THUMB_ID ? coinThumbSvg : await symbolSvg(icon.id);
+            if (disposed || ticket !== request || !svg) return;
+            const image = h('img', {
+              alt: '', width: '29', height: '29',
+              style: 'width:29px;height:29px;object-fit:contain;filter:var(--pf-icon-filter,none)',
+              src: 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg.replace(/currentColor/g, '#333'))
+            });
+            button.prepend(image);
+          } catch { /* An invalid preview should not prevent selecting other icons. */ }
+        })();
+      }
+    }
+    search.addEventListener('input', () => void render());
+    category.addEventListener('change', () => void render());
+    stops.push(api.onValues(() => void render()));
+    stops.push(() => { disposed = true; request++; });
+    void (async () => {
+      try {
+        icons = [
+          { id: COIN_THUMB_ID, name: 'Thumbs up (your design)', category: 'Favorites', tags: ['thumb', 'like', 'hand', 'emoji'] },
+          ...(await symbolIndex()),
+        ];
+        if (disposed) return;
+        const categories = [...new Set(icons.map(icon => icon.category))].sort();
+        category.replaceChildren(h('option', { value: '' }, 'All categories'),
+          ...categories.map(name => h('option', { value: name }, name)));
+        void render();
+      } catch {
+        count.textContent = 'Icon library could not be loaded. Existing icon selection still works.';
+      }
+    })();
+  }
+
   for (const face of ['a', 'b'] as const) {
     const label = face === 'a' ? 'Side A — front' : 'Side B — back';
     const panel = api.panel({ title: label + ' · artwork upload', id: 'coin-art-' + face });
@@ -104,6 +194,7 @@ export function ui(api: ModuleUI): () => void {
     const preview = h('div', { class: 'pf-image-preview pf-checker' });
     panel.append(description, h('div', { class: 'pf-image-actions' }, chooseImage, chooseSvg),
       h('div', { class: 'pf-image-actions' }, clear, activate), status, preview);
+    addIconBrowser(face, panel);
 
     async function loadImage(file: PickedFile) {
       try {

@@ -449,7 +449,7 @@
       "label": "Icon / emoji",
       "group": "Side B (back)",
       "type": "symbol",
-      "default": "tabler:thumb-up",
+      "default": "coin:thumb-up",
       "optional": true,
       "showIf": "bSource == 'symbol' || bSource == 'mixed'"
     },

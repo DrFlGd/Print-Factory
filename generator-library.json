@@ -419,7 +419,7 @@
     {
       "id": "pf-coin-chip",
       "name": "Coins & Poker Chips",
-      "version": "1.1.0",
+      "version": "1.2.0",
       "summary": "Two-sided multicolor poker chips and coins with text, SVGs, pictures, casino spot/ring/barrel designs and four preview modes.",
       "process": "3d-print",
       "exports": [

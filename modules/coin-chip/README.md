@@ -5,7 +5,7 @@ Design custom **two-sided, multicolor** poker chips, challenge coins, decision c
 ## Start with a preset
 
 **Are you all in?** prints a classic 40 mm chip. The face reads **ARE YOU / ALL IN?** in white,
-and its reverse shows a gold **thumbs-up** (Tabler's MIT-licensed thumbs-up symbol). Other
+and its reverse shows a gold **thumbs-up** (a filled vector traced from the supplied design). Other
 starter presets include **challenge coin**, **heads / tails**, **yes / no**, **thumbs up /
 thumbs down**, **coffee**, **drink**, **winner / try again**, and **go for it / wait**.
 
@@ -15,8 +15,7 @@ Each face has its own artwork source, text, font, size, alignment, rotation, mir
 palette and file import. Choose among:
 
 - **Text:** real, sharp font outlines. Newlines let you fit two-line phrases.
-- **Icon/emoji:** selectable vector icons; the thumbs-up preset is an SVG pictogram,
-  not a platform-dependent emoji font.
+- **Icon/emoji:** search and browse the bundled library of ~1,000 filled vector icons by name or category on either face. The custom thumbs-up reference is included as a favorite. These icons are real printable shapes, not platform-dependent emoji font glyphs.
 - **SVG vector:** any filled closed-path vector file. The SVG is stored in the project.
 - **Picture:** PNG, JPG, WebP or SVG traced by the existing Prepare Image tool.
   Trace multiple colors and optionally preserve those source colors as distinct

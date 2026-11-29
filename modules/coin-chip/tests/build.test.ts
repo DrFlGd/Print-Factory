@@ -15,7 +15,7 @@ describe('Coins & Poker Chips', () => {
   it('ships the exact All In starter and useful other decision/coin presets', () => {
     expect(base.aText).toBe('ARE YOU\nALL IN?');
     expect(base.aSource).toBe('text');
-    expect(base.bSymbol).toBe('tabler:thumb-up');
+    expect(base.bSymbol).toBe('coin:thumb-up');
     expect(base.surface).toBe('inlay');
     expect(presets.map(p => p.id)).toEqual(expect.arrayContaining([
       'all-in', 'challenge', 'heads-tails', 'yes-no', 'thumbs', 'coffee',
