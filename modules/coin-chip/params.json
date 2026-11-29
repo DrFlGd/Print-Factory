@@ -147,7 +147,7 @@
       "name": "aSource",
       "label": "Artwork source",
       "type": "enum",
-      "default": "mixed",
+      "default": "text",
       "group": "Side A (front)",
       "options": [
         {
