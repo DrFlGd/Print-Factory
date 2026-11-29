@@ -32,6 +32,7 @@ export function ui(api: ModuleUI): () => void {
           title: 'Prepare ' + label + ' picture', maxColors: 5,
         });
         if (!prepared) return;
+        api.setInput(face + 'Svg', undefined);
         api.setInput(face + 'Image', prepared);
         api.set(face + 'Source', api.values()[face + 'Source'] === 'mixed' ? 'mixed' : 'picture');
         render();
@@ -44,6 +45,7 @@ export function ui(api: ModuleUI): () => void {
       if (!svgPattern.test(source) || source.length > 2_000_000) {
         api.toast('Select a valid SVG file smaller than 2 MB.', 'warning'); return;
       }
+      api.setInput(face + 'Image', undefined);
       api.setInput(face + 'Svg', source);
       api.set(face + 'Source', api.values()[face + 'Source'] === 'mixed' ? 'mixed' : 'svg');
       render();
@@ -85,6 +87,7 @@ export function ui(api: ModuleUI): () => void {
       if (/\.svg$/i.test(file.name)) {
         const svg = new TextDecoder().decode(file.bytes);
         if (svgPattern.test(svg) && svg.length <= 2_000_000) {
+          api.setInput(prefix + 'Image', undefined);
           api.setInput(prefix + 'Svg', svg);
           api.set(prefix + 'Source', 'svg');
           return;
@@ -94,6 +97,7 @@ export function ui(api: ModuleUI): () => void {
         const image = await decodePicked(file, 640);
         const out = await prepareImage(image, file.name, {}, { title: 'Prepare ' + prefix.toUpperCase() + ' artwork', maxColors: 5 });
         if (out) {
+          api.setInput(prefix + 'Svg', undefined);
           api.setInput(prefix + 'Image', out);
           api.set(prefix + 'Source', 'picture');
         }
