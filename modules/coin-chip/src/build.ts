@@ -145,7 +145,6 @@ async function onePiece(ctx: Ctx, p: Params, notes: Diagnostic[]): Promise<Part[
   }
   if (mode === 'emboss') notes.push({ level: 'warning', message: 'The lower-face embossed design creates an overhang; enable supports or choose flush inlay / two printable halves for clean results.' });
   if (mode === 'inlay') notes.push({ level: 'info', message: '3MF contains separate filament-color volumes on both faces. For the bottom face, use AMS/MMU or print separate face-up halves. 0 mm clearance is best for multi-material printing.' });
-  if (p.explode) notes.push({ level: 'warning', message: 'Exploded mode is only meaningful for separately printed halves; one-piece mode remains assembled for export.' });
   return parts;
 }
 
