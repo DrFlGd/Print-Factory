@@ -21,10 +21,10 @@ export interface Params {
   bTextScale: number; bArtScale: number; bOffsetX: number; bOffsetY: number;
   bRotation: number; bMirror: boolean; bTextColor: RGB; bArtColor: RGB; bNativeColors: boolean;
   border: 'none' | 'single' | 'double' | 'rope' | 'stars' | 'laurel';
-  rimWidth: number; rimHeight: number;
+  rimWidth: number;
   edgeStripe: 'none' | 'segments' | 'thin'; stripeCount: number; stripeWidth: number;
   bodyColor: RGB; rimColor: RGB; stripeColor: RGB;
-  insertClearance: number; explode: boolean;
+  insertClearance: number;
 }
 export interface PreparedArt {
   width: number; height: number;
