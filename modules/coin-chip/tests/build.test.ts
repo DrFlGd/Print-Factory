@@ -1,0 +1,98 @@
+import type { ParamSchema } from '@pf/core';
+import { defaults, partBounds } from '@pf/core';
+import { loadManifold, runBuild } from '@pf/engine-manifold/node';
+import { describe, expect, it } from 'vitest';
+import params from '../params.json';
+import presets from '../presets.json';
+import { build } from '../src/build';
+import type { Params, PreparedArt } from '../src/types';
+
+const base = defaults(params as ParamSchema) as unknown as Params;
+const run = async (values: Partial<Params> = {}, inputs: Record<string, unknown> = {}) =>
+  runBuild(await loadManifold(), build, { ...base, ...values }, inputs);
+
+describe('Coins & Poker Chips', () => {
+  it('ships the exact All In starter and useful other decision/coin presets', () => {
+    expect(base.aText).toBe('ARE YOU\nALL IN?');
+    expect(base.aSource).toBe('text');
+    expect(base.bSymbol).toBe('tabler:thumb-up');
+    expect(base.surface).toBe('inlay');
+    expect(presets.map(p => p.id)).toEqual(expect.arrayContaining([
+      'all-in', 'challenge', 'heads-tails', 'yes-no', 'thumbs', 'coffee',
+      'drink', 'winner', 'flip', 'two-halves',
+    ]));
+  });
+
+  it('makes a true multibody two-sided chip with different front/back inserts', async () => {
+    const r = await run();
+    expect(r.diagnostics?.filter(d => d.level === 'error')).toEqual([]);
+    expect(r.parts.find(p => p.name === 'Coin core')).toBeDefined();
+    expect(r.parts.some(p => p.name.startsWith('Front lettering'))).toBe(true);
+    expect(r.parts.some(p => p.name.startsWith('Back icon'))).toBe(true);
+    expect(r.parts.some(p => p.name === 'Edge stripes')).toBe(true);
+    expect(new Set(r.parts.map(p => p.color.join(','))).size).toBeGreaterThanOrEqual(2);
+    expect(r.parts.every(p => p.group === 'coin')).toBe(true);
+    const b = partBounds(r.parts);
+    expect(b.min[2]).toBeCloseTo(0, 2);
+    expect(b.max[2]).toBeCloseTo(base.thickness, 2);
+  }, 60000);
+
+  it('keeps each face independent and places colored inserts on opposite Z surfaces', async () => {
+    const r = await run({ border: 'none', edgeStripe: 'none',
+      aSource: 'text', aText: 'FRONT', bSource: 'text', bText: 'BACK',
+      aTextColor: [210, 45, 45], bTextColor: [38, 90, 210] });
+    const front = r.parts.find(x => x.name.startsWith('Front lettering'));
+    const back = r.parts.find(x => x.name.startsWith('Back lettering'));
+    expect(front).toBeDefined();
+    expect(back).toBeDefined();
+    const f = partBounds([front!]), b = partBounds([back!]);
+    expect(f.max[2]).toBeCloseTo(base.thickness, 2);
+    expect(b.min[2]).toBeCloseTo(0, 2);
+    expect(f.min[2]).toBeGreaterThan(b.max[2]);
+    expect(front!.color).toEqual([210, 45, 45]);
+    expect(back!.color).toEqual([38, 90, 210]);
+  }, 60000);
+
+  it('imports independent SVGs and keeps their inlay colors', async () => {
+    const svg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80"><path d="M10 10 H70 V70 H10 Z"/></svg>';
+    const r = await run({ aSource: 'svg', bSource: 'svg', border: 'none', edgeStripe: 'none' }, { aSvg: svg, bSvg: svg });
+    expect(r.parts.some(p => /Front SVG/.test(p.name))).toBe(true);
+    expect(r.parts.some(p => /Back SVG/.test(p.name))).toBe(true);
+    expect(r.diagnostics?.filter(d => d.level === 'error')).toEqual([]);
+  }, 60000);
+
+  it('preserves multicolor traced raster regions in the 3MF part list', async () => {
+    const pic: PreparedArt = {
+      width: 100, height: 100,
+      silhouette: [[0, 0, 100, 0, 100, 100, 0, 100]],
+      regions: [
+        { index: 0, color: [255, 0, 0], contours: [[0, 0, 40, 0, 40, 40, 0, 40]] },
+        { index: 1, color: [0, 255, 0], contours: [[50, 50, 90, 50, 90, 90, 50, 90]] },
+      ],
+    };
+    const r = await run({ aSource: 'picture', aNativeColors: true, bSource: 'text', bText: 'OK', edgeStripe: 'none', border: 'none' }, { aImage: pic });
+    expect(r.parts.some(x => x.color.join(',') === '255,0,0')).toBe(true);
+    expect(r.parts.some(x => x.color.join(',') === '0,255,0')).toBe(true);
+    expect(r.parts.some(x => x.name.startsWith('Back lettering'))).toBe(true);
+  }, 60000);
+
+  it('makes two face-up halves and an independent alignment connector', async () => {
+    const r = await run({ separateFaces: true, border: 'single', edgeStripe: 'none' });
+    expect(r.parts.find(x => x.name === 'Front half')).toBeDefined();
+    expect(r.parts.find(x => x.name === 'Back half')).toBeDefined();
+    expect(r.parts.find(x => x.name.startsWith('Alignment ring'))).toBeDefined();
+    expect(r.parts.some(x => x.group === 'front-half')).toBe(true);
+    expect(r.parts.some(x => x.group === 'back-half')).toBe(true);
+    expect(r.parts.some(x => x.group === 'connector')).toBe(true);
+    expect(r.diagnostics?.filter(d => d.level === 'error')).toEqual([]);
+  }, 60000);
+
+  it('builds engraved and raised styles as well as flush inlay', async () => {
+    for (const surface of ['engrave', 'emboss', 'inlay'] as const) {
+      const r = await run({ surface, aSource: 'text', aText: 'YES',
+        bSource: 'text', bText: 'NO', border: 'none', edgeStripe: 'none' });
+      expect(r.parts.length).toBe(surface === 'engrave' ? 1 : 3);
+      expect(r.diagnostics?.filter(d => d.level === 'error')).toEqual([]);
+    }
+  }, 60000);
+});
