@@ -47,6 +47,50 @@ Styles: poker, challenge coin, decision coin and custom token. Decorate the two
 rims with thin, double, rope, star or laurel designs. Poker chips have selectable
 barrel edge stripes with their own filament color.
 
+## Previewing both faces
+
+The right-hand **Front · Back · Both · Turntable** panel lets you inspect the coin without
+changing its printable 3MF geometry:
+
+- **Front:** points the interactive stage at side A.
+- **Back:** looks at the underside of a one-piece coin (the print bed is hidden so
+  it cannot obscure the design). For separate face-up halves it shows the back disc
+  from above.
+- **Both:** shows two synchronized color snapshots labelled A and B alongside the
+  interactive 3D view; editing either side regenerates both previews.
+- **Turntable:** continuously orbits the camera over the front, side barrel and
+  reverse, with no rotation baked into the STL/3MF export.
+
+## Casino chip layout controls
+
+The **Borders and edge** section now separates the complete chip design into
+independently configurable zones:
+
+- **Center medallion diameter** defines the space reserved for front/back artwork.
+- **Outer face band:** body color, solid accent band, or alternating segments.
+  Adjust its width and filament colors independently of the main core.
+- **Edge spots:** 0–24 rounded rectangular spots, with adjustable tangential width,
+  radial length, corner radius, rotation offset and optional alternating filaments.
+  Six or eight bold ivory blocks reproduce common poker-chip designs.
+- **Inner ring:** off, continuous or a segmented dash ring, with independent count,
+  size, corners and filament color.
+- **Rim symbols:** repeated mixed card suits, individual clubs/spades/hearts/diamonds,
+  pip dice or stars. Select symbol count, size, angular offset and filament color.
+- **Barrel:** none, classic blocks, staggered Apache mosaics, alternating patches,
+  two-row rectangles or short denomination-style markers. Customize count, dimensions,
+  angular alignment, colors and overall vertical height.
+
+These details are **real multicolor meshes** carved into the base material, not
+flat graphics. The same face profile appears on both sides, but the center artwork
+and its colors remain independently editable.
+
+### Reference-inspired presets
+
+The added presets are **Classic 6 Stripe, Classic 8 Stripe, Suit Ring, Dice Ring,
+Blank Tournament, Denomination Ring, Apache Spot and Minimal Clay Style**.
+The blank chips deliberately leave the center clear so you can add custom lettering,
+pictures or vectors to either face.
+
 ## Printing tips
 
 - A 0.4 mm nozzle is best for artwork strokes at least 0.6 mm thick and lettering

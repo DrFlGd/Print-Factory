@@ -652,6 +652,864 @@
       "showIf": "bSource == 'picture' || bSource == 'mixed'"
     },
     {
+      "name": "faceBandStyle",
+      "label": "Outer face band",
+      "type": "enum",
+      "default": "none",
+      "group": "Borders and edge",
+      "options": [
+        {
+          "value": "none",
+          "label": "Same as chip body"
+        },
+        {
+          "value": "solid",
+          "label": "Solid accent band"
+        },
+        {
+          "value": "split",
+          "label": "Alternating band segments"
+        }
+      ]
+    },
+    {
+      "name": "outerBandWidth",
+      "label": "Outer band width",
+      "type": "number",
+      "default": 6,
+      "min": 3,
+      "max": 14,
+      "step": 0.5,
+      "unit": "mm",
+      "group": "Borders and edge"
+    },
+    {
+      "name": "innerBandWidth",
+      "label": "Inner ring zone width",
+      "type": "number",
+      "default": 2,
+      "min": 1,
+      "max": 5,
+      "step": 0.25,
+      "unit": "mm",
+      "group": "Borders and edge"
+    },
+    {
+      "name": "centerFieldDiameter",
+      "label": "Center medallion diameter",
+      "type": "number",
+      "default": 25,
+      "min": 12,
+      "max": 75,
+      "step": 1,
+      "unit": "mm",
+      "group": "Borders and edge"
+    },
+    {
+      "name": "bandColor",
+      "label": "Outer face band color",
+      "type": "color",
+      "default": [
+        35,
+        104,
+        186
+      ],
+      "group": "Borders and edge",
+      "palette": [
+        [
+          245,
+          245,
+          245
+        ],
+        [
+          22,
+          27,
+          38
+        ],
+        [
+          227,
+          181,
+          72
+        ],
+        [
+          213,
+          49,
+          61
+        ],
+        [
+          35,
+          104,
+          186
+        ],
+        [
+          37,
+          158,
+          107
+        ],
+        [
+          248,
+          139,
+          48
+        ],
+        [
+          165,
+          83,
+          195
+        ],
+        [
+          184,
+          188,
+          194
+        ],
+        [
+          138,
+          90,
+          54
+        ]
+      ],
+      "showIf": "faceBandStyle != 'none'"
+    },
+    {
+      "name": "bandAltColor",
+      "label": "Alternate band color",
+      "type": "color",
+      "default": [
+        245,
+        245,
+        245
+      ],
+      "group": "Borders and edge",
+      "palette": [
+        [
+          245,
+          245,
+          245
+        ],
+        [
+          22,
+          27,
+          38
+        ],
+        [
+          227,
+          181,
+          72
+        ],
+        [
+          213,
+          49,
+          61
+        ],
+        [
+          35,
+          104,
+          186
+        ],
+        [
+          37,
+          158,
+          107
+        ],
+        [
+          248,
+          139,
+          48
+        ],
+        [
+          165,
+          83,
+          195
+        ],
+        [
+          184,
+          188,
+          194
+        ],
+        [
+          138,
+          90,
+          54
+        ]
+      ],
+      "showIf": "faceBandStyle == 'split'"
+    },
+    {
+      "name": "spotCount",
+      "label": "Face edge spot count",
+      "type": "number",
+      "default": 6,
+      "min": 0,
+      "max": 24,
+      "step": 1,
+      "unit": "",
+      "group": "Borders and edge"
+    },
+    {
+      "name": "spotWidth",
+      "label": "Face spot tangential width",
+      "type": "number",
+      "default": 7,
+      "min": 1,
+      "max": 14,
+      "step": 0.5,
+      "unit": "mm",
+      "group": "Borders and edge"
+    },
+    {
+      "name": "spotLength",
+      "label": "Face spot radial length",
+      "type": "number",
+      "default": 6,
+      "min": 1,
+      "max": 14,
+      "step": 0.5,
+      "unit": "mm",
+      "group": "Borders and edge"
+    },
+    {
+      "name": "spotCornerRadius",
+      "label": "Face spot corner radius",
+      "type": "number",
+      "default": 0.6,
+      "min": 0,
+      "max": 3,
+      "step": 0.1,
+      "unit": "mm",
+      "group": "Borders and edge"
+    },
+    {
+      "name": "spotRotationOffset",
+      "label": "Face spot angular offset",
+      "type": "number",
+      "default": 0,
+      "min": 0,
+      "max": 359,
+      "step": 5,
+      "unit": "deg",
+      "group": "Borders and edge"
+    },
+    {
+      "name": "spotColor",
+      "label": "Face spots filament",
+      "type": "color",
+      "default": [
+        245,
+        245,
+        245
+      ],
+      "group": "Borders and edge",
+      "palette": [
+        [
+          245,
+          245,
+          245
+        ],
+        [
+          22,
+          27,
+          38
+        ],
+        [
+          227,
+          181,
+          72
+        ],
+        [
+          213,
+          49,
+          61
+        ],
+        [
+          35,
+          104,
+          186
+        ],
+        [
+          37,
+          158,
+          107
+        ],
+        [
+          248,
+          139,
+          48
+        ],
+        [
+          165,
+          83,
+          195
+        ],
+        [
+          184,
+          188,
+          194
+        ],
+        [
+          138,
+          90,
+          54
+        ]
+      ]
+    },
+    {
+      "name": "alternateSpots",
+      "label": "Alternate face spot colors",
+      "type": "boolean",
+      "default": false,
+      "group": "Borders and edge"
+    },
+    {
+      "name": "alternateSpotColor",
+      "label": "Alternate face spot filament",
+      "type": "color",
+      "default": [
+        213,
+        49,
+        61
+      ],
+      "group": "Borders and edge",
+      "palette": [
+        [
+          245,
+          245,
+          245
+        ],
+        [
+          22,
+          27,
+          38
+        ],
+        [
+          227,
+          181,
+          72
+        ],
+        [
+          213,
+          49,
+          61
+        ],
+        [
+          35,
+          104,
+          186
+        ],
+        [
+          37,
+          158,
+          107
+        ],
+        [
+          248,
+          139,
+          48
+        ],
+        [
+          165,
+          83,
+          195
+        ],
+        [
+          184,
+          188,
+          194
+        ],
+        [
+          138,
+          90,
+          54
+        ]
+      ],
+      "showIf": "alternateSpots"
+    },
+    {
+      "name": "innerRingStyle",
+      "label": "Inner ring style",
+      "type": "enum",
+      "default": "dashed",
+      "group": "Borders and edge",
+      "options": [
+        {
+          "value": "none",
+          "label": "None"
+        },
+        {
+          "value": "solid",
+          "label": "Solid circle"
+        },
+        {
+          "value": "dashed",
+          "label": "Dash segments"
+        }
+      ]
+    },
+    {
+      "name": "innerDashCount",
+      "label": "Inner dash count",
+      "type": "number",
+      "default": 16,
+      "min": 0,
+      "max": 48,
+      "step": 1,
+      "unit": "",
+      "group": "Borders and edge",
+      "showIf": "innerRingStyle == 'dashed'"
+    },
+    {
+      "name": "innerDashWidth",
+      "label": "Inner dash tangential width",
+      "type": "number",
+      "default": 3,
+      "min": 1,
+      "max": 8,
+      "step": 0.25,
+      "unit": "mm",
+      "group": "Borders and edge",
+      "showIf": "innerRingStyle == 'dashed'"
+    },
+    {
+      "name": "innerDashLength",
+      "label": "Inner dash radial length",
+      "type": "number",
+      "default": 0.9,
+      "min": 0.4,
+      "max": 3,
+      "step": 0.1,
+      "unit": "mm",
+      "group": "Borders and edge",
+      "showIf": "innerRingStyle == 'dashed'"
+    },
+    {
+      "name": "innerDashCornerRadius",
+      "label": "Inner dash corner radius",
+      "type": "number",
+      "default": 0.25,
+      "min": 0,
+      "max": 1,
+      "step": 0.05,
+      "unit": "mm",
+      "group": "Borders and edge",
+      "showIf": "innerRingStyle == 'dashed'"
+    },
+    {
+      "name": "innerDashColor",
+      "label": "Inner ring filament",
+      "type": "color",
+      "default": [
+        245,
+        245,
+        245
+      ],
+      "group": "Borders and edge",
+      "palette": [
+        [
+          245,
+          245,
+          245
+        ],
+        [
+          22,
+          27,
+          38
+        ],
+        [
+          227,
+          181,
+          72
+        ],
+        [
+          213,
+          49,
+          61
+        ],
+        [
+          35,
+          104,
+          186
+        ],
+        [
+          37,
+          158,
+          107
+        ],
+        [
+          248,
+          139,
+          48
+        ],
+        [
+          165,
+          83,
+          195
+        ],
+        [
+          184,
+          188,
+          194
+        ],
+        [
+          138,
+          90,
+          54
+        ]
+      ],
+      "showIf": "innerRingStyle != 'none'"
+    },
+    {
+      "name": "rimSymbolType",
+      "label": "Repeated rim symbols",
+      "type": "enum",
+      "default": "none",
+      "group": "Borders and edge",
+      "options": [
+        {
+          "value": "none",
+          "label": "None"
+        },
+        {
+          "value": "suits",
+          "label": "Mixed card suits"
+        },
+        {
+          "value": "club",
+          "label": "Clubs"
+        },
+        {
+          "value": "spade",
+          "label": "Spades"
+        },
+        {
+          "value": "heart",
+          "label": "Hearts"
+        },
+        {
+          "value": "diamond",
+          "label": "Diamonds"
+        },
+        {
+          "value": "dice",
+          "label": "Dice"
+        },
+        {
+          "value": "star",
+          "label": "Stars"
+        }
+      ]
+    },
+    {
+      "name": "rimSymbolCount",
+      "label": "Repeated symbol count",
+      "type": "number",
+      "default": 4,
+      "min": 0,
+      "max": 16,
+      "step": 1,
+      "unit": "",
+      "group": "Borders and edge",
+      "showIf": "rimSymbolType != 'none'"
+    },
+    {
+      "name": "rimSymbolSize",
+      "label": "Repeated symbol size",
+      "type": "number",
+      "default": 3,
+      "min": 1.5,
+      "max": 8,
+      "step": 0.5,
+      "unit": "mm",
+      "group": "Borders and edge",
+      "showIf": "rimSymbolType != 'none'"
+    },
+    {
+      "name": "rimSymbolOffset",
+      "label": "Symbol angle offset",
+      "type": "number",
+      "default": 22.5,
+      "min": 0,
+      "max": 359,
+      "step": 5,
+      "unit": "deg",
+      "group": "Borders and edge",
+      "showIf": "rimSymbolType != 'none'"
+    },
+    {
+      "name": "rimSymbolColor",
+      "label": "Symbol filament",
+      "type": "color",
+      "default": [
+        245,
+        245,
+        245
+      ],
+      "group": "Borders and edge",
+      "palette": [
+        [
+          245,
+          245,
+          245
+        ],
+        [
+          22,
+          27,
+          38
+        ],
+        [
+          227,
+          181,
+          72
+        ],
+        [
+          213,
+          49,
+          61
+        ],
+        [
+          35,
+          104,
+          186
+        ],
+        [
+          37,
+          158,
+          107
+        ],
+        [
+          248,
+          139,
+          48
+        ],
+        [
+          165,
+          83,
+          195
+        ],
+        [
+          184,
+          188,
+          194
+        ],
+        [
+          138,
+          90,
+          54
+        ]
+      ],
+      "showIf": "rimSymbolType != 'none'"
+    },
+    {
+      "name": "barrelPattern",
+      "label": "Barrel / side pattern",
+      "type": "enum",
+      "default": "legacy",
+      "group": "Borders and edge",
+      "options": [
+        {
+          "value": "legacy",
+          "label": "Use classic edge stripe controls"
+        },
+        {
+          "value": "none",
+          "label": "None"
+        },
+        {
+          "value": "classic",
+          "label": "Classic stripe blocks"
+        },
+        {
+          "value": "apache",
+          "label": "Apache staggered spots"
+        },
+        {
+          "value": "alternating",
+          "label": "Alternating wide patches"
+        },
+        {
+          "value": "segmented",
+          "label": "Two rows of rectangles"
+        },
+        {
+          "value": "denomination",
+          "label": "Short value markers"
+        }
+      ]
+    },
+    {
+      "name": "barrelSegmentCount",
+      "label": "Barrel segment count",
+      "type": "number",
+      "default": 8,
+      "min": 4,
+      "max": 40,
+      "step": 1,
+      "unit": "",
+      "group": "Borders and edge",
+      "showIf": "barrelPattern != 'none'"
+    },
+    {
+      "name": "barrelPatternHeight",
+      "label": "Barrel pattern height",
+      "type": "number",
+      "default": 2.4,
+      "min": 0.5,
+      "max": 7,
+      "step": 0.1,
+      "unit": "mm",
+      "group": "Borders and edge",
+      "showIf": "barrelPattern != 'none'"
+    },
+    {
+      "name": "barrelPatternWidth",
+      "label": "Barrel spot tangential width",
+      "type": "number",
+      "default": 4,
+      "min": 1,
+      "max": 14,
+      "step": 0.25,
+      "unit": "mm",
+      "group": "Borders and edge",
+      "showIf": "barrelPattern != 'none'"
+    },
+    {
+      "name": "barrelPatternOffset",
+      "label": "Barrel pattern rotation",
+      "type": "number",
+      "default": 0,
+      "min": 0,
+      "max": 359,
+      "step": 5,
+      "unit": "deg",
+      "group": "Borders and edge",
+      "showIf": "barrelPattern != 'none'"
+    },
+    {
+      "name": "barrelPatternColor",
+      "label": "Barrel spot filament",
+      "type": "color",
+      "default": [
+        245,
+        245,
+        245
+      ],
+      "group": "Borders and edge",
+      "palette": [
+        [
+          245,
+          245,
+          245
+        ],
+        [
+          22,
+          27,
+          38
+        ],
+        [
+          227,
+          181,
+          72
+        ],
+        [
+          213,
+          49,
+          61
+        ],
+        [
+          35,
+          104,
+          186
+        ],
+        [
+          37,
+          158,
+          107
+        ],
+        [
+          248,
+          139,
+          48
+        ],
+        [
+          165,
+          83,
+          195
+        ],
+        [
+          184,
+          188,
+          194
+        ],
+        [
+          138,
+          90,
+          54
+        ]
+      ],
+      "showIf": "barrelPattern != 'none'"
+    },
+    {
+      "name": "barrelAltColor",
+      "label": "Alternate barrel filament",
+      "type": "color",
+      "default": [
+        213,
+        49,
+        61
+      ],
+      "group": "Borders and edge",
+      "palette": [
+        [
+          245,
+          245,
+          245
+        ],
+        [
+          22,
+          27,
+          38
+        ],
+        [
+          227,
+          181,
+          72
+        ],
+        [
+          213,
+          49,
+          61
+        ],
+        [
+          35,
+          104,
+          186
+        ],
+        [
+          37,
+          158,
+          107
+        ],
+        [
+          248,
+          139,
+          48
+        ],
+        [
+          165,
+          83,
+          195
+        ],
+        [
+          184,
+          188,
+          194
+        ],
+        [
+          138,
+          90,
+          54
+        ]
+      ],
+      "showIf": "barrelPattern == 'apache'"
+    },
+    {
       "name": "border",
       "label": "Decorative border",
       "type": "enum",
@@ -715,7 +1573,7 @@
           "label": "Thin pinstripes"
         }
       ],
-      "showIf": "style == 'poker'"
+      "showIf": "style == 'poker' && barrelPattern == 'legacy'"
     },
     {
       "name": "stripeCount",
@@ -727,7 +1585,7 @@
       "step": 1,
       "unit": "",
       "group": "Borders and edge",
-      "showIf": "style == 'poker' && edgeStripe != 'none'"
+      "showIf": "style == 'poker' && barrelPattern == 'legacy' && edgeStripe != 'none'"
     },
     {
       "name": "stripeWidth",
@@ -739,7 +1597,7 @@
       "step": 0.25,
       "unit": "mm",
       "group": "Borders and edge",
-      "showIf": "style == 'poker' && edgeStripe != 'none'"
+      "showIf": "style == 'poker' && barrelPattern == 'legacy' && edgeStripe != 'none'"
     },
     {
       "name": "bodyColor",

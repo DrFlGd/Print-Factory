@@ -8,7 +8,8 @@ import { addLights, partObject } from './look';
 
 let renderer: THREE.WebGLRenderer | null = null;
 
-export async function renderPicture(parts: readonly Part[], opts: { width?: number; height?: number } = {}): Promise<string> {
+export type PictureView = 'iso' | 'top' | 'bottom' | 'side';
+export async function renderPicture(parts: readonly Part[], opts: { width?: number; height?: number; view?: PictureView } = {}): Promise<string> {
   const width = Math.round(opts.width ?? 320);
   const height = Math.round(opts.height ?? 200);
   THREE.Object3D.DEFAULT_UP.set(0, 0, 1);
@@ -38,7 +39,11 @@ export async function renderPicture(parts: readonly Part[], opts: { width?: numb
     const radius = Math.max(5, box.getSize(new THREE.Vector3()).length() / 2);
     const fov = (camera.fov * Math.PI) / 180;
     const dist = (radius / Math.sin(Math.min(fov, fov * camera.aspect) / 2)) * 0.82;
-    camera.position.copy(centre).addScaledVector(new THREE.Vector3(1, -1.25, 0.95).normalize(), dist);
+    const dir = opts.view === 'top' ? new THREE.Vector3(0, -.0001, 1) :
+      opts.view === 'bottom' ? new THREE.Vector3(0, .0001, -1) :
+      opts.view === 'side' ? new THREE.Vector3(1, -1, .02) :
+      new THREE.Vector3(1, -1.25, .95);
+    camera.position.copy(centre).addScaledVector(dir.normalize(), dist);
     camera.lookAt(centre);
     camera.near = Math.max(0.1, dist / 200);
     camera.far = dist * 50;

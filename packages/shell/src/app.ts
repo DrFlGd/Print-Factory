@@ -582,6 +582,17 @@ export function mountModule(target: HTMLElement, def: ModuleDefinition, opts: Mo
       return out?.result ?? null;
     },
     picture: (parts, o) => renderPicture(parts, o),
+    view3d(preset) {
+      if (view !== '3d') setView('3d');
+      // The print bed would hide the reverse face from below.
+      stage?.setBed(preset === 'bottom' ? null : (def.manifest.process === 'laser' ? null : bed));
+      stage?.fit(preset);
+    },
+    orbit3d(phase) {
+      if (view !== '3d') setView('3d');
+      stage?.setBed(null);
+      stage?.orbit(phase);
+    },
   };
 
   /* ---------------------------------------------------------------- start */

@@ -1,73 +1,31 @@
 import type { BuildResult, Diagnostic, Part, RGB, Drawing } from '@pf/core';
 import type { CrossSection, Manifold } from '@pf/engine-manifold';
-import { circle, ellipse, star } from '@pf/shapes';
+import { circle } from '@pf/shapes';
 import { faceInk, mergeRegions } from './artwork';
 import type { Ctx, Params, ColorFace } from './types';
 import { faceParams } from './types';
+import { barrelDecorations, faceDecorations } from './casino-style';
 
 export type { Params } from './types';
 
-interface Detail { section: CrossSection; color: RGB; name: string }
 const disc = (ctx: Ctx, r: number) => ctx.cs([circle(Math.max(.1, r), 128)]);
 const ring = (ctx: Ctx, r: number, width: number) => disc(ctx, r).subtract(disc(ctx, r - Math.max(.1, width)));
 const rgb = (c: RGB): string => c.join(',');
-const blank = (ctx: Ctx) => ctx.cs([]);
 
-function decorations(ctx: Ctx, p: Params): Detail[] {
-  const R = p.diameter / 2, inset = .95, w = Math.min(p.rimWidth, R * .25);
-  if (p.border === 'none') return [];
-  const rims: CrossSection[] = [ring(ctx, R - inset, .75)];
-  if (p.border === 'double') rims.push(ring(ctx, R - w + .25, .55));
-  if (p.border === 'rope') {
-    const beads: CrossSection[] = [];
-    for (let i = 0; i < 44; i++) {
-      const a = i * Math.PI * 2 / 44;
-      beads.push(disc(ctx, .65).translate([(R - w / 2) * Math.cos(a), (R - w / 2) * Math.sin(a)]));
-    }
-    rims.push(ctx.CrossSection.union(beads));
+/**
+ * Priority rule for the multicolor face:
+ * artwork > suit/dice motifs > spots > inner dashes > decorative rings > solid band.
+ * No two colors occupy the same XY face pixel or intersect as 3MF solids.
+ */
+function distinctColors(ctx: Ctx, details: { section: CrossSection; color: RGB; name: string }[]) {
+  let covered = ctx.cs([]);
+  const result: typeof details = [];
+  for (const item of [...details].reverse()) {
+    const clean = item.section.subtract(covered);
+    if (!clean.isEmpty()) result.unshift({ ...item, section: clean });
+    covered = covered.add(item.section);
   }
-  if (p.border === 'stars') {
-    const stars: CrossSection[] = [];
-    for (let i = 0; i < 12; i++) {
-      const a = i * Math.PI * 2 / 12;
-      stars.push(ctx.cs([star(5, 1.2, .5)]).rotate(a * 180 / Math.PI)
-        .translate([(R - w / 2) * Math.cos(a), (R - w / 2) * Math.sin(a)]));
-    }
-    rims.push(ctx.CrossSection.union(stars));
-  }
-  if (p.border === 'laurel') {
-    const leaves: CrossSection[] = [];
-    for (let i = 0; i < 32; i++) {
-      const a = i * Math.PI * 2 / 32;
-      leaves.push(ctx.cs([ellipse(.7, 1.6, 24)])
-        .rotate(a * 180 / Math.PI + (i % 2 ? 38 : -38))
-        .translate([(R - w / 2) * Math.cos(a), (R - w / 2) * Math.sin(a)]));
-    }
-    rims.push(ctx.CrossSection.union(leaves));
-  }
-  return [{ section: ctx.CrossSection.union(rims), color: p.rimColor, name: 'decorative rim' }];
-}
-
-/** Narrow vertical inlays on the chip barrel, not slots that cut through the coin. */
-function edgeStripes(ctx: Ctx, p: Params): Detail[] {
-  if (p.style !== 'poker' || p.edgeStripe === 'none') return [];
-  const count = Math.round(p.stripeCount), R = p.diameter / 2;
-  const halfAngle = Math.min(.22, p.stripeWidth / (2 * R)) * (p.edgeStripe === 'thin' ? .38 : 1);
-  const wedges: CrossSection[] = [];
-  for (let k = 0; k < count; k++) {
-    const center = (k + .5) * Math.PI * 2 / count;
-    const pts: number[] = [];
-    for (let j = 0; j <= 7; j++) {
-      const a = center - halfAngle + 2 * halfAngle * j / 7;
-      pts.push((R + .06) * Math.cos(a), (R + .06) * Math.sin(a));
-    }
-    for (let j = 7; j >= 0; j--) {
-      const a = center - halfAngle + 2 * halfAngle * j / 7;
-      pts.push((R - 1.4) * Math.cos(a), (R - 1.4) * Math.sin(a));
-    }
-    wedges.push(ctx.cs([pts]));
-  }
-  return [{ section: ctx.CrossSection.union(wedges), color: p.stripeColor, name: 'edge stripes' }];
+  return mergeRegions(ctx, [...result].reverse());
 }
 
 function shapeFace(ctx: Ctx, p: Params, height: number): Manifold {
@@ -85,15 +43,15 @@ function pocketSolid(ctx: Ctx, section: CrossSection, z0: number, depth: number)
 /** Creates the coin and its flush-colored pieces in one shared 3MF object group. */
 async function onePiece(ctx: Ctx, p: Params, notes: Diagnostic[]): Promise<Part[]> {
   const R = p.diameter / 2, T = p.thickness, d = Math.min(p.artDepth, T * .32);
-  const usableR = Math.max(3.5, R - p.rimWidth - p.safeMargin);
+  const usableR = Math.max(3.5, Math.min(p.centerFieldDiameter / 2 - p.safeMargin, R - p.rimWidth - p.safeMargin));
   const A = await faceInk(ctx, 'a', faceParams(p, 'a'), usableR, notes, false);
   const B = await faceInk(ctx, 'b', faceParams(p, 'b'), usableR, notes, true);
-  const border = decorations(ctx, p);
-  const stripes = edgeStripes(ctx, p);
+  const border = faceDecorations(ctx, p);
+  const stripes = barrelDecorations(ctx, p, T);
   let body = shapeFace(ctx, p, T);
   const colorParts: { solid: Manifold; color: RGB; name: string; group: string }[] = [];
   const mode = p.surface;
-  const addDetails = (details: Detail[], side: ColorFace) => {
+  const addDetails = (details: ReturnType<typeof faceDecorations>, side: ColorFace) => {
     const isTop = side === 'a';
     const depth = mode === 'engrave' ? d : mode === 'inlay' ? d : .13;
     const z0 = isTop ? T - depth : 0;
@@ -116,21 +74,20 @@ async function onePiece(ctx: Ctx, p: Params, notes: Diagnostic[]): Promise<Part[
   };
   // Keep faces separate: both use the same physical polygon plane, but upper and
   // lower details have different Z and are fully supported by their carved pockets.
-  const mergedA = mergeRegions(ctx, [...A, ...border]);
-  const mergedB = mergeRegions(ctx, [...B, ...border.map(x => ({ ...x, section: x.section.scale([-1, 1]) }))]);
+  const mergedA = distinctColors(ctx, [...border, ...A]);
+  const mergedB = distinctColors(ctx, [...border.map(x => ({ ...x, section: x.section.scale([-1, 1]) })), ...B]);
   addDetails(mergedA, 'a');
   addDetails(mergedB, 'b');
 
   if (stripes.length) {
-    const depth = Math.max(.6, T - 1.2);
-    const z0 = (T - depth) / 2;
+    // Clip insert patches to the shaped exterior so rounded/chamfered lips remain
+    // printable. Each barrel patch is a distinct, correctly registered 3D body.
+    const original = shapeFace(ctx, p, T);
     for (const stripe of stripes) {
-      const slot = pocketSolid(ctx, stripe.section, z0, depth);
-      // Respect the shaped exterior at either end: leave the bevel untouched.
-      const original = shapeFace(ctx, p, T);
-      const fitted = slot.intersect(original);
+      const fitted = stripe.solid.intersect(original);
+      if (fitted.isEmpty()) continue;
       body = body.subtract(fitted);
-      colorParts.push({ solid: fitted, color: stripe.color, name: 'Edge stripes', group: 'coin' });
+      colorParts.push({ solid: fitted, color: stripe.color, name: stripe.name, group: 'coin' });
     }
   }
   // Since a two-faced coin can have negative Z for embossed bottom markings,
@@ -155,8 +112,8 @@ async function onePiece(ctx: Ctx, p: Params, notes: Diagnostic[]): Promise<Part[
  */
 async function faceUpHalves(ctx: Ctx, p: Params, notes: Diagnostic[]): Promise<Part[]> {
   const R = p.diameter / 2, T = p.thickness / 2, depth = Math.min(p.artDepth, T * .5);
-  const safeR = Math.max(3.5, R - p.rimWidth - p.safeMargin);
-  const decorative = decorations(ctx, p);
+  const safeR = Math.max(3.5, Math.min(p.centerFieldDiameter / 2 - p.safeMargin, R - p.rimWidth - p.safeMargin));
+  const decorative = faceDecorations(ctx, p);
   const parts: Part[] = [];
   const gap = p.diameter + 12;
   const slotRadius = R * .51, slotWidth = 2.6;
@@ -168,7 +125,7 @@ async function faceUpHalves(ctx: Ctx, p: Params, notes: Diagnostic[]): Promise<P
     let core = shapeFace(ctx, p, T);
     core = core.subtract(ctx.extrude(socket, socketDepth));
     const artwork = await faceInk(ctx, face, faceParams(p, face), safeR, notes, false);
-    const colorPieces = mergeRegions(ctx, [...artwork, ...decorative]);
+    const colorPieces = distinctColors(ctx, [...decorative, ...artwork]);
     const group = face === 'a' ? 'front-half' : 'back-half';
     for (const [i, piece] of colorPieces.entries()) {
       const recess = Math.min(depth, T * .4);
@@ -181,6 +138,14 @@ async function faceUpHalves(ctx: Ctx, p: Params, notes: Diagnostic[]): Promise<P
         const insert = ctx.part(ctx.extrude(shrunk, height, z0).translate([offsetX, 0, 0]), (face === 'a' ? 'Front' : 'Back') + ' ink ' + (i + 1), piece.color, { group });
         if (insert) parts.push(insert);
       }
+    }
+    // Side inserts retain the same barrel motif on both print-up half-discs.
+    for (const stripe of barrelDecorations(ctx, p, T)) {
+      const insert = stripe.solid.intersect(shapeFace(ctx, p, T));
+      if (insert.isEmpty()) continue;
+      core = core.subtract(insert);
+      const part = ctx.part(insert.translate([offsetX, 0, 0]), (face === 'a' ? 'Front' : 'Back') + ' ' + stripe.name, stripe.color, { group });
+      if (part) parts.push(part);
     }
     const base = ctx.part(core.translate([offsetX, 0, 0]), face === 'a' ? 'Front half' : 'Back half', p.bodyColor, { group });
     if (base) parts.unshift(base);

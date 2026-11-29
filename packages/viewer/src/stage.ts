@@ -13,7 +13,7 @@ import * as THREE from 'three';
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
 import { addLights, partObject, plateObject } from './look';
 
-export type ViewPreset = 'iso' | 'top' | 'front' | 'side';
+export type ViewPreset = 'iso' | 'top' | 'bottom' | 'front' | 'side';
 
 export interface StageOptions {
   background?: string;
@@ -30,6 +30,8 @@ export interface Stage {
   setTheme(t: StageOptions): void;
   /** Frames the model; `preset` also turns the camera to that view, and `zoom` > 1 comes closer than the fit. */
   fit(preset?: ViewPreset, zoom?: number): void;
+  /** Preview-only orbit; full turn reveals the front, edge and reverse face. */
+  orbit(phase: number): void;
   setWireframe(on: boolean): void;
   /** Hides or shows parts by name (for "show only the base" toggles). */
   setHidden(names: readonly string[]): void;
@@ -49,6 +51,7 @@ const ISO = new THREE.Vector3(1, -1.25, 0.95).normalize();
 const DIRS: Record<ViewPreset, THREE.Vector3> = {
   iso: ISO,
   top: new THREE.Vector3(0, -0.0001, 1).normalize(),
+  bottom: new THREE.Vector3(0, 0.0001, -1).normalize(),
   front: new THREE.Vector3(0, -1, 0.0001).normalize(),
   side: new THREE.Vector3(1, 0, 0.0001).normalize(),
 };
@@ -158,6 +161,18 @@ export function createStage(host: HTMLElement, opts: StageOptions = {}): Stage {
     camera.near = Math.max(0.1, dist / 200);
     camera.far = dist * 50;
     camera.updateProjectionMatrix();
+    invalidate();
+  }
+
+  function orbit(phase: number) {
+    const distance = camera.position.distanceTo(controls.target);
+    const dir = new THREE.Vector3(
+      Math.cos(phase), -Math.sin(phase), Math.cos(phase * .5) * .95,
+    ).normalize();
+    camera.position.copy(controls.target).addScaledVector(dir, distance);
+    camera.up.set(0, 0, 1);
+    camera.lookAt(controls.target);
+    controls.update();
     invalidate();
   }
 
@@ -455,6 +470,7 @@ export function createStage(host: HTMLElement, opts: StageOptions = {}): Stage {
       applyTheme();
     },
     fit,
+    orbit,
     setHandles,
     setWireframe(on) {
       wire = on;
