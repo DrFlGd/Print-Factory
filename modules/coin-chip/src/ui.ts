@@ -1,4 +1,4 @@
-import type { ModuleUI, PickedFile } from '@pf/core';
+import type { BuildResult, ModuleUI, PickedFile, Part } from '@pf/core';
 import { decodePicked, h, prepareImage, tracedPreview } from '@pf/shell';
 import type { PreparedImage } from '@pf/shell';
 
@@ -9,6 +9,87 @@ const fileImage = /\.(png|jpe?g|webp|bmp|gif|avif|svg)$/i;
 export function ui(api: ModuleUI): () => void {
   let dropTarget: 'a' | 'b' = 'a';
   const stops: (() => void)[] = [];
+  // This preview is intentionally separate from printable geometry and 3MF exports.
+  // A normal chip is one solid viewed from above or below; two-half prints have
+  // physically separated front/back groups which are both viewed from above.
+  type View = 'front' | 'back' | 'both' | 'turntable';
+  let mode: View = 'both';
+  let latest: BuildResult | undefined;
+  let timer: number | undefined;
+  let orbitPhase = 0;
+  let previewRequest = 0;
+  const viewerPanel = api.panel({ title: 'Front · Back · Both · Turntable', side: 'right', id: 'coin-dual-preview' });
+  const viewButtons = new Map<View, HTMLButtonElement>();
+  const viewBar = h('div', { class: 'pf-image-actions' });
+  const snapshotPanel = h('div', { class: 'pf-coin-two-faces', style: 'display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:10px' });
+  const hint = h('p', { class: 'pf-muted' }, 'Compare both sides here. Front and Back also rotate the main 3D view. The turntable reveals the barrel and reverse.');
+  viewerPanel.append(viewBar, hint, snapshotPanel);
+
+  async function renderBoth() {
+    const result = latest;
+    const ticket = ++previewRequest;
+    if (!result || mode !== 'both') return;
+    snapshotPanel.replaceChildren(h('p', { class: 'pf-muted' }, 'Rendering both faces…'));
+    const halves = Boolean(api.values().separateFaces);
+    const pick = (which: 'front' | 'back'): readonly Part[] => {
+      if (!halves) return result.parts;
+      const group = which === 'front' ? 'front-half' : 'back-half';
+      return result.parts.filter(p => p.group === group);
+    };
+    try {
+      const imageA = await api.picture(pick('front'), { width: 230, height: 230, view: 'top' });
+      const imageB = await api.picture(pick('back'), { width: 230, height: 230, view: halves ? 'top' : 'bottom' });
+      if (ticket !== previewRequest || mode !== 'both') return;
+      const card = (title: string, src: string) => h('div', { class: 'pf-coin-face' },
+        h('strong', null, title), h('img', { src, alt: title + ' coin artwork', style: 'display:block;width:100%;height:auto;aspect-ratio:1 / 1;object-fit:contain' }));
+      snapshotPanel.replaceChildren(card('Side A · Front', imageA), card('Side B · Back', imageB));
+    } catch (error) {
+      if (ticket === previewRequest) snapshotPanel.replaceChildren(
+        h('p', { class: 'pf-muted' }, 'Image thumbnails unavailable; use Front and Back to inspect the 3D stage.'));
+      console.warn('Coin face preview', error);
+    }
+  }
+  function selectView(next: View) {
+    mode = next;
+    previewRequest++;
+    if (timer !== undefined) { window.clearInterval(timer); timer = undefined; }
+    for (const [name, button] of viewButtons) {
+      button.className = name === mode ? 'pf-btn pf-btn-primary' : 'pf-btn';
+      button.setAttribute('aria-pressed', String(name === mode));
+    }
+    snapshotPanel.hidden = mode !== 'both';
+    if (mode === 'front') api.view3d('top');
+    else if (mode === 'back') api.view3d(api.values().separateFaces ? 'top' : 'bottom');
+    else if (mode === 'both') {
+      api.view3d('iso');
+      void renderBoth();
+    } else {
+      api.view3d('iso');
+      orbitPhase = 0;
+      timer = window.setInterval(() => {
+        orbitPhase = (orbitPhase + .11) % (Math.PI * 4);
+        api.orbit3d(orbitPhase);
+      }, 100);
+    }
+  }
+  for (const [name, label] of [
+    ['front', 'Front'], ['back', 'Back'], ['both', 'Both'], ['turntable', 'Turntable'],
+  ] as [View, string][]) {
+    const button = h('button', { type: 'button', class: 'pf-btn', 'aria-pressed': 'false' }, label);
+    button.addEventListener('click', () => selectView(name));
+    viewButtons.set(name, button);
+    viewBar.append(button);
+  }
+  stops.push(api.onResult(result => {
+    latest = result;
+    // On initial build the stage fits automatically; restore the selected view
+    // after mesh update, or refresh thumbnail comparison after edits.
+    if (mode === 'both') void renderBoth();
+    else if (mode !== 'turntable') api.view3d(mode === 'front' || api.values().separateFaces ? 'top' : 'bottom');
+  }));
+  selectView('both');
+  stops.push(() => { if (timer !== undefined) window.clearInterval(timer); previewRequest++; });
+
   for (const face of ['a', 'b'] as const) {
     const label = face === 'a' ? 'Side A — front' : 'Side B — back';
     const panel = api.panel({ title: label + ' · artwork upload', id: 'coin-art-' + face });
