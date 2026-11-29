@@ -114,7 +114,7 @@ export function faceDecorations(ctx: Ctx, p: Params): Detail[] {
     if (blocksB.length) out.push({ section: ctx.CrossSection.union(blocksB).intersect(circleClip), color: p.alternateSpotColor, name: 'alternate face spots' });
   }
 
-  if (p.innerDashCount) {
+  if (p.innerRingStyle === 'dashed' && p.innerDashCount > 0) {
     const dashR = Math.max(centerRadius + .5, R - outerWidth - innerWidth * .5);
     const pieces: CrossSection[] = [];
     for (let i = 0; i < p.innerDashCount; i++) {
@@ -150,7 +150,7 @@ export function barrelDecorations(ctx: Ctx, p: Params, totalThickness: number, z
     (p.edgeStripe === 'none' ? 'none' : 'classic') : p.barrelPattern;
   if (pattern === 'none') return [];
   const R = p.diameter / 2;
-  const n = Math.max(4, Math.round(p.barrelSegmentCount));
+  const n = Math.max(4, Math.round(p.barrelPattern === 'legacy' ? p.stripeCount : p.barrelSegmentCount));
   const count = pattern === 'denomination' ? Math.max(4, Math.round(n / 2)) : n;
   const rows = pattern === 'apache' ? 4 : pattern === 'segmented' ? 2 : 1;
   const patchHeight = Math.max(.25, Math.min(totalThickness * .8 / rows, p.barrelPatternHeight / rows));
@@ -164,7 +164,7 @@ export function barrelDecorations(ctx: Ctx, p: Params, totalThickness: number, z
       const pitch = 2 * Math.PI / count;
       const a = (i + (pattern === 'apache' ? row * .5 : 0)) * pitch + p.barrelPatternOffset * Math.PI / 180;
       const radial = Math.min(.45, (pattern === 'apache' ? p.barrelPatternWidth * .45 :
-        pattern === 'segmented' ? p.barrelPatternWidth * .6 : p.barrelPatternWidth) / (2 * R));
+        pattern === 'segmented' ? p.barrelPatternWidth * .6 : (p.barrelPattern === 'legacy' ? p.stripeWidth : p.barrelPatternWidth)) / (2 * R));
       const span = pattern === 'alternating' ? Math.min(pitch * .46, radial) : Math.min(pitch * .42, radial);
       const pts: number[] = [];
       for (let j = 0; j <= 6; j++) {
