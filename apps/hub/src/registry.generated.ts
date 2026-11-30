@@ -6,6 +6,7 @@ import thumb2 from '../../../modules/bubble-pop/thumbnail.png';
 import thumb3 from '../../../modules/business-card/thumbnail.png';
 import thumb4 from '../../../modules/cable-organiser/thumbnail.png';
 import thumb5 from '../../../modules/clicker/thumbnail.png';
+import thumb6 from '../../../modules/coin-chip/thumbnail.png';
 import thumb9 from '../../../modules/foldbox/thumbnail.png';
 import thumb10 from '../../../modules/frame-kit/thumbnail.png';
 import thumb11 from '../../../modules/gearbox/thumbnail.png';
@@ -57,8 +58,9 @@ export const modules: ModuleEntry[] = [
     thumbnail: thumb5,
   },
   {
-    manifest: {"id":"coin-chip","name":"Coins & Poker Chips","summary":"Two-sided multicolor poker chips and coins with text, SVGs, pictures, casino spot/ring/barrel designs and four preview modes.","version":"1.2.3","engine":"manifold","process":"3d-print","category":"gifts","tags":["poker chips","coins","challenge coins","heads tails","multicolor","two sided","text","image","vector","inlay","3mf","casino","edge stripes","dice ring","card suits","poker chips preview"],"exports":["3mf","stl","obj","svg","dxf","zip"],"thumbnail":{"preset":"all-in"},"license":"MIT","credits":"Original Print Factory generator using the bundled MIT-licensed Tabler symbols."},
+    manifest: {"id":"coin-chip","name":"Coins & Poker Chips","summary":"Poker chips, challenge coins, decision coins and tokens: 51 templates, curved rim text, raised rims, reeded or notched edges, textures and multicolor 3MF.","version":"2.0.0","engine":"manifold","process":"3d-print","category":"gifts","tags":["poker chips","coins","challenge coins","heads tails","multicolor","two sided","text","image","vector","inlay","3mf","casino","edge stripes","dice ring","card suits","poker chips preview","rim text","reeded edge","raised rim","challenge coin","arcade token","bimetal","scalloped","polygon coin","board game coins"],"exports":["3mf","stl","obj","svg","dxf","zip"],"thumbnail":{"preset":"all-in"},"license":"MIT","credits":"Original Print Factory generator using the bundled MIT-licensed Tabler symbols.","screenshots":["challenge","fantasy-gold"]},
     load: () => import('../../../modules/coin-chip/src/index'),
+    thumbnail: thumb6,
   },
   {
     manifest: {"id":"cookie-cutter","name":"Cookie Cutter Studio","summary":"104 ready shapes, text, SVG or photo cookie cutters with imprint stamps; decorating stencils, texture rollers, mirrored and grid sets, alphabet exports and 1:1 PDF outlines.","version":"1.0.0","engine":"manifold","process":"3d-print","category":"gifts","tags":["cookie cutter","baking","christmas","imprint","stamp","stencil","roller","alphabet","SVG","picture"],"exports":["3mf","stl","obj","svg","dxf","zip"],"license":"MIT","credits":"Independent geometry and UI built for Print Factory following the user-provided reference screenshots."},

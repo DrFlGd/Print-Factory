@@ -201,4 +201,75 @@ describe('Coins & Poker Chips', () => {
       expect(r.diagnostics?.filter(d => d.level === 'error')).toEqual([]);
     }
   }, 60000);
+
+  it('makes polygon and scalloped coins at the requested size', async () => {
+    for (const shape of ['polygon', 'scalloped'] as const) {
+      const r = await run({ style: 'token', shape, sides: 8, lobes: 12, diameter: 40 });
+      const b = partBounds(r.parts);
+      expect(b.max[0] - b.min[0]).toBeLessThanOrEqual(40.01);
+      expect(b.max[0] - b.min[0]).toBeGreaterThan(36);
+      expect(r.diagnostics?.filter(d => d.level === 'error')).toEqual([]);
+    }
+  }, 60000);
+
+  it('cuts reeds and notches into the edge and a groove round it', async () => {
+    const plain = await run({ style: 'token', aText: '', bSource: 'text', bText: '' });
+    const tris = (r: typeof plain) => r.parts.reduce((n, part) => n + part.indices.length, 0);
+    for (const edgeTexture of ['reeded', 'notched', 'grooved'] as const) {
+      const r = await run({ style: 'token', aText: '', bSource: 'text', bText: '', edgeTexture, edgeCount: 60 });
+      expect(tris(r)).toBeGreaterThan(tris(plain));
+      expect(r.diagnostics?.filter(d => d.level === 'error')).toEqual([]);
+    }
+  }, 60000);
+
+  it('bends rim lettering round both faces and keeps it inside the coin', async () => {
+    const r = await run({ style: 'challenge', diameter: 50, aRimTop: 'TOP LINE', aRimBottom: 'BOTTOM', bRimTop: 'BACK', rimTextColor: [200, 30, 30] });
+    const front = r.parts.find(p => p.name.startsWith('Front') && p.name.includes('rim lettering'));
+    const back = r.parts.find(p => p.name.startsWith('Back') && p.name.includes('rim lettering'));
+    expect(front?.color).toEqual([200, 30, 30]);
+    expect(back).toBeDefined();
+    const b = partBounds([front!]);
+    expect(Math.max(-b.min[0], b.max[0], -b.min[1], b.max[1])).toBeLessThan(25);
+    expect(b.max[1]).toBeGreaterThan(15);
+    expect(b.min[1]).toBeLessThan(-15);
+  }, 60000);
+
+  it('sinks the field below a raised rim on both faces', async () => {
+    const r = await run({ style: 'challenge', border: 'none', fieldRecess: .6, thickness: 4, aText: 'HI', bSource: 'text', bText: 'HO' });
+    const front = partBounds([r.parts.find(p => p.name.startsWith('Front lettering'))!]);
+    const back = partBounds([r.parts.find(p => p.name.startsWith('Back lettering'))!]);
+    expect(front.max[2]).toBeCloseTo(4 - .6, 2);
+    expect(back.min[2]).toBeCloseTo(.6, 2);
+    expect(partBounds(r.parts).max[2]).toBeCloseTo(4, 2);
+  }, 60000);
+
+  it('drills holes through every part and makes a two-tone center', async () => {
+    for (const hole of ['round', 'square', 'keyring'] as const) {
+      const r = await run({ style: 'token', hole, holeSize: 6, twoTone: true, twoToneColor: [1, 2, 3] });
+      expect(r.parts.find(p => p.name === 'Center core')?.color).toEqual([1, 2, 3]);
+      expect(r.diagnostics?.filter(d => d.level === 'error')).toEqual([]);
+      expect(r.drawing?.layers[0]?.contours.length).toBeGreaterThan(1);
+    }
+  }, 60000);
+
+  it('textures the field, engraved or as its own colour', async () => {
+    const engraved = await run({ style: 'challenge', fieldPattern: 'sunburst', aText: 'A', bSource: 'text', bText: 'B' });
+    expect(engraved.parts.some(p => p.name.includes('field pattern'))).toBe(false);
+    const colored = await run({ style: 'challenge', fieldPattern: 'hexagons', patternFinish: 'color', patternColor: [9, 9, 9], patternFaces: 'a' });
+    const parts = colored.parts.filter(p => p.name.includes('field pattern'));
+    expect(parts).toHaveLength(1);
+    expect(parts[0]!.color).toEqual([9, 9, 9]);
+  }, 60000);
+
+  it('leaves casino spots and barrel stripes to poker chips', async () => {
+    const r = await run({ style: 'token' });
+    expect(r.parts.some(p => /casino|barrel|inner ring|dash/i.test(p.name))).toBe(false);
+  }, 60000);
+
+  it('ships many templates across every coin type', () => {
+    const types = new Set(presets.map(p => (p.values as Partial<Params>).style ?? 'poker'));
+    expect([...types].sort()).toEqual(['challenge', 'decision', 'poker', 'token']);
+    expect(presets.length).toBeGreaterThanOrEqual(45);
+  });
 });
+
