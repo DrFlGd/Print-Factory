@@ -101,6 +101,23 @@ for (const id of ids) {
   }
   if (s.error) fail(id, `default build failed: ${s.error}`);
   if (!s.parts && !s.layers) fail(id, 'default build made nothing');
+  if (id === 'coin-chip' && !s.error) {
+    // Regression: the stock "Are you all in?" chip must never revert to
+    // independently positioned face blocks and barrel stripes.
+    const linked = await page.evaluate(() => {
+      const mounted = window.__pf?.mounted;
+      const names = (mounted?.state?.result?.parts ?? []).map(part => part.name);
+      return {
+        mode: mounted?.values?.edgeInsertMode ?? mounted?.state?.values?.edgeInsertMode,
+        linked: names.filter(name => name.includes('continuous casino edge insert')).length,
+        disconnected: names.filter(name => name.includes('barrel row') || name.includes('casino face spots')).length,
+      };
+    });
+    if (linked.linked !== 6 || linked.disconnected !== 0) {
+      fail(id, `starter has disconnected edge spots (linked=${linked.linked}, separate=${linked.disconnected})`);
+    }
+    await page.locator('.pf-stage').screenshot({ path: join(OUT, 'coin-chip--starter-iso.png') });
+  }
   await page.waitForTimeout(300);
   await page.screenshot({ path: join(OUT, `${id}.png`) });
   const ink = await stageInk();

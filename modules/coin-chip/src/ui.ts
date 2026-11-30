@@ -27,6 +27,28 @@ export function ui(api: ModuleUI): () => void {
   const hint = h('p', { class: 'pf-muted' }, 'Compare both sides here. Front and Back also rotate the main 3D view. The turntable reveals the barrel and reverse.');
   viewerPanel.append(viewBar, hint, snapshotPanel);
 
+  // Older saved projects may still have disconnected face/barrel patches.
+  // Offer an explicit one-click repair without altering user-saved designs.
+  const upgrade = api.panel({ title: 'Fix casino edge bands', id: 'coin-connect-existing-bands' });
+  const connectButton = h('button', { type: 'button', class: 'pf-btn pf-btn-primary' },
+    'Connect spots across both faces and edge');
+  upgrade.append(
+    h('p', { class: 'pf-muted' },
+      'This project uses the older separate face and barrel spots. Connect them into matching, full-thickness casino inserts.'),
+    connectButton);
+  connectButton.addEventListener('click', () => {
+    api.set('edgeInsertMode', 'through');
+    api.toast('Connected casino edge inserts enabled.', 'success');
+  });
+  function showUpgrade() {
+    const values = api.values();
+    upgrade.hidden = !(values.style === 'poker' &&
+      values.surface === 'inlay' && values.edgeInsertMode === 'surface' &&
+      Number(values.spotCount) > 0);
+  }
+  stops.push(api.onValues(showUpgrade));
+  showUpgrade();
+
   async function renderBoth() {
     const result = latest;
     const ticket = ++previewRequest;

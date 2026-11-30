@@ -3,7 +3,9 @@
     "id": "all-in",
     "name": "Are you all in?",
     "description": "Classic poker chip with the question on the front and a thumbs-up on the reverse.",
-    "values": {}
+    "values": {
+      "edgeInsertMode": "through"
+    }
   },
   {
     "id": "challenge",
@@ -40,7 +42,8 @@
         241,
         202,
         98
-      ]
+      ],
+      "edgeInsertMode": "surface"
     }
   },
   {
@@ -65,7 +68,8 @@
         231,
         188,
         77
-      ]
+      ],
+      "edgeInsertMode": "surface"
     }
   },
   {
@@ -90,7 +94,8 @@
         213,
         49,
         61
-      ]
+      ],
+      "edgeInsertMode": "surface"
     }
   },
   {
@@ -114,7 +119,8 @@
         213,
         49,
         61
-      ]
+      ],
+      "edgeInsertMode": "surface"
     }
   },
   {
@@ -145,7 +151,8 @@
         249,
         228,
         193
-      ]
+      ],
+      "edgeInsertMode": "surface"
     }
   },
   {
@@ -160,7 +167,8 @@
       "aSource": "text",
       "aText": "ONE\nDRINK",
       "bSource": "symbol",
-      "bSymbol": "tabler:mug"
+      "bSymbol": "tabler:mug",
+      "edgeInsertMode": "surface"
     }
   },
   {
@@ -181,7 +189,8 @@
         35,
         64,
         103
-      ]
+      ],
+      "edgeInsertMode": "surface"
     }
   },
   {
@@ -196,7 +205,8 @@
       "aSource": "text",
       "aText": "GO FOR\nIT",
       "bSource": "text",
-      "bText": "WAIT"
+      "bText": "WAIT",
+      "edgeInsertMode": "surface"
     }
   },
   {
@@ -211,7 +221,8 @@
       "bSymbol": "tabler:heart",
       "surface": "inlay",
       "border": "single",
-      "edgeStripe": "none"
+      "edgeStripe": "none",
+      "edgeInsertMode": "surface"
     }
   },
   {
@@ -385,7 +396,8 @@
       "aSource": "text",
       "aText": "",
       "bSource": "text",
-      "bText": ""
+      "bText": "",
+      "edgeInsertMode": "surface"
     }
   },
   {
@@ -479,7 +491,8 @@
         246,
         245,
         232
-      ]
+      ],
+      "edgeInsertMode": "surface"
     }
   },
   {
@@ -530,7 +543,8 @@
       "aSource": "text",
       "aText": "",
       "bSource": "text",
-      "bText": ""
+      "bText": "",
+      "edgeInsertMode": "surface"
     }
   },
   {

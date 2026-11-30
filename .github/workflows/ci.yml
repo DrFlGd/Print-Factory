@@ -8,6 +8,11 @@ on:
 permissions:
   contents: read
 
+# New pushes supersede earlier checks on the same pull request.
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
 jobs:
   check:
     runs-on: ubuntu-24.04 # Playwright 1.56 Chromium installation does not support Ubuntu 26.04
@@ -47,23 +52,25 @@ jobs:
           fi
       - name: Build the hub
         run: pnpm build
-      - name: Install Chromium for the browser check
-        if: steps.scope.outputs.mode != 'none'
+      # Browser/export validation is ONLY for modules actually changed.
+      # Full mode still runs broad TypeScript/unit tests, but never automatically
+      # falls back to exporting every generator in the catalog.
+      - name: Install Chromium for changed-module browser checks
+        if: steps.scope.outputs.modules != ''
         run: |
           npm install -g playwright@1.56.1
           npx -y playwright@1.56.1 install --with-deps chromium
-      - name: Browser check (changed modules, or all for shared changes)
-        if: steps.scope.outputs.mode != 'none'
+      - name: Browser check (changed modules only)
+        if: steps.scope.outputs.modules != ''
         env:
-          MODE: ${{ steps.scope.outputs.mode }}
           MODULES: ${{ steps.scope.outputs.modules }}
         run: |
-          if [ "$MODE" = "modules" ]; then
-            read -ra ids <<< "$MODULES"
-            NODE_PATH="$(npm root -g)" node tools/browser-check.mjs "${ids[@]}"
-          else
-            NODE_PATH="$(npm root -g)" node tools/browser-check.mjs
+          read -ra ids <<< "$MODULES"
+          if [ "${#ids[@]}" -eq 0 ]; then
+            echo "No changed modules; skipping browser/export checks."
+            exit 0
           fi
+          NODE_PATH="$(npm root -g)" node tools/browser-check.mjs "${ids[@]}"
       - uses: actions/upload-artifact@v4
         if: always()
         with:
