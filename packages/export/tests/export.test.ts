@@ -43,13 +43,13 @@ describe('3mf', () => {
     const xml = strFromU8(files['3D/3dmodel.model']!);
     // Some slicers ignore object pid/pindex and only parse per-triangle
     // properties on files not created by their own application.
-    const meshes = [...xml.matchAll(/<object\\b([^>]*)>([\\s\\S]*?<mesh>[\\s\\S]*?<\\/mesh>)[\\s\\S]*?<\\/object>/g)];
+    const meshes = [...xml.matchAll(/<object\b([^>]*)>([\s\S]*?<mesh>[\s\S]*?<\/mesh>)[\s\S]*?<\/object>/g)];
     expect(meshes).toHaveLength(3);
     for (const mesh of meshes) {
       const a = mesh[1]!, body = mesh[2]!;
-      const slot = Number(/\\bpindex="(\\d+)"/.exec(a)?.[1]);
+      const slot = Number(/\bpindex="(\d+)"/.exec(a)?.[1]);
       expect(slot).toBeGreaterThanOrEqual(0);
-      const triangles = [...body.matchAll(/<triangle\\b([^>]*)\\/>/g)];
+      const triangles = [...body.matchAll(/<triangle\b([^>]*)\/>/g)];
       expect(triangles).toHaveLength(12);
       for (const triangle of triangles) {
         const attrs = triangle[1]!;
