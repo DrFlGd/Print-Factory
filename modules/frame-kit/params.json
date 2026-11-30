@@ -1,0 +1,1894 @@
+{
+  "groups": [
+    "Picture",
+    "Profile",
+    "Corners",
+    "Texture",
+    "Pattern",
+    "Words and art",
+    "Text 1",
+    "Text 2",
+    "Text 3",
+    "Graphic 1",
+    "Graphic 2",
+    "Graphic 3",
+    "Back and stand",
+    "Colours",
+    "Preview"
+  ],
+  "parameters": [
+    {
+      "name": "photo",
+      "label": "Picture size",
+      "type": "enum",
+      "default": "4x6",
+      "group": "Picture",
+      "options": [
+        {
+          "value": "4x6",
+          "label": "4 × 6 in"
+        },
+        {
+          "value": "5x7",
+          "label": "5 × 7 in"
+        },
+        {
+          "value": "3.5x5",
+          "label": "3.5 × 5 in"
+        },
+        {
+          "value": "2x3",
+          "label": "2 × 3 in"
+        },
+        {
+          "value": "5x5",
+          "label": "5 × 5 in"
+        },
+        {
+          "value": "6x8",
+          "label": "6 × 8 in"
+        },
+        {
+          "value": "8x8",
+          "label": "8 × 8 in"
+        },
+        {
+          "value": "8x10",
+          "label": "8 × 10 in"
+        },
+        {
+          "value": "a6",
+          "label": "A6"
+        },
+        {
+          "value": "a5",
+          "label": "A5"
+        },
+        {
+          "value": "a4",
+          "label": "A4"
+        },
+        {
+          "value": "mini",
+          "label": "Instant mini"
+        },
+        {
+          "value": "isq",
+          "label": "Instant square"
+        },
+        {
+          "value": "iwide",
+          "label": "Instant wide"
+        },
+        {
+          "value": "custom",
+          "label": "Custom size"
+        }
+      ],
+      "description": "The print the frame is made for. The rabbet behind the lip is sized to it with 0.5 mm to spare all round."
+    },
+    {
+      "name": "orientation",
+      "label": "Orientation",
+      "type": "enum",
+      "default": "portrait",
+      "group": "Picture",
+      "widget": "segmented",
+      "options": [
+        {
+          "value": "portrait",
+          "label": "Portrait"
+        },
+        {
+          "value": "landscape",
+          "label": "Landscape"
+        }
+      ]
+    },
+    {
+      "name": "customWidth",
+      "label": "Width",
+      "type": "number",
+      "default": 100,
+      "min": 20,
+      "max": 320,
+      "step": 0.5,
+      "unit": "mm",
+      "group": "Picture",
+      "showIf": "photo == 'custom'"
+    },
+    {
+      "name": "customHeight",
+      "label": "Height",
+      "type": "number",
+      "default": 150,
+      "min": 20,
+      "max": 320,
+      "step": 0.5,
+      "unit": "mm",
+      "group": "Picture",
+      "showIf": "photo == 'custom'"
+    },
+    {
+      "name": "lip",
+      "label": "Lip over the picture",
+      "type": "number",
+      "default": 5,
+      "min": 2,
+      "max": 15,
+      "step": 0.5,
+      "unit": "mm",
+      "group": "Picture",
+      "description": "How far the frame's lip covers the edge of the picture (or mat) all round."
+    },
+    {
+      "name": "mat",
+      "label": "Printed mat",
+      "type": "boolean",
+      "default": false,
+      "group": "Picture",
+      "description": "A flat card-like border (passe-partout) printed to lie in front of the picture."
+    },
+    {
+      "name": "matBorder",
+      "label": "Mat border",
+      "type": "number",
+      "default": 22,
+      "min": 5,
+      "max": 80,
+      "step": 1,
+      "unit": "mm",
+      "group": "Picture",
+      "showIf": "mat",
+      "description": "The mat's width round the picture; the frame grows by this much on every side."
+    },
+    {
+      "name": "matBevel",
+      "label": "Bevelled window",
+      "type": "boolean",
+      "default": true,
+      "group": "Picture",
+      "showIf": "mat",
+      "advanced": true,
+      "description": "A 45° bevel round the mat's window, like a hand-cut mat."
+    },
+    {
+      "name": "glazing",
+      "label": "Glass or acrylic",
+      "type": "enum",
+      "default": "none",
+      "group": "Picture",
+      "widget": "segmented",
+      "options": [
+        {
+          "value": "none",
+          "label": "None"
+        },
+        {
+          "value": "1",
+          "label": "1 mm"
+        },
+        {
+          "value": "2",
+          "label": "2 mm"
+        },
+        {
+          "value": "3",
+          "label": "3 mm"
+        }
+      ],
+      "description": "Room in the rabbet for a sheet in front of the picture. Cut it to the picture size (or the mat's outer size)."
+    },
+    {
+      "name": "rabbetExtra",
+      "label": "Extra rabbet depth",
+      "type": "number",
+      "default": 0,
+      "min": 0,
+      "max": 20,
+      "step": 0.5,
+      "unit": "mm",
+      "group": "Picture",
+      "advanced": true,
+      "description": "More room behind the lip, for a canvas panel, thick card or a stack of prints."
+    },
+    {
+      "name": "profile",
+      "label": "Profile",
+      "type": "enum",
+      "default": "ogee",
+      "group": "Profile",
+      "widget": "cards",
+      "options": [
+        {
+          "value": "flat",
+          "label": "Flat"
+        },
+        {
+          "value": "soft",
+          "label": "Soft"
+        },
+        {
+          "value": "bevel",
+          "label": "Bevel"
+        },
+        {
+          "value": "reverse",
+          "label": "Reverse"
+        },
+        {
+          "value": "cove",
+          "label": "Cove"
+        },
+        {
+          "value": "cushion",
+          "label": "Cushion"
+        },
+        {
+          "value": "ogee",
+          "label": "Ogee"
+        },
+        {
+          "value": "stepped",
+          "label": "Stepped"
+        },
+        {
+          "value": "beaded",
+          "label": "Beaded"
+        },
+        {
+          "value": "ridge",
+          "label": "Ridge"
+        },
+        {
+          "value": "rolling",
+          "label": "Rolling"
+        },
+        {
+          "value": "channel",
+          "label": "Channel"
+        }
+      ],
+      "description": "The shape of the face in cross-section. The Profile panel draws it with the picture, glass and back in place."
+    },
+    {
+      "name": "width",
+      "label": "Moulding width",
+      "type": "number",
+      "default": 26,
+      "min": 10,
+      "max": 80,
+      "step": 0.5,
+      "unit": "mm",
+      "group": "Profile",
+      "description": "How wide each side is, seen from the front."
+    },
+    {
+      "name": "depth",
+      "label": "Depth",
+      "type": "number",
+      "default": 16,
+      "min": 8,
+      "max": 50,
+      "step": 0.5,
+      "unit": "mm",
+      "group": "Profile",
+      "description": "Back to the highest point of the face. Raised automatically when the rabbet needs more room."
+    },
+    {
+      "name": "relief",
+      "label": "Relief",
+      "type": "number",
+      "default": 5,
+      "min": 0,
+      "max": 15,
+      "step": 0.5,
+      "unit": "mm",
+      "group": "Profile",
+      "description": "How much the profile rises and falls across the face."
+    },
+    {
+      "name": "joint",
+      "label": "Corner joints",
+      "type": "enum",
+      "default": "snap",
+      "group": "Corners",
+      "widget": "cards",
+      "options": [
+        {
+          "value": "snap",
+          "label": "Snap pegs",
+          "description": "Split pegs with barbs on the top and bottom pieces click into sockets in the sides."
+        },
+        {
+          "value": "pegs",
+          "label": "Glue pegs",
+          "description": "Solid pegs and sockets that line the corners up; a drop of glue holds them."
+        },
+        {
+          "value": "keys",
+          "label": "Butterfly keys",
+          "description": "Bow-tie keys pressed into pockets across each joint from the back, with glue."
+        },
+        {
+          "value": "plain",
+          "label": "Plain mitre",
+          "description": "Flat mitres to glue or tape."
+        }
+      ],
+      "description": "How the four pieces lock together at the corners."
+    },
+    {
+      "name": "fit",
+      "label": "Fit clearance",
+      "type": "number",
+      "default": 0.15,
+      "min": 0,
+      "max": 0.5,
+      "step": 0.05,
+      "unit": "mm",
+      "group": "Corners",
+      "advanced": true,
+      "description": "Gap per side between pegs and sockets, keys and pockets, and separate inlays and their pockets. Raise it if parts are too tight on your printer."
+    },
+    {
+      "name": "texture",
+      "label": "Texture",
+      "type": "enum",
+      "default": "wood",
+      "group": "Texture",
+      "widget": "cards",
+      "options": [
+        {
+          "value": "none",
+          "label": "Smooth"
+        },
+        {
+          "value": "wood",
+          "label": "Wood grain"
+        },
+        {
+          "value": "weathered",
+          "label": "Weathered wood"
+        },
+        {
+          "value": "reeded",
+          "label": "Reeded"
+        },
+        {
+          "value": "rope",
+          "label": "Rope"
+        },
+        {
+          "value": "knurl",
+          "label": "Knurl"
+        },
+        {
+          "value": "hammered",
+          "label": "Hammered"
+        },
+        {
+          "value": "stone",
+          "label": "Stone"
+        },
+        {
+          "value": "sand",
+          "label": "Sand"
+        },
+        {
+          "value": "ripple",
+          "label": "Ripples"
+        },
+        {
+          "value": "linen",
+          "label": "Linen"
+        },
+        {
+          "value": "brushed",
+          "label": "Brushed"
+        }
+      ],
+      "description": "Pressed into the face. Grain-like textures run along each piece and turn at the corners; stone, hammered, sand and ripples run on round the corners."
+    },
+    {
+      "name": "textureDepth",
+      "label": "Depth",
+      "type": "number",
+      "default": 0.5,
+      "min": 0.1,
+      "max": 2,
+      "step": 0.05,
+      "unit": "mm",
+      "group": "Texture",
+      "showIf": "texture != 'none'"
+    },
+    {
+      "name": "textureScale",
+      "label": "Scale",
+      "type": "number",
+      "default": 1,
+      "min": 0.3,
+      "max": 3,
+      "step": 0.05,
+      "unit": "x",
+      "group": "Texture",
+      "showIf": "texture != 'none'"
+    },
+    {
+      "name": "textureAngle",
+      "label": "Twist",
+      "type": "number",
+      "default": 45,
+      "min": 10,
+      "max": 80,
+      "step": 1,
+      "unit": "deg",
+      "group": "Texture",
+      "showIf": "texture == 'rope'"
+    },
+    {
+      "name": "seed",
+      "label": "Variation",
+      "type": "integer",
+      "default": 7,
+      "min": 1,
+      "max": 999,
+      "step": 1,
+      "group": "Texture",
+      "showIf": "texture != 'none' && texture != 'reeded' && texture != 'rope' && texture != 'knurl' && texture != 'ripple'",
+      "advanced": true,
+      "description": "Another roll of the same texture."
+    },
+    {
+      "name": "quality",
+      "label": "Detail",
+      "type": "enum",
+      "default": "standard",
+      "group": "Texture",
+      "widget": "segmented",
+      "showIf": "texture != 'none'",
+      "options": [
+        {
+          "value": "draft",
+          "label": "Draft"
+        },
+        {
+          "value": "standard",
+          "label": "Standard"
+        },
+        {
+          "value": "fine",
+          "label": "Fine"
+        }
+      ],
+      "description": "Mesh spacing for the texture: 0.9, 0.55 or 0.35 mm. Fine makes bigger files and slower previews."
+    },
+    {
+      "name": "pattern",
+      "label": "Pattern",
+      "type": "enum",
+      "default": "none",
+      "group": "Pattern",
+      "options": [
+        {
+          "value": "none",
+          "label": "None"
+        },
+        {
+          "value": "symbols",
+          "label": "Scattered icons"
+        },
+        {
+          "value": "hexagons",
+          "label": "Hexagons"
+        },
+        {
+          "value": "asanoha",
+          "label": "Asanoha"
+        },
+        {
+          "value": "seigaiha",
+          "label": "Seigaiha waves"
+        },
+        {
+          "value": "shippo",
+          "label": "Shippo circles"
+        },
+        {
+          "value": "stars",
+          "label": "Stars"
+        },
+        {
+          "value": "diamonds",
+          "label": "Diamonds"
+        },
+        {
+          "value": "dots",
+          "label": "Dots"
+        },
+        {
+          "value": "waves",
+          "label": "Waves"
+        },
+        {
+          "value": "blocks",
+          "label": "Blocks"
+        },
+        {
+          "value": "rays",
+          "label": "Rays"
+        },
+        {
+          "value": "dahlia",
+          "label": "Dahlia"
+        },
+        {
+          "value": "stripes",
+          "label": "Stripes"
+        },
+        {
+          "value": "chevron",
+          "label": "Chevron"
+        },
+        {
+          "value": "checks",
+          "label": "Checks"
+        }
+      ],
+      "description": "A repeating design over the whole face, in a second colour, raised or carved."
+    },
+    {
+      "name": "patternSymbol",
+      "label": "Icon",
+      "type": "symbol",
+      "default": "tabler:flower",
+      "group": "Pattern",
+      "showIf": "pattern == 'symbols'",
+      "description": "The icon scattered over the face, turned a little each time. Import your own SVG from the picker."
+    },
+    {
+      "name": "patternStyle",
+      "label": "Style",
+      "type": "enum",
+      "default": "color",
+      "group": "Pattern",
+      "widget": "segmented",
+      "showIf": "pattern != 'none'",
+      "options": [
+        {
+          "value": "color",
+          "label": "Colour inlay"
+        },
+        {
+          "value": "raised",
+          "label": "Raised"
+        },
+        {
+          "value": "carved",
+          "label": "Carved"
+        }
+      ],
+      "description": "Colour inlay lies flush in the face's top layers (needs a multi-colour printer); raised stands proud; carved cuts in."
+    },
+    {
+      "name": "patternSize",
+      "label": "Repeat",
+      "type": "number",
+      "default": 14,
+      "min": 4,
+      "max": 60,
+      "step": 0.5,
+      "unit": "mm",
+      "group": "Pattern",
+      "showIf": "pattern != 'none'"
+    },
+    {
+      "name": "patternWeb",
+      "label": "Line width",
+      "type": "number",
+      "default": 1.2,
+      "min": 0.4,
+      "max": 5,
+      "step": 0.1,
+      "unit": "mm",
+      "group": "Pattern",
+      "showIf": "pattern != 'none' && pattern != 'symbols' && pattern != 'dots'",
+      "description": "The gap left between the pattern's shapes."
+    },
+    {
+      "name": "patternAngle",
+      "label": "Angle",
+      "type": "number",
+      "default": 0,
+      "min": -90,
+      "max": 90,
+      "step": 1,
+      "unit": "deg",
+      "group": "Pattern",
+      "showIf": "pattern != 'none'"
+    },
+    {
+      "name": "patternDepth",
+      "label": "Depth",
+      "type": "number",
+      "default": 0.6,
+      "min": 0.2,
+      "max": 2,
+      "step": 0.1,
+      "unit": "mm",
+      "group": "Pattern",
+      "showIf": "pattern != 'none'",
+      "description": "How deep a colour inlay or carving goes, or how high a raised pattern stands."
+    },
+    {
+      "name": "patternClear",
+      "label": "Keep clear of words and art",
+      "type": "boolean",
+      "default": true,
+      "group": "Pattern",
+      "showIf": "pattern != 'none'",
+      "advanced": true,
+      "description": "Leaves a plain margin round text and graphics so they read clearly."
+    },
+    {
+      "name": "patternColor",
+      "label": "Pattern colour",
+      "type": "color",
+      "default": [
+        226,
+        120,
+        60
+      ],
+      "group": "Pattern",
+      "showIf": "pattern != 'none' && patternStyle != 'carved'",
+      "palette": [
+        [
+          226,
+          120,
+          60
+        ],
+        [
+          240,
+          236,
+          228
+        ],
+        [
+          30,
+          30,
+          32
+        ],
+        [
+          196,
+          160,
+          80
+        ],
+        [
+          46,
+          94,
+          70
+        ],
+        [
+          176,
+          48,
+          52
+        ],
+        [
+          60,
+          96,
+          160
+        ]
+      ]
+    },
+    {
+      "name": "artStyle",
+      "label": "Style",
+      "type": "enum",
+      "default": "inlay",
+      "group": "Words and art",
+      "widget": "cards",
+      "options": [
+        {
+          "value": "inlay",
+          "label": "Colour inlay",
+          "description": "Flush in the face's top layers, in its own colour: one multi-colour 3MF."
+        },
+        {
+          "value": "raised",
+          "label": "Raised",
+          "description": "Stands proud of the face in its own colour: one multi-colour 3MF."
+        },
+        {
+          "value": "carved",
+          "label": "Carved",
+          "description": "Cut into the face, one colour."
+        },
+        {
+          "value": "separate",
+          "label": "Separate inlays",
+          "description": "Printed flat on their own and glued into pockets in the face: any printer."
+        }
+      ],
+      "description": "How the text and graphics below are made."
+    },
+    {
+      "name": "artDepth",
+      "label": "Depth",
+      "type": "number",
+      "default": 0.6,
+      "min": 0.2,
+      "max": 2,
+      "step": 0.1,
+      "unit": "mm",
+      "group": "Words and art",
+      "showIf": "artStyle != 'raised'",
+      "description": "Inlay depth, carving depth or pocket depth."
+    },
+    {
+      "name": "artRaise",
+      "label": "Raised by",
+      "type": "number",
+      "default": 1.0,
+      "min": 0.3,
+      "max": 4,
+      "step": 0.1,
+      "unit": "mm",
+      "group": "Words and art",
+      "showIf": "artStyle == 'raised' || artStyle == 'separate'",
+      "description": "How far raised art, or a separate inlay, stands proud of the face."
+    },
+    {
+      "name": "text1",
+      "label": "Text",
+      "type": "string",
+      "default": "",
+      "maxLength": 60,
+      "group": "Text 1",
+      "placeholder": "Our first home",
+      "description": "Leave empty for none."
+    },
+    {
+      "name": "text1Font",
+      "label": "Font",
+      "type": "font",
+      "default": "playfair-display",
+      "group": "Text 1",
+      "showIf": "text1 != ''"
+    },
+    {
+      "name": "text1Size",
+      "label": "Letter height",
+      "type": "number",
+      "default": 7,
+      "min": 2,
+      "max": 40,
+      "step": 0.5,
+      "unit": "mm",
+      "group": "Text 1",
+      "showIf": "text1 != ''",
+      "description": "Height of a capital letter."
+    },
+    {
+      "name": "text1Place",
+      "label": "Where",
+      "type": "enum",
+      "default": "bottom",
+      "group": "Text 1",
+      "showIf": "text1 != ''",
+      "options": [
+        {
+          "value": "bottom",
+          "label": "Bottom"
+        },
+        {
+          "value": "top",
+          "label": "Top"
+        },
+        {
+          "value": "left",
+          "label": "Left side"
+        },
+        {
+          "value": "right",
+          "label": "Right side"
+        },
+        {
+          "value": "topLeft",
+          "label": "Top-left corner"
+        },
+        {
+          "value": "topRight",
+          "label": "Top-right corner"
+        },
+        {
+          "value": "bottomLeft",
+          "label": "Bottom-left corner"
+        },
+        {
+          "value": "bottomRight",
+          "label": "Bottom-right corner"
+        }
+      ],
+      "description": "Text on a side reads along it. Drag it in the Layout panel to fine-tune."
+    },
+    {
+      "name": "text1Offset",
+      "label": "Shift along, out",
+      "type": "vector",
+      "default": [
+        0,
+        0
+      ],
+      "min": -400,
+      "max": 400,
+      "step": 0.5,
+      "unit": "mm",
+      "labels": [
+        "Along",
+        "Out"
+      ],
+      "group": "Text 1",
+      "showIf": "text1 != ''",
+      "description": "Along the side, and out towards the frame's outer edge (in a corner: right and up)."
+    },
+    {
+      "name": "text1Angle",
+      "label": "Turn",
+      "type": "number",
+      "default": 0,
+      "min": -180,
+      "max": 180,
+      "step": 1,
+      "unit": "deg",
+      "group": "Text 1",
+      "showIf": "text1 != ''",
+      "advanced": true
+    },
+    {
+      "name": "text1Color",
+      "label": "Colour",
+      "type": "color",
+      "default": [
+        245,
+        242,
+        235
+      ],
+      "group": "Text 1",
+      "showIf": "text1 != '' && artStyle != 'carved'",
+      "palette": [
+        [
+          245,
+          242,
+          235
+        ],
+        [
+          30,
+          30,
+          32
+        ],
+        [
+          196,
+          160,
+          80
+        ],
+        [
+          176,
+          48,
+          52
+        ],
+        [
+          46,
+          94,
+          70
+        ],
+        [
+          60,
+          96,
+          160
+        ],
+        [
+          226,
+          120,
+          60
+        ]
+      ]
+    },
+    {
+      "name": "text2",
+      "label": "Text",
+      "type": "string",
+      "default": "",
+      "maxLength": 60,
+      "group": "Text 2",
+      "placeholder": "Est. 2024"
+    },
+    {
+      "name": "text2Font",
+      "label": "Font",
+      "type": "font",
+      "default": "great-vibes",
+      "group": "Text 2",
+      "showIf": "text2 != ''"
+    },
+    {
+      "name": "text2Size",
+      "label": "Letter height",
+      "type": "number",
+      "default": 6,
+      "min": 2,
+      "max": 40,
+      "step": 0.5,
+      "unit": "mm",
+      "group": "Text 2",
+      "showIf": "text2 != ''",
+      "description": "Height of a capital letter."
+    },
+    {
+      "name": "text2Place",
+      "label": "Where",
+      "type": "enum",
+      "default": "top",
+      "group": "Text 2",
+      "showIf": "text2 != ''",
+      "options": [
+        {
+          "value": "bottom",
+          "label": "Bottom"
+        },
+        {
+          "value": "top",
+          "label": "Top"
+        },
+        {
+          "value": "left",
+          "label": "Left side"
+        },
+        {
+          "value": "right",
+          "label": "Right side"
+        },
+        {
+          "value": "topLeft",
+          "label": "Top-left corner"
+        },
+        {
+          "value": "topRight",
+          "label": "Top-right corner"
+        },
+        {
+          "value": "bottomLeft",
+          "label": "Bottom-left corner"
+        },
+        {
+          "value": "bottomRight",
+          "label": "Bottom-right corner"
+        }
+      ],
+      "description": "Text on a side reads along it. Drag it in the Layout panel to fine-tune."
+    },
+    {
+      "name": "text2Offset",
+      "label": "Shift along, out",
+      "type": "vector",
+      "default": [
+        0,
+        0
+      ],
+      "min": -400,
+      "max": 400,
+      "step": 0.5,
+      "unit": "mm",
+      "labels": [
+        "Along",
+        "Out"
+      ],
+      "group": "Text 2",
+      "showIf": "text2 != ''",
+      "description": "Along the side, and out towards the frame's outer edge (in a corner: right and up)."
+    },
+    {
+      "name": "text2Angle",
+      "label": "Turn",
+      "type": "number",
+      "default": 0,
+      "min": -180,
+      "max": 180,
+      "step": 1,
+      "unit": "deg",
+      "group": "Text 2",
+      "showIf": "text2 != ''",
+      "advanced": true
+    },
+    {
+      "name": "text2Color",
+      "label": "Colour",
+      "type": "color",
+      "default": [
+        245,
+        242,
+        235
+      ],
+      "group": "Text 2",
+      "showIf": "text2 != '' && artStyle != 'carved'",
+      "palette": [
+        [
+          245,
+          242,
+          235
+        ],
+        [
+          30,
+          30,
+          32
+        ],
+        [
+          196,
+          160,
+          80
+        ],
+        [
+          176,
+          48,
+          52
+        ],
+        [
+          46,
+          94,
+          70
+        ],
+        [
+          60,
+          96,
+          160
+        ],
+        [
+          226,
+          120,
+          60
+        ]
+      ]
+    },
+    {
+      "name": "text3",
+      "label": "Text",
+      "type": "string",
+      "default": "",
+      "maxLength": 60,
+      "group": "Text 3",
+      "placeholder": "Name or date"
+    },
+    {
+      "name": "text3Font",
+      "label": "Font",
+      "type": "font",
+      "default": "montserrat-700",
+      "group": "Text 3",
+      "showIf": "text3 != ''"
+    },
+    {
+      "name": "text3Size",
+      "label": "Letter height",
+      "type": "number",
+      "default": 5,
+      "min": 2,
+      "max": 40,
+      "step": 0.5,
+      "unit": "mm",
+      "group": "Text 3",
+      "showIf": "text3 != ''",
+      "description": "Height of a capital letter."
+    },
+    {
+      "name": "text3Place",
+      "label": "Where",
+      "type": "enum",
+      "default": "right",
+      "group": "Text 3",
+      "showIf": "text3 != ''",
+      "options": [
+        {
+          "value": "bottom",
+          "label": "Bottom"
+        },
+        {
+          "value": "top",
+          "label": "Top"
+        },
+        {
+          "value": "left",
+          "label": "Left side"
+        },
+        {
+          "value": "right",
+          "label": "Right side"
+        },
+        {
+          "value": "topLeft",
+          "label": "Top-left corner"
+        },
+        {
+          "value": "topRight",
+          "label": "Top-right corner"
+        },
+        {
+          "value": "bottomLeft",
+          "label": "Bottom-left corner"
+        },
+        {
+          "value": "bottomRight",
+          "label": "Bottom-right corner"
+        }
+      ],
+      "description": "Text on a side reads along it. Drag it in the Layout panel to fine-tune."
+    },
+    {
+      "name": "text3Offset",
+      "label": "Shift along, out",
+      "type": "vector",
+      "default": [
+        0,
+        0
+      ],
+      "min": -400,
+      "max": 400,
+      "step": 0.5,
+      "unit": "mm",
+      "labels": [
+        "Along",
+        "Out"
+      ],
+      "group": "Text 3",
+      "showIf": "text3 != ''",
+      "description": "Along the side, and out towards the frame's outer edge (in a corner: right and up)."
+    },
+    {
+      "name": "text3Angle",
+      "label": "Turn",
+      "type": "number",
+      "default": 0,
+      "min": -180,
+      "max": 180,
+      "step": 1,
+      "unit": "deg",
+      "group": "Text 3",
+      "showIf": "text3 != ''",
+      "advanced": true
+    },
+    {
+      "name": "text3Color",
+      "label": "Colour",
+      "type": "color",
+      "default": [
+        196,
+        160,
+        80
+      ],
+      "group": "Text 3",
+      "showIf": "text3 != '' && artStyle != 'carved'",
+      "palette": [
+        [
+          245,
+          242,
+          235
+        ],
+        [
+          30,
+          30,
+          32
+        ],
+        [
+          196,
+          160,
+          80
+        ],
+        [
+          176,
+          48,
+          52
+        ],
+        [
+          46,
+          94,
+          70
+        ],
+        [
+          60,
+          96,
+          160
+        ],
+        [
+          226,
+          120,
+          60
+        ]
+      ]
+    },
+    {
+      "name": "art1",
+      "label": "Graphic",
+      "type": "symbol",
+      "default": "",
+      "optional": true,
+      "group": "Graphic 1",
+      "description": "An icon from the library or your own SVG (choose Import in the picker)."
+    },
+    {
+      "name": "art1Size",
+      "label": "Size",
+      "type": "number",
+      "default": 12,
+      "min": 3,
+      "max": 80,
+      "step": 0.5,
+      "unit": "mm",
+      "group": "Graphic 1",
+      "showIf": "art1 != ''",
+      "description": "Its longer side."
+    },
+    {
+      "name": "art1Place",
+      "label": "Where",
+      "type": "enum",
+      "default": "bottom",
+      "group": "Graphic 1",
+      "showIf": "art1 != ''",
+      "options": [
+        {
+          "value": "bottom",
+          "label": "Bottom"
+        },
+        {
+          "value": "top",
+          "label": "Top"
+        },
+        {
+          "value": "left",
+          "label": "Left side"
+        },
+        {
+          "value": "right",
+          "label": "Right side"
+        },
+        {
+          "value": "topLeft",
+          "label": "Top-left corner"
+        },
+        {
+          "value": "topRight",
+          "label": "Top-right corner"
+        },
+        {
+          "value": "bottomLeft",
+          "label": "Bottom-left corner"
+        },
+        {
+          "value": "bottomRight",
+          "label": "Bottom-right corner"
+        }
+      ]
+    },
+    {
+      "name": "art1Offset",
+      "label": "Shift along, out",
+      "type": "vector",
+      "default": [
+        0,
+        0
+      ],
+      "min": -400,
+      "max": 400,
+      "step": 0.5,
+      "unit": "mm",
+      "labels": [
+        "Along",
+        "Out"
+      ],
+      "group": "Graphic 1",
+      "showIf": "art1 != ''"
+    },
+    {
+      "name": "art1Angle",
+      "label": "Turn",
+      "type": "number",
+      "default": 0,
+      "min": -180,
+      "max": 180,
+      "step": 1,
+      "unit": "deg",
+      "group": "Graphic 1",
+      "showIf": "art1 != ''",
+      "advanced": true
+    },
+    {
+      "name": "art1Color",
+      "label": "Colour",
+      "type": "color",
+      "default": [
+        245,
+        242,
+        235
+      ],
+      "group": "Graphic 1",
+      "showIf": "art1 != '' && artStyle != 'carved'",
+      "palette": [
+        [
+          245,
+          242,
+          235
+        ],
+        [
+          30,
+          30,
+          32
+        ],
+        [
+          196,
+          160,
+          80
+        ],
+        [
+          176,
+          48,
+          52
+        ],
+        [
+          46,
+          94,
+          70
+        ],
+        [
+          60,
+          96,
+          160
+        ],
+        [
+          226,
+          120,
+          60
+        ]
+      ]
+    },
+    {
+      "name": "art2",
+      "label": "Graphic",
+      "type": "symbol",
+      "default": "",
+      "optional": true,
+      "group": "Graphic 2",
+      "description": "An icon from the library or your own SVG (choose Import in the picker)."
+    },
+    {
+      "name": "art2Size",
+      "label": "Size",
+      "type": "number",
+      "default": 12,
+      "min": 3,
+      "max": 80,
+      "step": 0.5,
+      "unit": "mm",
+      "group": "Graphic 2",
+      "showIf": "art2 != ''",
+      "description": "Its longer side."
+    },
+    {
+      "name": "art2Place",
+      "label": "Where",
+      "type": "enum",
+      "default": "topLeft",
+      "group": "Graphic 2",
+      "showIf": "art2 != ''",
+      "options": [
+        {
+          "value": "bottom",
+          "label": "Bottom"
+        },
+        {
+          "value": "top",
+          "label": "Top"
+        },
+        {
+          "value": "left",
+          "label": "Left side"
+        },
+        {
+          "value": "right",
+          "label": "Right side"
+        },
+        {
+          "value": "topLeft",
+          "label": "Top-left corner"
+        },
+        {
+          "value": "topRight",
+          "label": "Top-right corner"
+        },
+        {
+          "value": "bottomLeft",
+          "label": "Bottom-left corner"
+        },
+        {
+          "value": "bottomRight",
+          "label": "Bottom-right corner"
+        }
+      ]
+    },
+    {
+      "name": "art2Offset",
+      "label": "Shift along, out",
+      "type": "vector",
+      "default": [
+        0,
+        0
+      ],
+      "min": -400,
+      "max": 400,
+      "step": 0.5,
+      "unit": "mm",
+      "labels": [
+        "Along",
+        "Out"
+      ],
+      "group": "Graphic 2",
+      "showIf": "art2 != ''"
+    },
+    {
+      "name": "art2Angle",
+      "label": "Turn",
+      "type": "number",
+      "default": 0,
+      "min": -180,
+      "max": 180,
+      "step": 1,
+      "unit": "deg",
+      "group": "Graphic 2",
+      "showIf": "art2 != ''",
+      "advanced": true
+    },
+    {
+      "name": "art2Color",
+      "label": "Colour",
+      "type": "color",
+      "default": [
+        245,
+        242,
+        235
+      ],
+      "group": "Graphic 2",
+      "showIf": "art2 != '' && artStyle != 'carved'",
+      "palette": [
+        [
+          245,
+          242,
+          235
+        ],
+        [
+          30,
+          30,
+          32
+        ],
+        [
+          196,
+          160,
+          80
+        ],
+        [
+          176,
+          48,
+          52
+        ],
+        [
+          46,
+          94,
+          70
+        ],
+        [
+          60,
+          96,
+          160
+        ],
+        [
+          226,
+          120,
+          60
+        ]
+      ]
+    },
+    {
+      "name": "art3",
+      "label": "Graphic",
+      "type": "symbol",
+      "default": "",
+      "optional": true,
+      "group": "Graphic 3",
+      "description": "An icon from the library or your own SVG (choose Import in the picker)."
+    },
+    {
+      "name": "art3Size",
+      "label": "Size",
+      "type": "number",
+      "default": 12,
+      "min": 3,
+      "max": 80,
+      "step": 0.5,
+      "unit": "mm",
+      "group": "Graphic 3",
+      "showIf": "art3 != ''",
+      "description": "Its longer side."
+    },
+    {
+      "name": "art3Place",
+      "label": "Where",
+      "type": "enum",
+      "default": "topRight",
+      "group": "Graphic 3",
+      "showIf": "art3 != ''",
+      "options": [
+        {
+          "value": "bottom",
+          "label": "Bottom"
+        },
+        {
+          "value": "top",
+          "label": "Top"
+        },
+        {
+          "value": "left",
+          "label": "Left side"
+        },
+        {
+          "value": "right",
+          "label": "Right side"
+        },
+        {
+          "value": "topLeft",
+          "label": "Top-left corner"
+        },
+        {
+          "value": "topRight",
+          "label": "Top-right corner"
+        },
+        {
+          "value": "bottomLeft",
+          "label": "Bottom-left corner"
+        },
+        {
+          "value": "bottomRight",
+          "label": "Bottom-right corner"
+        }
+      ]
+    },
+    {
+      "name": "art3Offset",
+      "label": "Shift along, out",
+      "type": "vector",
+      "default": [
+        0,
+        0
+      ],
+      "min": -400,
+      "max": 400,
+      "step": 0.5,
+      "unit": "mm",
+      "labels": [
+        "Along",
+        "Out"
+      ],
+      "group": "Graphic 3",
+      "showIf": "art3 != ''"
+    },
+    {
+      "name": "art3Angle",
+      "label": "Turn",
+      "type": "number",
+      "default": 0,
+      "min": -180,
+      "max": 180,
+      "step": 1,
+      "unit": "deg",
+      "group": "Graphic 3",
+      "showIf": "art3 != ''",
+      "advanced": true
+    },
+    {
+      "name": "art3Color",
+      "label": "Colour",
+      "type": "color",
+      "default": [
+        245,
+        242,
+        235
+      ],
+      "group": "Graphic 3",
+      "showIf": "art3 != '' && artStyle != 'carved'",
+      "palette": [
+        [
+          245,
+          242,
+          235
+        ],
+        [
+          30,
+          30,
+          32
+        ],
+        [
+          196,
+          160,
+          80
+        ],
+        [
+          176,
+          48,
+          52
+        ],
+        [
+          46,
+          94,
+          70
+        ],
+        [
+          60,
+          96,
+          160
+        ],
+        [
+          226,
+          120,
+          60
+        ]
+      ]
+    },
+    {
+      "name": "backing",
+      "label": "Back plate",
+      "type": "boolean",
+      "default": true,
+      "group": "Back and stand",
+      "description": "A printed back that lies behind the picture, held by retainer tabs that slide into slots in the rabbet."
+    },
+    {
+      "name": "backingThickness",
+      "label": "Back plate thickness",
+      "type": "number",
+      "default": 2,
+      "min": 1.2,
+      "max": 4,
+      "step": 0.1,
+      "unit": "mm",
+      "group": "Back and stand",
+      "showIf": "backing",
+      "advanced": true
+    },
+    {
+      "name": "stand",
+      "label": "Stand",
+      "type": "enum",
+      "default": "kickstand",
+      "group": "Back and stand",
+      "widget": "segmented",
+      "showIf": "backing",
+      "options": [
+        {
+          "value": "none",
+          "label": "None"
+        },
+        {
+          "value": "kickstand",
+          "label": "Kickstand"
+        }
+      ],
+      "description": "A fin that plugs into a socket on the back plate, so the frame stands on a shelf."
+    },
+    {
+      "name": "lean",
+      "label": "Lean",
+      "type": "number",
+      "default": 15,
+      "min": 8,
+      "max": 25,
+      "step": 1,
+      "unit": "deg",
+      "group": "Back and stand",
+      "showIf": "backing && stand == 'kickstand'",
+      "advanced": true,
+      "description": "How far the frame leans back on its stand."
+    },
+    {
+      "name": "hanger",
+      "label": "Wall hanger",
+      "type": "enum",
+      "default": "none",
+      "group": "Back and stand",
+      "widget": "segmented",
+      "options": [
+        {
+          "value": "none",
+          "label": "None"
+        },
+        {
+          "value": "notch",
+          "label": "Hanging slot"
+        }
+      ],
+      "description": "A slot in the back of the top piece that hangs on a nail or screw."
+    },
+    {
+      "name": "backText",
+      "label": "Message on the back",
+      "type": "string",
+      "default": "",
+      "maxLength": 60,
+      "group": "Back and stand",
+      "showIf": "backing",
+      "placeholder": "Made with love, 2026",
+      "description": "Carved into the back plate."
+    },
+    {
+      "name": "frameColor",
+      "label": "Frame",
+      "type": "color",
+      "default": [
+        124,
+        82,
+        52
+      ],
+      "group": "Colours",
+      "palette": [
+        [
+          124,
+          82,
+          52
+        ],
+        [
+          92,
+          60,
+          40
+        ],
+        [
+          196,
+          160,
+          112
+        ],
+        [
+          30,
+          30,
+          32
+        ],
+        [
+          245,
+          242,
+          235
+        ],
+        [
+          110,
+          112,
+          116
+        ],
+        [
+          46,
+          94,
+          70
+        ],
+        [
+          176,
+          48,
+          52
+        ],
+        [
+          226,
+          120,
+          60
+        ]
+      ]
+    },
+    {
+      "name": "backColor",
+      "label": "Back plate and stand",
+      "type": "color",
+      "default": [
+        200,
+        178,
+        146
+      ],
+      "group": "Colours",
+      "palette": [
+        [
+          200,
+          178,
+          146
+        ],
+        [
+          124,
+          82,
+          52
+        ],
+        [
+          30,
+          30,
+          32
+        ],
+        [
+          245,
+          242,
+          235
+        ]
+      ]
+    },
+    {
+      "name": "matColor",
+      "label": "Mat",
+      "type": "color",
+      "default": [
+        245,
+        242,
+        235
+      ],
+      "group": "Colours",
+      "showIf": "mat",
+      "palette": [
+        [
+          245,
+          242,
+          235
+        ],
+        [
+          30,
+          30,
+          32
+        ],
+        [
+          222,
+          206,
+          180
+        ],
+        [
+          46,
+          94,
+          70
+        ]
+      ]
+    },
+    {
+      "name": "preview",
+      "label": "Beside the print layout",
+      "type": "enum",
+      "default": "standing",
+      "group": "Preview",
+      "widget": "segmented",
+      "options": [
+        {
+          "value": "standing",
+          "label": "Assembled"
+        },
+        {
+          "value": "exploded",
+          "label": "Exploded"
+        },
+        {
+          "value": "none",
+          "label": "Nothing"
+        }
+      ],
+      "description": "A see-through copy put together (or pulled apart) beside the pieces laid out to print. Never exported."
+    }
+  ]
+}

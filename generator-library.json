@@ -16,7 +16,7 @@
     {
       "id": "print-factory",
       "name": "Print Factory",
-      "summary": "All 26 Print Factory generators in one app.",
+      "summary": "All 27 Print Factory generators in one app.",
       "process": "tool",
       "category": "collections",
       "icon": "apps/hub/public/favicon.svg",
@@ -650,6 +650,69 @@
         "modules/foldbox/screenshots/1.jpg",
         "modules/foldbox/screenshots/2.jpg",
         "modules/foldbox/screenshots/3.jpg"
+      ]
+    },
+    {
+      "id": "pf-frame-kit",
+      "name": "Frame Kit",
+      "version": "1.0.0",
+      "summary": "Picture frames printed in four mitred pieces that snap together at the corners: twelve moulding profiles, wood, stone and rope textures, patterns, words and your own vector art as multi-colour inlays or separate pieces, with a back plate, kickstand and mat.",
+      "process": "3d-print",
+      "exports": [
+        "3mf",
+        "stl"
+      ],
+      "distributions": [
+        {
+          "kind": "bundle",
+          "label": "Build from source",
+          "from": {
+            "type": "repo",
+            "repo": "DrFlGd/Print-Factory"
+          },
+          "entry": "index.html#/m/frame-kit",
+          "build": {
+            "output": "dist",
+            "steps": [
+              [
+                "npm",
+                "run",
+                "build"
+              ]
+            ]
+          }
+        },
+        {
+          "kind": "bundle",
+          "label": "Install release",
+          "from": {
+            "type": "release",
+            "tag": "web-*",
+            "asset": "print-factory-web-*.zip"
+          },
+          "entry": "index.html#/m/frame-kit"
+        }
+      ],
+      "category": "home",
+      "tags": [
+        "picture frame",
+        "photo",
+        "frame",
+        "moulding",
+        "snap fit",
+        "multicolour",
+        "inlay",
+        "wall art",
+        "gift"
+      ],
+      "license": "MIT",
+      "icon": "modules/frame-kit/thumbnail.png",
+      "screenshots": [
+        "modules/frame-kit/screenshots/1.jpg",
+        "modules/frame-kit/screenshots/2.jpg",
+        "modules/frame-kit/screenshots/3.jpg",
+        "modules/frame-kit/screenshots/4.jpg",
+        "modules/frame-kit/screenshots/5.jpg"
       ]
     },
     {
