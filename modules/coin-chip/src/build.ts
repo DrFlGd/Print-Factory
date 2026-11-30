@@ -142,6 +142,7 @@ async function faceUpHalves(ctx: Ctx, p: Params, notes: Diagnostic[]): Promise<P
     let core = shapeFace(ctx, p, T);
     core = core.subtract(ctx.extrude(socket, socketDepth));
     const artwork = await faceInk(ctx, face, faceParams(p, face), safeR, notes, false);
+    const group = face === 'a' ? 'front-half' : 'back-half';
     // On both face-up halves the same band footprint runs from the printed
     // surface to the mating side, yielding registered assembled edge bands.
     if (connected.length) {
@@ -156,7 +157,6 @@ async function faceUpHalves(ctx: Ctx, p: Params, notes: Diagnostic[]): Promise<P
       }
     }
     const colorPieces = distinctColors(ctx, [...decorative, ...artwork]);
-    const group = face === 'a' ? 'front-half' : 'back-half';
     for (const [i, piece] of colorPieces.entries()) {
       const recess = Math.min(depth, T * .4);
       const z0 = T - recess;
