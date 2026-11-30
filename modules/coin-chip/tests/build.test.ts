@@ -17,6 +17,8 @@ describe('Coins & Poker Chips', () => {
     expect(base.aSource).toBe('text');
     expect(base.bSymbol).toBe('coin:thumb-up');
     expect(base.surface).toBe('inlay');
+    expect(base.edgeInsertMode).toBe('through');
+    expect(presets.find(p => p.id === 'all-in')?.values.edgeInsertMode).toBe('through');
     expect(presets.map(p => p.id)).toEqual(expect.arrayContaining([
       'all-in', 'challenge', 'heads-tails', 'yes-no', 'thumbs', 'coffee',
       'drink', 'winner', 'flip', 'two-halves',
@@ -29,7 +31,14 @@ describe('Coins & Poker Chips', () => {
     expect(r.parts.find(p => p.name === 'Coin core')).toBeDefined();
     expect(r.parts.some(p => p.name.startsWith('Front lettering'))).toBe(true);
     expect(r.parts.some(p => p.name.startsWith('Back icon'))).toBe(true);
-    expect(r.parts.some(p => /barrel row/.test(p.name))).toBe(true);
+    const starterInserts = r.parts.filter(p => p.name.startsWith('continuous casino edge insert'));
+    expect(starterInserts).toHaveLength(base.spotCount);
+    expect(r.parts.some(p => /barrel row/.test(p.name))).toBe(false);
+    for (const insert of starterInserts) {
+      const b = partBounds([insert]);
+      expect(b.min[2]).toBeCloseTo(0, 2);
+      expect(b.max[2]).toBeCloseTo(base.thickness, 2);
+    }
     expect(new Set(r.parts.map(p => p.color.join(','))).size).toBeGreaterThanOrEqual(2);
     expect(r.parts.every(p => p.group === 'coin')).toBe(true);
     const b = partBounds(r.parts);
@@ -117,7 +126,7 @@ describe('Coins & Poker Chips', () => {
   }, 60000);
 
   it('supports Apache-style staggered barrel patches with a second filament color', async () => {
-    const r = await run({ aSource: 'text', aText: '', bSource: 'text', bText: '',
+    const r = await run({ edgeInsertMode: 'surface', aSource: 'text', aText: '', bSource: 'text', bText: '',
       barrelPattern: 'apache', barrelPatternHeight: 2.8, barrelSegmentCount: 12,
       barrelPatternColor: [250, 250, 250], barrelAltColor: [211, 52, 67] });
     expect(r.parts.some(p => p.name.includes('barrel row'))).toBe(true);
@@ -126,7 +135,7 @@ describe('Coins & Poker Chips', () => {
   }, 60000);
 
   it('retains barrel patterns on both separately printable halves', async () => {
-    const r = await run({ separateFaces: true, barrelPattern: 'segmented',
+    const r = await run({ separateFaces: true, edgeInsertMode: 'surface', barrelPattern: 'segmented',
       barrelSegmentCount: 8, aSource: 'text', aText: '', bSource: 'text', bText: '' });
     expect(r.parts.some(p => p.group === 'front-half' && p.name.includes('barrel'))).toBe(true);
     expect(r.parts.some(p => p.group === 'back-half' && p.name.includes('barrel'))).toBe(true);
