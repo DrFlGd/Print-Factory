@@ -2,7 +2,7 @@
   "id": "coin-chip",
   "name": "Coins & Poker Chips",
   "summary": "Two-sided multicolor poker chips and coins with text, SVGs, pictures, casino spot/ring/barrel designs and four preview modes.",
-  "version": "1.2.1",
+  "version": "1.2.2",
   "engine": "manifold",
   "process": "3d-print",
   "category": "gifts",
