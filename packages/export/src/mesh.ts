@@ -156,11 +156,11 @@ export function read3MF(bytes: Uint8Array): ReadMesh[] {
   // into Print Factory. The exporter writes one solid-color mesh per part.
   const palettes = new Map<string, RGB[]>();
   for (const [path, src] of Object.entries(all)) {
-    for (const group of src.matchAll(/<(?:\\w+:)?colorgroup\\b([^>]*)>([\\s\\S]*?)<\\/(?:\\w+:)?colorgroup>/g)) {
-      const id = /\\bid="([^"]+)"/.exec(group[1]!)?.[1];
+    for (const group of src.matchAll(/<(?:\w+:)?colorgroup\b([^>]*)>([\s\S]*?)<\/(?:\w+:)?colorgroup>/g)) {
+      const id = /\bid="([^"]+)"/.exec(group[1]!)?.[1];
       if (!id) continue;
       const colors: RGB[] = [];
-      for (const item of group[2]!.matchAll(/<(?:\\w+:)?color\\b[^>]*\\bcolor="#([0-9a-fA-F]{6})(?:[0-9a-fA-F]{2})?"[^>]*\\/>/g)) {
+      for (const item of group[2]!.matchAll(/<(?:\w+:)?color\b[^>]*\bcolor="#([0-9a-fA-F]{6})(?:[0-9a-fA-F]{2})?"[^>]*\/>/g)) {
         const hex = item[1]!;
         colors.push([parseInt(hex.slice(0, 2), 16), parseInt(hex.slice(2, 4), 16), parseInt(hex.slice(4, 6), 16)]);
       }
@@ -184,11 +184,11 @@ export function read3MF(bytes: Uint8Array): ReadMesh[] {
         const t: number[] = [];
         const tr = /<triangle\s+v1="(\d+)"\s+v2="(\d+)"\s+v3="(\d+)"/g;
         while ((q = tr.exec(body))) t.push(Number(q[1]), Number(q[2]), Number(q[3]));
-        const objPid = /\\bpid="([^"]+)"/.exec(m[1]!)?.[1];
-        const objIndex = /\\bpindex="(\\d+)"/.exec(m[1]!)?.[1];
+        const objPid = /\bpid="([^"]+)"/.exec(m[1]!)?.[1];
+        const objIndex = /\bpindex="(\d+)"/.exec(m[1]!)?.[1];
         // A few third-party generators store color only on the triangles,
         // so fall back to the first triangle's property when needed.
-        const first = /<triangle\\b[^>]*\\bpid="([^"]+)"[^>]*\\bp1="(\\d+)"/.exec(body);
+        const first = /<triangle\b[^>]*\bpid="([^"]+)"[^>]*\bp1="(\d+)"/.exec(body);
         const pid = objPid ?? first?.[1];
         const colorIndex = objIndex === undefined ? Number(first?.[2]) : Number(objIndex);
         const color = pid && Number.isInteger(colorIndex)
