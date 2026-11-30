@@ -4,7 +4,7 @@ import { circle } from '@pf/shapes';
 import { faceInk, mergeRegions } from './artwork';
 import type { Ctx, Params, ColorFace } from './types';
 import { faceParams } from './types';
-import { barrelDecorations, faceDecorations } from './casino-style';
+import { barrelDecorations, continuousEdgeBands, faceDecorations } from './casino-style';
 
 export type { Params } from './types';
 
@@ -46,11 +46,24 @@ async function onePiece(ctx: Ctx, p: Params, notes: Diagnostic[]): Promise<Part[
   const usableR = Math.max(3.5, Math.min(p.centerFieldDiameter / 2 - p.safeMargin, R - p.rimWidth - p.safeMargin));
   const A = await faceInk(ctx, 'a', faceParams(p, 'a'), usableR, notes, false);
   const B = await faceInk(ctx, 'b', faceParams(p, 'b'), usableR, notes, true);
-  const border = faceDecorations(ctx, p);
-  const stripes = barrelDecorations(ctx, p, T);
-  let body = shapeFace(ctx, p, T);
+  const connected = continuousEdgeBands(ctx, p);
+  const connectedXY = connected.length
+    ? ctx.CrossSection.union(connected.map(x => x.section)) : ctx.cs([]);
+  const border = faceDecorations(ctx, p).filter(x =>
+    !connected.length || !x.name.includes('face spots'));
+  const stripes = connected.length ? [] : barrelDecorations(ctx, p, T);
+  const originalShell = shapeFace(ctx, p, T);
+  let body = originalShell;
   const colorParts: { solid: Manifold; color: RGB; name: string; group: string }[] = [];
   const mode = p.surface;
+  // Each linked insert extends through the full profiled chip, including both
+  // face bevels. Remove the same insert volume from the base exactly once.
+  for (const band of connected) {
+    const fitted = ctx.extrude(band.section, T + .04, -.02).intersect(originalShell);
+    if (fitted.isEmpty()) continue;
+    body = body.subtract(fitted);
+    colorParts.push({ solid: fitted, color: band.color, name: band.name, group: 'coin' });
+  }
   const addDetails = (details: ReturnType<typeof faceDecorations>, side: ColorFace) => {
     const isTop = side === 'a';
     const depth = mode === 'engrave' ? d : mode === 'inlay' ? d : .13;
@@ -58,12 +71,14 @@ async function onePiece(ctx: Ctx, p: Params, notes: Diagnostic[]): Promise<Part[
     // Same-depth, separate bodies give the slicer true filament slots, without
     // coplanar overlapped solids. The body is carved by exactly the insert mesh.
     for (const [i, part] of details.entries()) {
-      let section = part.section;
+      const printable = connected.length ? part.section.subtract(connectedXY) : part.section;
+      if (printable.isEmpty()) continue;
+      let section = printable;
       if (mode === 'inlay' && p.insertClearance > 0) {
         const shrunken = section.offset(-p.insertClearance, 'Round', 2, 16);
         if (!shrunken.isEmpty()) section = shrunken;
       }
-      const carve = pocketSolid(ctx, part.section, z0, depth);
+      const carve = pocketSolid(ctx, printable, z0, depth);
       body = body.subtract(carve);
       if (mode !== 'engrave' && !section.isEmpty()) {
         const height = mode === 'emboss' ? depth + d : depth;
@@ -82,7 +97,7 @@ async function onePiece(ctx: Ctx, p: Params, notes: Diagnostic[]): Promise<Part[
   if (stripes.length) {
     // Clip insert patches to the shaped exterior so rounded/chamfered lips remain
     // printable. Each barrel patch is a distinct, correctly registered 3D body.
-    const original = shapeFace(ctx, p, T);
+    const original = originalShell;
     for (const stripe of stripes) {
       const fitted = stripe.solid.intersect(original);
       if (fitted.isEmpty()) continue;
@@ -113,7 +128,9 @@ async function onePiece(ctx: Ctx, p: Params, notes: Diagnostic[]): Promise<Part[
 async function faceUpHalves(ctx: Ctx, p: Params, notes: Diagnostic[]): Promise<Part[]> {
   const R = p.diameter / 2, T = p.thickness / 2, depth = Math.min(p.artDepth, T * .5);
   const safeR = Math.max(3.5, Math.min(p.centerFieldDiameter / 2 - p.safeMargin, R - p.rimWidth - p.safeMargin));
-  const decorative = faceDecorations(ctx, p);
+  const connected = continuousEdgeBands(ctx, p);
+  const connectedXY = connected.length ? ctx.CrossSection.union(connected.map(x => x.section)) : ctx.cs([]);
+  const decorative = faceDecorations(ctx, p).filter(x => !connected.length || !x.name.includes('face spots'));
   const parts: Part[] = [];
   const gap = p.diameter + 12;
   const slotRadius = R * .51, slotWidth = 2.6;
@@ -125,14 +142,29 @@ async function faceUpHalves(ctx: Ctx, p: Params, notes: Diagnostic[]): Promise<P
     let core = shapeFace(ctx, p, T);
     core = core.subtract(ctx.extrude(socket, socketDepth));
     const artwork = await faceInk(ctx, face, faceParams(p, face), safeR, notes, false);
-    const colorPieces = distinctColors(ctx, [...decorative, ...artwork]);
     const group = face === 'a' ? 'front-half' : 'back-half';
+    // On both face-up halves the same band footprint runs from the printed
+    // surface to the mating side, yielding registered assembled edge bands.
+    if (connected.length) {
+      const shell = shapeFace(ctx, p, T);
+      for (const band of connected) {
+        const insert = ctx.extrude(band.section, T + .04, -.02).intersect(shell);
+        if (insert.isEmpty()) continue;
+        core = core.subtract(insert);
+        const part = ctx.part(insert.translate([offsetX, 0, 0]),
+          (face === 'a' ? 'Front' : 'Back') + ' ' + band.name, band.color, { group });
+        if (part) parts.push(part);
+      }
+    }
+    const colorPieces = distinctColors(ctx, [...decorative, ...artwork]);
     for (const [i, piece] of colorPieces.entries()) {
       const recess = Math.min(depth, T * .4);
       const z0 = T - recess;
-      core = core.subtract(ctx.extrude(piece.section, recess, z0));
+      const printable = connected.length ? piece.section.subtract(connectedXY) : piece.section;
+      if (printable.isEmpty()) continue;
+      core = core.subtract(ctx.extrude(printable, recess, z0));
       if (p.surface !== 'engrave') {
-        const shrunk = p.insertClearance ? piece.section.offset(-p.insertClearance, 'Round', 2, 16) : piece.section;
+        const shrunk = p.insertClearance ? printable.offset(-p.insertClearance, 'Round', 2, 16) : printable;
         if (shrunk.isEmpty()) continue;
         const height = recess + (p.surface === 'emboss' ? depth : 0);
         const insert = ctx.part(ctx.extrude(shrunk, height, z0).translate([offsetX, 0, 0]), (face === 'a' ? 'Front' : 'Back') + ' ink ' + (i + 1), piece.color, { group });
@@ -140,7 +172,7 @@ async function faceUpHalves(ctx: Ctx, p: Params, notes: Diagnostic[]): Promise<P
       }
     }
     // Side inserts retain the same barrel motif on both print-up half-discs.
-    for (const stripe of barrelDecorations(ctx, p, T)) {
+    for (const stripe of connected.length ? [] : barrelDecorations(ctx, p, T)) {
       const insert = stripe.solid.intersect(shapeFace(ctx, p, T));
       if (insert.isEmpty()) continue;
       core = core.subtract(insert);

@@ -834,6 +834,24 @@
       "showIf": "faceBandStyle == 'split'"
     },
     {
+      "name": "edgeInsertMode",
+      "label": "Casino edge inserts",
+      "type": "enum",
+      "default": "surface",
+      "group": "Borders and edge",
+      "description": "Surface keeps separate face and barrel decorations. Through-body makes each colored spot one continuous insert spanning the front, edge and reverse (flush multicolor inlay).",
+      "options": [
+        {
+          "value": "surface",
+          "label": "Separate face and barrel spots (legacy)"
+        },
+        {
+          "value": "through",
+          "label": "Continuous front-to-back inserts"
+        }
+      ]
+    },
+    {
       "name": "spotCount",
       "label": "Face edge spot count",
       "type": "number",

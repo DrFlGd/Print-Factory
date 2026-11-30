@@ -259,7 +259,8 @@
       "aSource": "text",
       "aText": "",
       "bSource": "text",
-      "bText": ""
+      "bText": "",
+      "edgeInsertMode": "through"
     }
   },
   {
@@ -305,7 +306,8 @@
       "aSource": "text",
       "aText": "",
       "bSource": "text",
-      "bText": ""
+      "bText": "",
+      "edgeInsertMode": "through"
     }
   },
   {
@@ -346,7 +348,8 @@
       "aSource": "text",
       "aText": "",
       "bSource": "text",
-      "bText": ""
+      "bText": "",
+      "edgeInsertMode": "through"
     }
   },
   {
@@ -428,7 +431,8 @@
       "aSource": "text",
       "aText": "",
       "bSource": "text",
-      "bText": ""
+      "bText": "",
+      "edgeInsertMode": "through"
     }
   },
   {
@@ -574,7 +578,8 @@
       "aSource": "text",
       "aText": "",
       "bSource": "text",
-      "bText": ""
+      "bText": "",
+      "edgeInsertMode": "through"
     }
   }
 ]

@@ -68,6 +68,15 @@ independently configurable zones:
 - **Center medallion diameter** defines the space reserved for front/back artwork.
 - **Outer face band:** body color, solid accent band, or alternating segments.
   Adjust its width and filament colors independently of the main core.
+- **Casino edge inserts:** choose **Continuous front-to-back inserts** to turn each
+  outer white spot into one true solid that crosses the front face, the
+  bevel, the entire barrel and the reverse face. The classic 6/8 stripe,
+  Suit Ring, Blank Tournament and Minimal Clay presets use this by default.
+  The old separate face + barrel decorations remain available as
+  **Separate face and barrel spots (legacy)**. Continuous inserts require
+  flush multicolor inlay, and their positions/colors follow the face spot
+  count, rotation and alternation controls rather than independent barrel
+  segment settings.
 - **Edge spots:** 0–24 rounded rectangular spots, with adjustable tangential width,
   radial length, corner radius, rotation offset and optional alternating filaments.
   Six or eight bold ivory blocks reproduce common poker-chip designs.

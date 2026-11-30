@@ -12,7 +12,9 @@ import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
 
 const ROOT = fileURLToPath(new URL('../..', import.meta.url));
-const ids = readdirSync(join(ROOT, 'modules')).filter((d) => existsSync(join(ROOT, 'modules', d, 'module.json')));
+const selected = process.env.PF_CHANGED_MODULES?.split(/[ ,]+/).filter(Boolean);
+const ids = readdirSync(join(ROOT, 'modules')).filter((d) =>
+  existsSync(join(ROOT, 'modules', d, 'module.json')) && (!selected?.length || selected.includes(d)));
 const json = <T>(id: string, f: string): T => JSON.parse(readFileSync(join(ROOT, 'modules', id, f), 'utf8')) as T;
 
 describe.each(ids)('module %s', (id) => {

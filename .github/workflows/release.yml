@@ -17,13 +17,38 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - uses: pnpm/action-setup@v4
       - uses: actions/setup-node@v4
         with:
           node-version: 22
           cache: pnpm
       - run: pnpm install --frozen-lockfile
-      - run: pnpm check
+      - name: Determine changed scope
+        id: scope
+        env:
+          CI_BASE_SHA: ${{ github.event.before }}
+        run: node tools/ci-scope.mjs
+      - name: Check changed modules (full checks for shared changes)
+        env:
+          MODE: ${{ steps.scope.outputs.mode }}
+          MODULES: ${{ steps.scope.outputs.modules }}
+        run: |
+          if [ "$MODE" = "full" ]; then
+            pnpm check
+          else
+            node tools/gen-registry.mjs --check
+            pnpm typecheck
+            if [ "$MODE" = "modules" ]; then
+              read -ra ids <<< "$MODULES"
+              paths=()
+              for id in "${ids[@]}"; do
+                if [ -d "modules/$id/tests" ]; then paths+=("modules/$id/tests"); fi
+              done
+              PF_CHANGED_MODULES="$MODULES" pnpm exec vitest run tools/tests/modules.test.ts "${paths[@]}"
+            fi
+          fi
       - run: pnpm build
       - name: Zip
         id: zip
