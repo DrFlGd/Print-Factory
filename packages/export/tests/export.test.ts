@@ -63,6 +63,9 @@ describe('3mf', () => {
   it('round-trips through the reader, centred on the plate', () => {
     const back = read3MF(buildThreeMF(parts, { title: 't', plate: [200, 200] }));
     expect(back).toHaveLength(3);
+    expect(back.map(x => x.color)).toEqual([
+      [0, 0, 0], [255, 255, 255], [0, 0, 0],
+    ]);
     const xs = back.flatMap((m) => [...m.positions].filter((_, i) => i % 3 === 0));
     expect((Math.min(...xs) + Math.max(...xs)) / 2).toBeCloseTo(100);
   });
