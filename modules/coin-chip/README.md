@@ -35,8 +35,10 @@ what is set inside it, so a folded section still tells you what it holds.
    square through the center (transit and cash coins) or a keyring hole near the edge.
 2. **Front face** and 3. **Back face.** Each face has its own center artwork: text, an
    icon, your SVG, a traced picture, or text with an icon. The **artwork kit** under the
-   choice has 16 one-click icons, the full 1,000-icon library, and picture or SVG upload
-   (or drop a file anywhere on the app). **Rim text · top** and **Rim text · bottom** bend
+   choice has 24 one-click icons (including a row of hands), the full library of about 2,900
+   icons and one-color emoji, **Color emoji…** (Google's Noto emoji in 2D color or as 3D
+   renders, with skin tones, printed in up to five filament colors), and picture or SVG
+   upload (or drop a file anywhere on the app). **Rim text · top** and **Rim text · bottom** bend
    lettering round the edge, both reading upright, as on minted and challenge coins.
 4. **Rim, border & texture.** Border style and width, a **raised rim** that sinks the
    center of both faces like a minted coin, the rim lettering's font, height, inset,

@@ -13,6 +13,7 @@ import type { Raster } from '@pf/trace';
 import { h, icon } from './dom';
 import type { ImageSettings, PreparedImage, PrepareOptions } from './prepare-image';
 import { decodePicked, prepareImage } from './prepare-image';
+import { pickEmoji } from './emoji';
 
 export interface ImageInputOptions extends PrepareOptions {
   /** The input key (default "image"). */
@@ -64,6 +65,7 @@ export function imageInput(api: ModuleUI, opts: ImageInputOptions = {}): () => v
   const preview = h('div', { class: 'pf-image-preview pf-checker' });
   const caption = h('p', { class: 'pf-muted pf-image-caption' });
   const choose = h('button', { type: 'button', class: 'pf-btn pf-btn-primary', onclick: () => void pick() }, icon('upload', 16), 'Choose image…');
+  const emoji = h('button', { type: 'button', class: 'pf-btn', title: 'Google Noto emoji in 2D color or 3D', onclick: () => void chooseEmoji() }, 'Emoji…');
   const adjust = h('button', { type: 'button', class: 'pf-btn', onclick: () => void open() }, 'Adjust…');
   const remove = h('button', {
     type: 'button',
@@ -75,20 +77,26 @@ export function imageInput(api: ModuleUI, opts: ImageInputOptions = {}): () => v
       render();
     },
   }, 'Remove');
-  body.append(preview, caption, h('div', { class: 'pf-image-actions' }, choose, adjust, remove));
+  body.append(preview, caption, h('div', { class: 'pf-image-actions' }, choose, emoji, adjust, remove));
 
   async function pick() {
     const f = await api.host.openFile('image/png,image/jpeg,image/webp,image/gif,image/bmp,image/svg+xml,.svg');
     if (f) await load(f);
   }
 
-  async function load(file: PickedFile) {
+  async function chooseEmoji() {
+    const picked = await pickEmoji();
+    if (picked) await load(picked.blob, picked.name);
+  }
+
+  async function load(file: PickedFile | Blob, blobName = 'emoji') {
+    const name = file instanceof Blob ? blobName : file.name;
     try {
       // Some hosts hand an SVG over without a type.
-      const typed = IMAGE_FILE.test(file.name) && /\.svg$/i.test(file.name) && !file.type ? { ...file, type: 'image/svg+xml' } : file;
-      source = { raster: await decodePicked(typed, opts.resolution ?? 900), name: file.name };
+      const typed = !(file instanceof Blob) && /\.svg$/i.test(file.name) && !file.type ? { ...file, type: 'image/svg+xml' } : file;
+      source = { raster: await decodePicked(typed, opts.resolution ?? 900), name };
     } catch (e) {
-      api.toast(`Could not read ${file.name}: ${(e as Error).message}`, 'error');
+      api.toast(`Could not read ${name}: ${(e as Error).message}`, 'error');
       return;
     }
     // A new picture has its own palette, so colour choices do not carry over.
@@ -116,7 +124,7 @@ export function imageInput(api: ModuleUI, opts: ImageInputOptions = {}): () => v
       caption.textContent = `${img.name}: ${colours} colour${colours === 1 ? '' : 's'}${source ? '' : ' (choose it again to change how it is traced)'}.`;
     } else {
       preview.append(h('div', { class: 'pf-image-empty' }, icon('image', 28), h('span', null, 'Drop an image here')));
-      caption.textContent = opts.hint ?? 'PNG, JPG, WebP or SVG. Logos and flat artwork work best.';
+      caption.textContent = opts.hint ?? 'PNG, JPG, WebP or SVG, or an emoji. Logos and flat artwork work best.';
     }
     adjust.disabled = !source || !img;
     remove.disabled = !img;

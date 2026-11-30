@@ -1,7 +1,7 @@
 {
   "name": "print-factory",
   "private": true,
-  "version": "0.8.0",
+  "version": "0.9.0",
   "type": "module",
   "packageManager": "pnpm@10.28.0",
   "engines": {
@@ -23,6 +23,7 @@
     "@pf/core": "workspace:*",
     "@pf/engine-manifold": "workspace:*",
     "@types/node": "22.19.1",
+    "svgo": "3.3.2",
     "typescript": "5.9.3",
     "vite": "6.4.1",
     "vitest": "3.2.4"

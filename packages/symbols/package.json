@@ -3,7 +3,7 @@
   "version": "0.1.0",
   "private": true,
   "type": "module",
-  "description": "The symbol library: Tabler's filled icons (MIT) and user SVGs, as outlines in millimetres.",
-  "exports": { ".": "./src/index.ts" },
+  "description": "The symbol library: Tabler's filled icons and Phosphor's filled hands (both MIT), Google's Noto Emoji as outlines (OFL), and user SVGs, as outlines in millimetres; plus Noto's colour and 3D emoji as pictures (./emoji).",
+  "exports": { ".": "./src/index.ts", "./emoji": "./src/emoji.ts" },
   "dependencies": { "@pf/core": "workspace:*", "@pf/shapes": "workspace:*" }
 }

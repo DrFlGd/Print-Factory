@@ -40,7 +40,7 @@ Shared features the originals had, and where they live now:
 | 3MF with a filament per colour, AMS and no-AMS | `@pf/export` and per-module diagnostics giving swap heights. |
 | Save/Load project, share links, undo | `@pf/project` and the shell. |
 | Printer bed picker, size warnings | `@pf/plate` and the shell. |
-| Symbol library | `@pf/symbols` (999 Tabler filled icons, MIT), the `symbol` parameter type and the shell's symbol picker; any SVG can be added with "Use an SVG file…". |
+| Symbol library | `@pf/symbols` (999 Tabler filled icons and 23 Phosphor hands, MIT; 1,884 one-colour Noto Emoji outlines, OFL), the `symbol` parameter type and the shell's symbol picker; any SVG can be added with "Use an SVG file…". Colour and 3D Noto emoji (`@pf/symbols/emoji`, bundled, with skin tones) load into Prepare Image from the Picture panel's "Emoji…" button. |
 | Website, checkout, licence-key and watermark code | Not ported: not part of the generators. |
 
 ## Name Keychain

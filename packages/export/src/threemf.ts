@@ -1,15 +1,16 @@
 /**
  * 3MF with one filament per colour.
  *
- * The file carries the same assignment three ways, because each slicer reads its own:
+ * The colours are written as standard 3MF: one `<m:colorgroup>`, with the colour index on
+ * each mesh object (`pid`/`pindex`) and on every triangle (`p1`-`p3`). PrusaSlicer also
+ * gets `Metadata/Slic3r_PE_model.config`, which gives every volume an `extruder`.
  *
- * - Standard 3MF: a `<m:colorgroup>` and a `pid` on each mesh object, so any 3MF viewer
- *   shows the colours.
- * - Bambu Studio and Orca Slicer: `Metadata/model_settings.config` gives every part an
- *   `extruder`, and `Metadata/project_settings.config` lists the filament colours. Bambu
- *   Studio only reads those when the model carries the `BambuStudio:3mfVersion` metadata
- *   and namespace, so both are written.
- * - PrusaSlicer: `Metadata/Slic3r_PE_model.config` gives every volume an `extruder`.
+ * No Bambu Studio project files (`Metadata/model_settings.config`,
+ * `Metadata/project_settings.config`) are written. Bambu Studio 2.9 treats a 3MF from
+ * another app that carries either of them as a project: it loads the file's settings in
+ * place of the user's presets and skips its colour-matching dialog, so every part came in
+ * grey. Without them, dragging the file in or opening it brings up that dialog, which maps
+ * each colour to one of the user's filaments (checked by Jerred in Bambu Studio 2.9.2).
  *
  * Parts that share a `group` become one object made of several parts (one body, several
  * filaments); different groups stay separately movable on the plate. Filament slots are
@@ -28,7 +29,7 @@ export interface ThreeMFMeta {
   description?: string;
   /** Build plate size; objects are centred on it. Default 256 × 256 (Bambu A1, P1, X1). */
   plate?: [number, number];
-  /** Filament type per slot (default PLA). */
+  /** Filament type per slot (default PLA). Kept for callers; not written. */
   filamentType?: string;
 }
 
@@ -124,45 +125,6 @@ function modelXml(parts: Part[], pal: RGB[], meta: ThreeMFMeta, lay: Layout): st
   return out.join('\n');
 }
 
-function bambuModelSettings(pal: RGB[], lay: Layout): string {
-  const out: string[] = ['<?xml version="1.0" encoding="UTF-8"?>', '<config>'];
-  for (const g of lay.groups) {
-    const first = slotOf(pal, g.parts[0]!.part.color);
-    out.push(`  <object id="${g.objectId}">`);
-    out.push(`    <metadata key="name" value="${esc(g.name)}"/>`);
-    out.push(`    <metadata key="extruder" value="${first}"/>`);
-    for (const { part, meshId } of g.parts) {
-      out.push(`    <part id="${meshId}" subtype="normal_part">`);
-      out.push(`      <metadata key="name" value="${esc(part.name)}"/>`);
-      out.push(`      <metadata key="extruder" value="${slotOf(pal, part.color)}"/>`);
-      out.push('    </part>');
-    }
-    out.push('  </object>');
-  }
-  out.push('  <plate>');
-  out.push('    <metadata key="plater_id" value="1"/>');
-  for (const g of lay.groups) {
-    out.push('    <model_instance>');
-    out.push(`      <metadata key="object_id" value="${g.objectId}"/>`);
-    out.push('      <metadata key="instance_id" value="0"/>');
-    out.push('    </model_instance>');
-  }
-  out.push('  </plate>');
-  out.push('</config>');
-  return out.join('\n');
-}
-
-function bambuProjectSettings(pal: RGB[], type: string): string {
-  return JSON.stringify(
-    {
-      filament_colour: pal.map((c) => rgbToHex(c).toUpperCase()),
-      filament_type: pal.map(() => type),
-    },
-    null,
-    2,
-  );
-}
-
 function prusaConfig(pal: RGB[], lay: Layout): string {
   // PrusaSlicer reads components as volumes of one object; volumes are listed by
   // triangle range over the object's merged mesh, in component order.
@@ -207,8 +169,6 @@ export function buildThreeMF(allParts: readonly Part[], meta: ThreeMFMeta, thumb
     '[Content_Types].xml': strToU8(CONTENT_TYPES),
     '_rels/.rels': strToU8(RELS),
     '3D/3dmodel.model': strToU8(modelXml(parts, pal, meta, lay)),
-    'Metadata/model_settings.config': strToU8(bambuModelSettings(pal, lay)),
-    'Metadata/project_settings.config': strToU8(bambuProjectSettings(pal, meta.filamentType ?? 'PLA')),
     'Metadata/Slic3r_PE_model.config': strToU8(prusaConfig(pal, lay)),
     'Metadata/print-factory.txt': strToU8(
       [`title: ${meta.title}`, `generator: ${meta.generator ?? ''}`, `filaments: ${pal.map((c) => rgbToHex(c)).join(' ')}`, meta.description ? `settings: ${meta.description}` : ''].filter(Boolean).join('\n') + '\n',
