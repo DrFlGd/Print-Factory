@@ -13,22 +13,57 @@ jobs:
     runs-on: ubuntu-24.04 # Playwright 1.56 Chromium installation does not support Ubuntu 26.04
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - uses: pnpm/action-setup@v4
       - uses: actions/setup-node@v4
         with:
           node-version: 22
           cache: pnpm
       - run: pnpm install --frozen-lockfile
-      - name: Registry, types and tests
-        run: pnpm check
+      - name: Determine changed scope
+        id: scope
+        env:
+          CI_BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.before }}
+        run: node tools/ci-scope.mjs
+      - name: Registry, types and relevant tests
+        env:
+          MODE: ${{ steps.scope.outputs.mode }}
+          MODULES: ${{ steps.scope.outputs.modules }}
+        run: |
+          if [ "$MODE" = "full" ]; then
+            pnpm check
+          else
+            node tools/gen-registry.mjs --check
+            pnpm typecheck
+            if [ "$MODE" = "modules" ]; then
+              read -ra ids <<< "$MODULES"
+              paths=()
+              for id in "${ids[@]}"; do
+                if [ -d "modules/$id/tests" ]; then paths+=("modules/$id/tests"); fi
+              done
+              PF_CHANGED_MODULES="$MODULES" pnpm exec vitest run tools/tests/modules.test.ts "${paths[@]}"
+            fi
+          fi
       - name: Build the hub
         run: pnpm build
       - name: Install Chromium for the browser check
+        if: steps.scope.outputs.mode != 'none'
         run: |
           npm install -g playwright@1.56.1
           npx -y playwright@1.56.1 install --with-deps chromium
-      - name: Browser check (every module builds, draws and exports)
-        run: NODE_PATH="$(npm root -g)" node tools/browser-check.mjs
+      - name: Browser check (changed modules, or all for shared changes)
+        if: steps.scope.outputs.mode != 'none'
+        env:
+          MODE: ${{ steps.scope.outputs.mode }}
+          MODULES: ${{ steps.scope.outputs.modules }}
+        run: |
+          if [ "$MODE" = "modules" ]; then
+            read -ra ids <<< "$MODULES"
+            NODE_PATH="$(npm root -g)" node tools/browser-check.mjs "${ids[@]}"
+          else
+            NODE_PATH="$(npm root -g)" node tools/browser-check.mjs
+          fi
       - uses: actions/upload-artifact@v4
         if: always()
         with:
