@@ -38,9 +38,35 @@ describe('3mf', () => {
     expect(proj.filament_colour).toEqual(['#000000', '#FFFFFF']);
   });
 
+  it('encodes each part color on every triangle for third-party slicer imports', () => {
+    const files = unzipSync(buildThreeMF(parts, { title: 'multicolor token' }));
+    const xml = strFromU8(files['3D/3dmodel.model']!);
+    // Some slicers ignore object pid/pindex and only parse per-triangle
+    // properties on files not created by their own application.
+    const meshes = [...xml.matchAll(/<object\b([^>]*)>([\s\S]*?)<\/object>/g)]
+      .filter(m => m[2]!.includes('<mesh>'));
+    expect(meshes).toHaveLength(3);
+    for (const mesh of meshes) {
+      const a = mesh[1]!, body = mesh[2]!;
+      const slot = Number(/\bpindex="(\d+)"/.exec(a)?.[1]);
+      expect(slot).toBeGreaterThanOrEqual(0);
+      const triangles = [...body.matchAll(/<triangle\b([^>]*)\/>/g)];
+      expect(triangles).toHaveLength(12);
+      for (const triangle of triangles) {
+        const attrs = triangle[1]!;
+        expect(attrs).toContain('pid="1"');
+        for (const corner of ['p1', 'p2', 'p3'])
+          expect(attrs).toContain(`${corner}="${slot}"`);
+      }
+    }
+  });
+
   it('round-trips through the reader, centred on the plate', () => {
     const back = read3MF(buildThreeMF(parts, { title: 't', plate: [200, 200] }));
     expect(back).toHaveLength(3);
+    expect(back.map(x => x.color)).toEqual([
+      [0, 0, 0], [255, 255, 255], [0, 0, 0],
+    ]);
     const xs = back.flatMap((m) => [...m.positions].filter((_, i) => i % 3 === 0));
     expect((Math.min(...xs) + Math.max(...xs)) / 2).toBeCloseTo(100);
   });

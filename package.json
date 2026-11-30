@@ -1,7 +1,7 @@
 {
   "name": "print-factory",
   "private": true,
-  "version": "0.7.10",
+  "version": "0.7.11",
   "type": "module",
   "packageManager": "pnpm@10.28.0",
   "engines": {

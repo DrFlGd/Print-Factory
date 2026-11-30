@@ -12,7 +12,7 @@ export interface ExportFile {
 }
 
 export const FORMAT_LABELS: Record<ExportFormat, { label: string; hint: string }> = {
-  '3mf': { label: '3MF', hint: 'Colours and parts kept, for Bambu Studio, Orca and PrusaSlicer' },
+  '3mf': { label: '3MF · multicolor', hint: 'Keeps color bodies for slicers. When importing, map each color to a filament; STL cannot keep colors.' },
   stl: { label: 'STL', hint: 'One mesh, no colours' },
   obj: { label: 'OBJ', hint: 'Mesh with colours (OBJ + MTL in a zip)' },
   svg: { label: 'SVG', hint: 'Vector drawing in mm, one group per layer' },
