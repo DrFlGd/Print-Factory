@@ -194,6 +194,7 @@ export async function build(ctx: Ctx): Promise<BuildResult> {
   if (p.diameter < 30 && p.style === 'poker') notes.push({ level: 'warning', message: 'This poker chip is smaller than a typical playable chip; consider a diameter of 39–40 mm.' });
   if (p.thickness < p.artDepth * 2 + .6) notes.push({ level: 'warning', message: 'Artwork pockets are deep relative to body thickness; reduce artwork depth for a durable center.' });
   if (p.surface === 'engrave') notes.push({ level: 'info', message: 'Engraved mode uses only the body filament; accent color settings do not affect the engraved areas.' });
+  if (p.surface !== 'engrave') notes.push({ level: 'info', message: 'For multicolor slicer import, export the 3MF file, not STL (which has no colors). In Bambu Studio choose the intended filament mapping in the 3MF color-import dialog.' });
   const parts = p.separateFaces ? await faceUpHalves(ctx, p, notes) : await onePiece(ctx, p, notes);
   const R = p.diameter / 2;
   const drawing: Drawing = { layers: [{
