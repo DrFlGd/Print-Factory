@@ -111,3 +111,10 @@ pictures or vectors to either face.
   do not carry embedded image payloads.
 - Use the shared Print Factory Export menu for 3MF, STL, OBJ, vector outlines and ZIP.
   STL is geometry-only and cannot encode filament color; prefer 3MF for multi-color.
+- In Bambu Studio, open the downloaded **.3mf**, not a companion STL from the
+  ZIP. When prompted by **Standard 3MF Import color**, map the detected chip
+  colors to your loaded filaments. A gray preview or all-one-color filament
+  assignment does not by itself mean the 3MF lacks colored bodies.
+- The 3MF contains both standard material color references on each triangle
+  and slicer-compatible part/filament metadata. Do a sliced layer/filament
+  preview before printing; slicer import settings can override colors.
