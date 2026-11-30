@@ -133,6 +133,48 @@ describe('Coins & Poker Chips', () => {
     expect(r.parts.some(p => p.group === 'connector')).toBe(true);
   }, 60000);
 
+  it('makes every linked casino band span front, barrel and reverse as one insert', async () => {
+    const p = { edgeInsertMode: 'through' as const, surface: 'inlay' as const,
+      spotCount: 6, spotRotationOffset: 0, barrelPattern: 'classic' as const,
+      border: 'none' as const, faceBandStyle: 'none' as const, innerRingStyle: 'none' as const,
+      aSource: 'text' as const, aText: '', bSource: 'text' as const, bText: '' };
+    const r = await run(p);
+    const inserts = r.parts.filter(x => x.name.startsWith('continuous casino edge insert'));
+    expect(inserts).toHaveLength(6);
+    for (const insert of inserts) {
+      const bounds = partBounds([insert]);
+      expect(bounds.min[2]).toBeCloseTo(0, 2);
+      expect(bounds.max[2]).toBeCloseTo(base.thickness, 2);
+    }
+    expect(r.parts.some(x => x.name.includes('barrel row'))).toBe(false);
+    expect(r.parts.some(x => x.name.includes('casino face spots'))).toBe(false);
+    expect(r.diagnostics?.filter(x => x.level === 'error')).toEqual([]);
+  }, 60000);
+
+  it('keeps matching continuous bands across two separately printed halves', async () => {
+    const r = await run({ separateFaces: true, edgeInsertMode: 'through',
+      spotCount: 8, barrelPattern: 'classic', border: 'none',
+      aSource: 'text', aText: '', bSource: 'text', bText: '' });
+    const front = r.parts.filter(x => x.group === 'front-half' && x.name.includes('continuous casino edge insert'));
+    const back = r.parts.filter(x => x.group === 'back-half' && x.name.includes('continuous casino edge insert'));
+    expect(front).toHaveLength(8);
+    expect(back).toHaveLength(8);
+    for (const item of [...front, ...back]) {
+      const b = partBounds([item]);
+      expect(b.min[2]).toBeCloseTo(0, 2);
+      expect(b.max[2]).toBeCloseTo(base.thickness / 2, 2);
+    }
+    expect(r.diagnostics?.filter(x => x.level === 'error')).toEqual([]);
+  }, 60000);
+
+  it('preserves the old separated edge style when linked inserts are off', async () => {
+    const r = await run({ edgeInsertMode: 'surface', spotCount: 6,
+      barrelPattern: 'classic', aSource: 'text', aText: '', bSource: 'text', bText: '' });
+    expect(r.parts.some(x => x.name.includes('barrel row'))).toBe(true);
+    expect(r.parts.some(x => x.name.includes('casino face spots'))).toBe(true);
+    expect(r.parts.some(x => x.name.includes('continuous casino edge insert'))).toBe(false);
+  }, 60000);
+
   it('builds engraved and raised styles as well as flush inlay', async () => {
     for (const surface of ['engrave', 'emboss', 'inlay'] as const) {
       const r = await run({ surface, aSource: 'text', aText: 'YES',
