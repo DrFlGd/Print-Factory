@@ -1,37 +1,112 @@
 {
   "groups": [
-    "Coin / chip",
-    "Side A (front)",
-    "Side B (back)",
-    "Borders and edge",
-    "Colors and print"
+    "Coin type & shape",
+    "Front face",
+    "Back face",
+    "Rim, border & texture",
+    "Casino chip details",
+    "Chip edge (barrel)",
+    "Colors",
+    "Finish & printing"
   ],
   "parameters": [
     {
       "name": "style",
-      "label": "Product style",
+      "label": "Coin type",
       "type": "enum",
       "default": "poker",
-      "group": "Coin / chip",
+      "group": "Coin type & shape",
       "options": [
         {
           "value": "poker",
-          "label": "Poker chip"
+          "label": "Poker chip",
+          "description": "Casino edge spots, inserts and barrel stripes"
         },
         {
           "value": "challenge",
-          "label": "Challenge coin"
+          "label": "Challenge coin",
+          "description": "Raised rim, rim lettering, emblem"
         },
         {
           "value": "decision",
-          "label": "Decision coin"
+          "label": "Decision coin",
+          "description": "A different answer on each side"
         },
         {
           "value": "token",
-          "label": "Custom token"
+          "label": "Token",
+          "description": "Drink, game, arcade and reward tokens"
         }
       ],
       "widget": "cards"
+    },
+    {
+      "name": "shape",
+      "label": "Shape",
+      "type": "enum",
+      "default": "circle",
+      "group": "Coin type & shape",
+      "widget": "segmented",
+      "options": [
+        {
+          "value": "circle",
+          "label": "Round"
+        },
+        {
+          "value": "polygon",
+          "label": "Polygon"
+        },
+        {
+          "value": "scalloped",
+          "label": "Scalloped"
+        }
+      ]
+    },
+    {
+      "name": "sides",
+      "label": "Sides",
+      "type": "integer",
+      "default": 8,
+      "min": 5,
+      "max": 16,
+      "step": 1,
+      "group": "Coin type & shape",
+      "showIf": "shape == 'polygon'"
+    },
+    {
+      "name": "cornerRadius",
+      "label": "Corner rounding",
+      "type": "number",
+      "default": 1.5,
+      "min": 0,
+      "max": 8,
+      "step": 0.1,
+      "unit": "mm",
+      "group": "Coin type & shape",
+      "showIf": "shape == 'polygon'"
+    },
+    {
+      "name": "lobes",
+      "label": "Lobes",
+      "type": "integer",
+      "default": 12,
+      "min": 5,
+      "max": 36,
+      "step": 1,
+      "group": "Coin type & shape",
+      "showIf": "shape == 'scalloped'"
+    },
+    {
+      "name": "lobeDepth",
+      "label": "Lobe depth",
+      "type": "number",
+      "default": 1.6,
+      "min": 0.4,
+      "max": 6,
+      "step": 0.1,
+      "unit": "mm",
+      "group": "Coin type & shape",
+      "showIf": "shape == 'scalloped'"
     },
     {
       "name": "diameter",
@@ -42,7 +117,8 @@
       "max": 90,
       "step": 1,
       "unit": "mm",
-      "group": "Coin / chip"
+      "group": "Coin type & shape",
+      "description": "Across the widest point."
     },
     {
       "name": "thickness",
@@ -53,14 +129,14 @@
       "max": 8,
       "step": 0.2,
       "unit": "mm",
-      "group": "Coin / chip"
+      "group": "Coin type & shape"
     },
     {
       "name": "profile",
       "label": "Edge profile",
       "type": "enum",
       "default": "bevel",
-      "group": "Coin / chip",
+      "group": "Coin type & shape",
       "options": [
         {
           "value": "flat",
@@ -74,81 +150,106 @@
           "value": "rounded",
           "label": "Rounded"
         }
+      ],
+      "widget": "segmented"
+    },
+    {
+      "name": "edgeTexture",
+      "label": "Edge texture",
+      "type": "enum",
+      "default": "none",
+      "group": "Coin type & shape",
+      "widget": "segmented",
+      "options": [
+        {
+          "value": "none",
+          "label": "Smooth"
+        },
+        {
+          "value": "reeded",
+          "label": "Reeded",
+          "description": "Fine ridges like a quarter"
+        },
+        {
+          "value": "notched",
+          "label": "Notched",
+          "description": "Finger-grip notches round the edge"
+        },
+        {
+          "value": "grooved",
+          "label": "Grooved",
+          "description": "A channel round the middle of the edge"
+        }
       ]
     },
     {
-      "name": "surface",
-      "label": "Artwork finish",
-      "type": "enum",
-      "default": "inlay",
-      "group": "Coin / chip",
-      "options": [
-        {
-          "value": "inlay",
-          "label": "Flush multicolor inlay",
-          "description": "Individual color bodies fit into shallow pockets on both faces"
-        },
-        {
-          "value": "emboss",
-          "label": "Raised relief",
-          "description": "Art stands above both faces"
-        },
-        {
-          "value": "engrave",
-          "label": "Engraved",
-          "description": "No color inserts; art cut into the faces"
-        }
-      ],
-      "widget": "cards"
+      "name": "edgeCount",
+      "label": "Ridges / notches",
+      "type": "integer",
+      "default": 90,
+      "min": 3,
+      "max": 240,
+      "step": 1,
+      "group": "Coin type & shape",
+      "showIf": "edgeTexture == 'reeded' || edgeTexture == 'notched'"
     },
     {
-      "name": "artDepth",
-      "label": "Artwork depth",
+      "name": "edgeDepth",
+      "label": "Edge texture depth",
       "type": "number",
-      "default": 0.7,
-      "min": 0.3,
-      "max": 1.6,
-      "step": 0.1,
-      "unit": "mm",
-      "group": "Coin / chip"
-    },
-    {
-      "name": "safeMargin",
-      "label": "Inside rim margin",
-      "type": "number",
-      "default": 2.2,
-      "min": 1,
-      "max": 7,
-      "step": 0.2,
-      "unit": "mm",
-      "group": "Coin / chip"
-    },
-    {
-      "name": "separateFaces",
-      "label": "Separate two printable halves",
-      "type": "boolean",
-      "default": false,
-      "group": "Coin / chip",
-      "description": "For easy single-sided printing. Two halves align with a centering boss/socket and glue together; unlike the assembled one-piece coin, both designs print face up."
-    },
-    {
-      "name": "joinClearance",
-      "label": "Half alignment clearance",
-      "type": "number",
-      "default": 0.2,
-      "min": 0.1,
-      "max": 0.6,
+      "default": 0.4,
+      "min": 0.15,
+      "max": 4,
       "step": 0.05,
       "unit": "mm",
-      "group": "Coin / chip",
-      "showIf": "separateFaces"
+      "group": "Coin type & shape",
+      "showIf": "edgeTexture != 'none'",
+      "description": "Reed and groove depth, or the notch radius."
+    },
+    {
+      "name": "hole",
+      "label": "Hole",
+      "type": "enum",
+      "default": "none",
+      "group": "Coin type & shape",
+      "widget": "segmented",
+      "options": [
+        {
+          "value": "none",
+          "label": "None"
+        },
+        {
+          "value": "round",
+          "label": "Round"
+        },
+        {
+          "value": "square",
+          "label": "Square"
+        },
+        {
+          "value": "keyring",
+          "label": "Keyring"
+        }
+      ]
+    },
+    {
+      "name": "holeSize",
+      "label": "Hole size",
+      "type": "number",
+      "default": 6,
+      "min": 1.5,
+      "max": 30,
+      "step": 0.5,
+      "unit": "mm",
+      "group": "Coin type & shape",
+      "showIf": "hole != 'none'"
     },
     {
       "name": "aSource",
-      "label": "Artwork source",
+      "label": "Center artwork",
       "type": "enum",
       "default": "text",
-      "group": "Side A (front)",
+      "group": "Front face",
       "options": [
         {
           "value": "text",
@@ -156,11 +257,11 @@
         },
         {
           "value": "symbol",
-          "label": "Icon / emoji"
+          "label": "Icon"
         },
         {
           "value": "svg",
-          "label": "SVG vector"
+          "label": "SVG"
         },
         {
           "value": "picture",
@@ -168,32 +269,34 @@
         },
         {
           "value": "mixed",
-          "label": "Text + icon / image"
+          "label": "Text + icon"
         }
       ],
-      "widget": "cards"
+      "widget": "segmented"
     },
     {
       "name": "aText",
-      "label": "Main text",
+      "label": "Center text",
       "type": "string",
       "default": "ARE YOU\nALL IN?",
-      "group": "Side A (front)",
+      "group": "Front face",
       "maxLength": 85,
-      "multiline": true
+      "multiline": true,
+      "placeholder": "Text on the front",
+      "showIf": "aSource == 'text' || aSource == 'mixed'"
     },
     {
       "name": "aFont",
       "label": "Font",
-      "group": "Side A (front)",
+      "group": "Front face",
       "type": "font",
       "default": "montserrat-700",
       "showIf": "aSource == 'text' || aSource == 'mixed'"
     },
     {
       "name": "aSymbol",
-      "label": "Icon / emoji",
-      "group": "Side A (front)",
+      "label": "Icon",
+      "group": "Front face",
       "type": "symbol",
       "default": "tabler:star",
       "optional": true,
@@ -208,7 +311,7 @@
       "max": 140,
       "step": 5,
       "unit": "%",
-      "group": "Side A (front)",
+      "group": "Front face",
       "showIf": "aSource == 'text' || aSource == 'mixed'"
     },
     {
@@ -220,8 +323,44 @@
       "max": 130,
       "step": 5,
       "unit": "%",
-      "group": "Side A (front)",
+      "group": "Front face",
       "showIf": "aSource != 'text'"
+    },
+    {
+      "name": "aTextColor",
+      "label": "Text color",
+      "type": "color",
+      "default": [245, 245, 245],
+      "group": "Front face",
+      "palette": [[245, 245, 245], [22, 27, 38], [227, 181, 72], [196, 154, 108], [176, 141, 87], [184, 188, 194], [205, 127, 50], [213, 49, 61], [35, 104, 186], [37, 158, 107], [20, 90, 60], [248, 139, 48], [165, 83, 195], [236, 99, 156], [110, 190, 220], [138, 90, 54]],
+      "showIf": "aSource == 'text' || aSource == 'mixed' || aRimTop != '' || aRimBottom != ''"
+    },
+    {
+      "name": "aArtColor",
+      "label": "Artwork color",
+      "type": "color",
+      "default": [234, 187, 71],
+      "group": "Front face",
+      "palette": [[245, 245, 245], [22, 27, 38], [227, 181, 72], [196, 154, 108], [176, 141, 87], [184, 188, 194], [205, 127, 50], [213, 49, 61], [35, 104, 186], [37, 158, 107], [20, 90, 60], [248, 139, 48], [165, 83, 195], [236, 99, 156], [110, 190, 220], [138, 90, 54]],
+      "showIf": "aSource != 'text'"
+    },
+    {
+      "name": "aRimTop",
+      "label": "Rim text \u00b7 top",
+      "type": "string",
+      "default": "",
+      "maxLength": 60,
+      "group": "Front face",
+      "placeholder": "Curved along the top edge"
+    },
+    {
+      "name": "aRimBottom",
+      "label": "Rim text \u00b7 bottom",
+      "type": "string",
+      "default": "",
+      "maxLength": 60,
+      "group": "Front face",
+      "placeholder": "Curved along the bottom edge"
     },
     {
       "name": "aOffsetX",
@@ -232,7 +371,8 @@
       "max": 14,
       "step": 0.5,
       "unit": "mm",
-      "group": "Side A (front)"
+      "group": "Front face",
+      "advanced": true
     },
     {
       "name": "aOffsetY",
@@ -243,7 +383,8 @@
       "max": 14,
       "step": 0.5,
       "unit": "mm",
-      "group": "Side A (front)"
+      "group": "Front face",
+      "advanced": true
     },
     {
       "name": "aRotation",
@@ -254,155 +395,32 @@
       "max": 180,
       "step": 5,
       "unit": "deg",
-      "group": "Side A (front)"
+      "group": "Front face",
+      "advanced": true
     },
     {
       "name": "aMirror",
       "label": "Mirror horizontally",
       "type": "boolean",
       "default": false,
-      "group": "Side A (front)"
-    },
-    {
-      "name": "aTextColor",
-      "label": "Text filament",
-      "type": "color",
-      "default": [
-        245,
-        245,
-        245
-      ],
-      "group": "Side A (front)",
-      "palette": [
-        [
-          245,
-          245,
-          245
-        ],
-        [
-          22,
-          27,
-          38
-        ],
-        [
-          227,
-          181,
-          72
-        ],
-        [
-          213,
-          49,
-          61
-        ],
-        [
-          35,
-          104,
-          186
-        ],
-        [
-          37,
-          158,
-          107
-        ],
-        [
-          248,
-          139,
-          48
-        ],
-        [
-          165,
-          83,
-          195
-        ],
-        [
-          184,
-          188,
-          194
-        ],
-        [
-          138,
-          90,
-          54
-        ]
-      ]
-    },
-    {
-      "name": "aArtColor",
-      "label": "Image / icon filament",
-      "type": "color",
-      "default": [
-        234,
-        187,
-        71
-      ],
-      "group": "Side A (front)",
-      "palette": [
-        [
-          245,
-          245,
-          245
-        ],
-        [
-          22,
-          27,
-          38
-        ],
-        [
-          227,
-          181,
-          72
-        ],
-        [
-          213,
-          49,
-          61
-        ],
-        [
-          35,
-          104,
-          186
-        ],
-        [
-          37,
-          158,
-          107
-        ],
-        [
-          248,
-          139,
-          48
-        ],
-        [
-          165,
-          83,
-          195
-        ],
-        [
-          184,
-          188,
-          194
-        ],
-        [
-          138,
-          90,
-          54
-        ]
-      ]
+      "group": "Front face",
+      "advanced": true
     },
     {
       "name": "aNativeColors",
       "label": "Keep traced image colors",
       "type": "boolean",
       "default": true,
-      "group": "Side A (front)",
-      "showIf": "aSource == 'picture' || aSource == 'mixed'"
+      "group": "Front face",
+      "showIf": "aSource == 'picture' || aSource == 'mixed'",
+      "advanced": true
     },
     {
       "name": "bSource",
-      "label": "Artwork source",
+      "label": "Center artwork",
       "type": "enum",
       "default": "symbol",
-      "group": "Side B (back)",
+      "group": "Back face",
       "options": [
         {
           "value": "text",
@@ -410,11 +428,11 @@
         },
         {
           "value": "symbol",
-          "label": "Icon / emoji"
+          "label": "Icon"
         },
         {
           "value": "svg",
-          "label": "SVG vector"
+          "label": "SVG"
         },
         {
           "value": "picture",
@@ -422,32 +440,34 @@
         },
         {
           "value": "mixed",
-          "label": "Text + icon / image"
+          "label": "Text + icon"
         }
       ],
-      "widget": "cards"
+      "widget": "segmented"
     },
     {
       "name": "bText",
-      "label": "Main text",
+      "label": "Center text",
       "type": "string",
       "default": "",
-      "group": "Side B (back)",
+      "group": "Back face",
       "maxLength": 85,
-      "multiline": true
+      "multiline": true,
+      "placeholder": "Text on the back",
+      "showIf": "bSource == 'text' || bSource == 'mixed'"
     },
     {
       "name": "bFont",
       "label": "Font",
-      "group": "Side B (back)",
+      "group": "Back face",
       "type": "font",
       "default": "montserrat-700",
       "showIf": "bSource == 'text' || bSource == 'mixed'"
     },
     {
       "name": "bSymbol",
-      "label": "Icon / emoji",
-      "group": "Side B (back)",
+      "label": "Icon",
+      "group": "Back face",
       "type": "symbol",
       "default": "coin:thumb-up",
       "optional": true,
@@ -462,7 +482,7 @@
       "max": 140,
       "step": 5,
       "unit": "%",
-      "group": "Side B (back)",
+      "group": "Back face",
       "showIf": "bSource == 'text' || bSource == 'mixed'"
     },
     {
@@ -474,8 +494,44 @@
       "max": 130,
       "step": 5,
       "unit": "%",
-      "group": "Side B (back)",
+      "group": "Back face",
       "showIf": "bSource != 'text'"
+    },
+    {
+      "name": "bTextColor",
+      "label": "Text color",
+      "type": "color",
+      "default": [234, 187, 71],
+      "group": "Back face",
+      "palette": [[245, 245, 245], [22, 27, 38], [227, 181, 72], [196, 154, 108], [176, 141, 87], [184, 188, 194], [205, 127, 50], [213, 49, 61], [35, 104, 186], [37, 158, 107], [20, 90, 60], [248, 139, 48], [165, 83, 195], [236, 99, 156], [110, 190, 220], [138, 90, 54]],
+      "showIf": "bSource == 'text' || bSource == 'mixed' || bRimTop != '' || bRimBottom != ''"
+    },
+    {
+      "name": "bArtColor",
+      "label": "Artwork color",
+      "type": "color",
+      "default": [234, 187, 71],
+      "group": "Back face",
+      "palette": [[245, 245, 245], [22, 27, 38], [227, 181, 72], [196, 154, 108], [176, 141, 87], [184, 188, 194], [205, 127, 50], [213, 49, 61], [35, 104, 186], [37, 158, 107], [20, 90, 60], [248, 139, 48], [165, 83, 195], [236, 99, 156], [110, 190, 220], [138, 90, 54]],
+      "showIf": "bSource != 'text'"
+    },
+    {
+      "name": "bRimTop",
+      "label": "Rim text \u00b7 top",
+      "type": "string",
+      "default": "",
+      "maxLength": 60,
+      "group": "Back face",
+      "placeholder": "Curved along the top edge"
+    },
+    {
+      "name": "bRimBottom",
+      "label": "Rim text \u00b7 bottom",
+      "type": "string",
+      "default": "",
+      "maxLength": 60,
+      "group": "Back face",
+      "placeholder": "Curved along the bottom edge"
     },
     {
       "name": "bOffsetX",
@@ -486,7 +542,8 @@
       "max": 14,
       "step": 0.5,
       "unit": "mm",
-      "group": "Side B (back)"
+      "group": "Back face",
+      "advanced": true
     },
     {
       "name": "bOffsetY",
@@ -497,7 +554,8 @@
       "max": 14,
       "step": 0.5,
       "unit": "mm",
-      "group": "Side B (back)"
+      "group": "Back face",
+      "advanced": true
     },
     {
       "name": "bRotation",
@@ -508,1031 +566,32 @@
       "max": 180,
       "step": 5,
       "unit": "deg",
-      "group": "Side B (back)"
+      "group": "Back face",
+      "advanced": true
     },
     {
       "name": "bMirror",
       "label": "Mirror horizontally",
       "type": "boolean",
       "default": false,
-      "group": "Side B (back)"
-    },
-    {
-      "name": "bTextColor",
-      "label": "Text filament",
-      "type": "color",
-      "default": [
-        234,
-        187,
-        71
-      ],
-      "group": "Side B (back)",
-      "palette": [
-        [
-          245,
-          245,
-          245
-        ],
-        [
-          22,
-          27,
-          38
-        ],
-        [
-          227,
-          181,
-          72
-        ],
-        [
-          213,
-          49,
-          61
-        ],
-        [
-          35,
-          104,
-          186
-        ],
-        [
-          37,
-          158,
-          107
-        ],
-        [
-          248,
-          139,
-          48
-        ],
-        [
-          165,
-          83,
-          195
-        ],
-        [
-          184,
-          188,
-          194
-        ],
-        [
-          138,
-          90,
-          54
-        ]
-      ]
-    },
-    {
-      "name": "bArtColor",
-      "label": "Image / icon filament",
-      "type": "color",
-      "default": [
-        234,
-        187,
-        71
-      ],
-      "group": "Side B (back)",
-      "palette": [
-        [
-          245,
-          245,
-          245
-        ],
-        [
-          22,
-          27,
-          38
-        ],
-        [
-          227,
-          181,
-          72
-        ],
-        [
-          213,
-          49,
-          61
-        ],
-        [
-          35,
-          104,
-          186
-        ],
-        [
-          37,
-          158,
-          107
-        ],
-        [
-          248,
-          139,
-          48
-        ],
-        [
-          165,
-          83,
-          195
-        ],
-        [
-          184,
-          188,
-          194
-        ],
-        [
-          138,
-          90,
-          54
-        ]
-      ]
+      "group": "Back face",
+      "advanced": true
     },
     {
       "name": "bNativeColors",
       "label": "Keep traced image colors",
       "type": "boolean",
       "default": true,
-      "group": "Side B (back)",
-      "showIf": "bSource == 'picture' || bSource == 'mixed'"
-    },
-    {
-      "name": "faceBandStyle",
-      "label": "Outer face band",
-      "type": "enum",
-      "default": "none",
-      "group": "Borders and edge",
-      "options": [
-        {
-          "value": "none",
-          "label": "Same as chip body"
-        },
-        {
-          "value": "solid",
-          "label": "Solid accent band"
-        },
-        {
-          "value": "split",
-          "label": "Alternating band segments"
-        }
-      ]
-    },
-    {
-      "name": "outerBandWidth",
-      "label": "Outer band width",
-      "type": "number",
-      "default": 6,
-      "min": 3,
-      "max": 14,
-      "step": 0.5,
-      "unit": "mm",
-      "group": "Borders and edge"
-    },
-    {
-      "name": "innerBandWidth",
-      "label": "Inner ring zone width",
-      "type": "number",
-      "default": 2,
-      "min": 1,
-      "max": 5,
-      "step": 0.25,
-      "unit": "mm",
-      "group": "Borders and edge"
-    },
-    {
-      "name": "centerFieldDiameter",
-      "label": "Center medallion diameter",
-      "type": "number",
-      "default": 25,
-      "min": 12,
-      "max": 75,
-      "step": 1,
-      "unit": "mm",
-      "group": "Borders and edge"
-    },
-    {
-      "name": "bandColor",
-      "label": "Outer face band color",
-      "type": "color",
-      "default": [
-        35,
-        104,
-        186
-      ],
-      "group": "Borders and edge",
-      "palette": [
-        [
-          245,
-          245,
-          245
-        ],
-        [
-          22,
-          27,
-          38
-        ],
-        [
-          227,
-          181,
-          72
-        ],
-        [
-          213,
-          49,
-          61
-        ],
-        [
-          35,
-          104,
-          186
-        ],
-        [
-          37,
-          158,
-          107
-        ],
-        [
-          248,
-          139,
-          48
-        ],
-        [
-          165,
-          83,
-          195
-        ],
-        [
-          184,
-          188,
-          194
-        ],
-        [
-          138,
-          90,
-          54
-        ]
-      ],
-      "showIf": "faceBandStyle != 'none'"
-    },
-    {
-      "name": "bandAltColor",
-      "label": "Alternate band color",
-      "type": "color",
-      "default": [
-        245,
-        245,
-        245
-      ],
-      "group": "Borders and edge",
-      "palette": [
-        [
-          245,
-          245,
-          245
-        ],
-        [
-          22,
-          27,
-          38
-        ],
-        [
-          227,
-          181,
-          72
-        ],
-        [
-          213,
-          49,
-          61
-        ],
-        [
-          35,
-          104,
-          186
-        ],
-        [
-          37,
-          158,
-          107
-        ],
-        [
-          248,
-          139,
-          48
-        ],
-        [
-          165,
-          83,
-          195
-        ],
-        [
-          184,
-          188,
-          194
-        ],
-        [
-          138,
-          90,
-          54
-        ]
-      ],
-      "showIf": "faceBandStyle == 'split'"
-    },
-    {
-      "name": "edgeInsertMode",
-      "label": "Casino edge inserts",
-      "type": "enum",
-      "default": "through",
-      "group": "Borders and edge",
-      "description": "Surface keeps separate face and barrel decorations. Through-body makes each colored spot one continuous insert spanning the front, edge and reverse (flush multicolor inlay).",
-      "options": [
-        {
-          "value": "surface",
-          "label": "Separate face and barrel spots (legacy)"
-        },
-        {
-          "value": "through",
-          "label": "Continuous front-to-back inserts"
-        }
-      ]
-    },
-    {
-      "name": "spotCount",
-      "label": "Face edge spot count",
-      "type": "number",
-      "default": 6,
-      "min": 0,
-      "max": 24,
-      "step": 1,
-      "unit": "",
-      "group": "Borders and edge"
-    },
-    {
-      "name": "spotWidth",
-      "label": "Face spot tangential width",
-      "type": "number",
-      "default": 7,
-      "min": 1,
-      "max": 14,
-      "step": 0.5,
-      "unit": "mm",
-      "group": "Borders and edge"
-    },
-    {
-      "name": "spotLength",
-      "label": "Face spot radial length",
-      "type": "number",
-      "default": 6,
-      "min": 1,
-      "max": 14,
-      "step": 0.5,
-      "unit": "mm",
-      "group": "Borders and edge"
-    },
-    {
-      "name": "spotCornerRadius",
-      "label": "Face spot corner radius",
-      "type": "number",
-      "default": 0.6,
-      "min": 0,
-      "max": 3,
-      "step": 0.1,
-      "unit": "mm",
-      "group": "Borders and edge"
-    },
-    {
-      "name": "spotRotationOffset",
-      "label": "Face spot angular offset",
-      "type": "number",
-      "default": 0,
-      "min": 0,
-      "max": 359,
-      "step": 5,
-      "unit": "deg",
-      "group": "Borders and edge"
-    },
-    {
-      "name": "spotColor",
-      "label": "Face spots filament",
-      "type": "color",
-      "default": [
-        245,
-        245,
-        245
-      ],
-      "group": "Borders and edge",
-      "palette": [
-        [
-          245,
-          245,
-          245
-        ],
-        [
-          22,
-          27,
-          38
-        ],
-        [
-          227,
-          181,
-          72
-        ],
-        [
-          213,
-          49,
-          61
-        ],
-        [
-          35,
-          104,
-          186
-        ],
-        [
-          37,
-          158,
-          107
-        ],
-        [
-          248,
-          139,
-          48
-        ],
-        [
-          165,
-          83,
-          195
-        ],
-        [
-          184,
-          188,
-          194
-        ],
-        [
-          138,
-          90,
-          54
-        ]
-      ]
-    },
-    {
-      "name": "alternateSpots",
-      "label": "Alternate face spot colors",
-      "type": "boolean",
-      "default": false,
-      "group": "Borders and edge"
-    },
-    {
-      "name": "alternateSpotColor",
-      "label": "Alternate face spot filament",
-      "type": "color",
-      "default": [
-        213,
-        49,
-        61
-      ],
-      "group": "Borders and edge",
-      "palette": [
-        [
-          245,
-          245,
-          245
-        ],
-        [
-          22,
-          27,
-          38
-        ],
-        [
-          227,
-          181,
-          72
-        ],
-        [
-          213,
-          49,
-          61
-        ],
-        [
-          35,
-          104,
-          186
-        ],
-        [
-          37,
-          158,
-          107
-        ],
-        [
-          248,
-          139,
-          48
-        ],
-        [
-          165,
-          83,
-          195
-        ],
-        [
-          184,
-          188,
-          194
-        ],
-        [
-          138,
-          90,
-          54
-        ]
-      ],
-      "showIf": "alternateSpots"
-    },
-    {
-      "name": "innerRingStyle",
-      "label": "Inner ring style",
-      "type": "enum",
-      "default": "dashed",
-      "group": "Borders and edge",
-      "options": [
-        {
-          "value": "none",
-          "label": "None"
-        },
-        {
-          "value": "solid",
-          "label": "Solid circle"
-        },
-        {
-          "value": "dashed",
-          "label": "Dash segments"
-        }
-      ]
-    },
-    {
-      "name": "innerDashCount",
-      "label": "Inner dash count",
-      "type": "number",
-      "default": 16,
-      "min": 0,
-      "max": 48,
-      "step": 1,
-      "unit": "",
-      "group": "Borders and edge",
-      "showIf": "innerRingStyle == 'dashed'"
-    },
-    {
-      "name": "innerDashWidth",
-      "label": "Inner dash tangential width",
-      "type": "number",
-      "default": 3,
-      "min": 1,
-      "max": 8,
-      "step": 0.25,
-      "unit": "mm",
-      "group": "Borders and edge",
-      "showIf": "innerRingStyle == 'dashed'"
-    },
-    {
-      "name": "innerDashLength",
-      "label": "Inner dash radial length",
-      "type": "number",
-      "default": 0.9,
-      "min": 0.4,
-      "max": 3,
-      "step": 0.1,
-      "unit": "mm",
-      "group": "Borders and edge",
-      "showIf": "innerRingStyle == 'dashed'"
-    },
-    {
-      "name": "innerDashCornerRadius",
-      "label": "Inner dash corner radius",
-      "type": "number",
-      "default": 0.25,
-      "min": 0,
-      "max": 1,
-      "step": 0.05,
-      "unit": "mm",
-      "group": "Borders and edge",
-      "showIf": "innerRingStyle == 'dashed'"
-    },
-    {
-      "name": "innerDashColor",
-      "label": "Inner ring filament",
-      "type": "color",
-      "default": [
-        245,
-        245,
-        245
-      ],
-      "group": "Borders and edge",
-      "palette": [
-        [
-          245,
-          245,
-          245
-        ],
-        [
-          22,
-          27,
-          38
-        ],
-        [
-          227,
-          181,
-          72
-        ],
-        [
-          213,
-          49,
-          61
-        ],
-        [
-          35,
-          104,
-          186
-        ],
-        [
-          37,
-          158,
-          107
-        ],
-        [
-          248,
-          139,
-          48
-        ],
-        [
-          165,
-          83,
-          195
-        ],
-        [
-          184,
-          188,
-          194
-        ],
-        [
-          138,
-          90,
-          54
-        ]
-      ],
-      "showIf": "innerRingStyle != 'none'"
-    },
-    {
-      "name": "rimSymbolType",
-      "label": "Repeated rim symbols",
-      "type": "enum",
-      "default": "none",
-      "group": "Borders and edge",
-      "options": [
-        {
-          "value": "none",
-          "label": "None"
-        },
-        {
-          "value": "suits",
-          "label": "Mixed card suits"
-        },
-        {
-          "value": "club",
-          "label": "Clubs"
-        },
-        {
-          "value": "spade",
-          "label": "Spades"
-        },
-        {
-          "value": "heart",
-          "label": "Hearts"
-        },
-        {
-          "value": "diamond",
-          "label": "Diamonds"
-        },
-        {
-          "value": "dice",
-          "label": "Dice"
-        },
-        {
-          "value": "star",
-          "label": "Stars"
-        }
-      ]
-    },
-    {
-      "name": "rimSymbolCount",
-      "label": "Repeated symbol count",
-      "type": "number",
-      "default": 4,
-      "min": 0,
-      "max": 16,
-      "step": 1,
-      "unit": "",
-      "group": "Borders and edge",
-      "showIf": "rimSymbolType != 'none'"
-    },
-    {
-      "name": "rimSymbolSize",
-      "label": "Repeated symbol size",
-      "type": "number",
-      "default": 3,
-      "min": 1.5,
-      "max": 8,
-      "step": 0.5,
-      "unit": "mm",
-      "group": "Borders and edge",
-      "showIf": "rimSymbolType != 'none'"
-    },
-    {
-      "name": "rimSymbolOffset",
-      "label": "Symbol angle offset",
-      "type": "number",
-      "default": 22.5,
-      "min": 0,
-      "max": 359,
-      "step": 5,
-      "unit": "deg",
-      "group": "Borders and edge",
-      "showIf": "rimSymbolType != 'none'"
-    },
-    {
-      "name": "rimSymbolColor",
-      "label": "Symbol filament",
-      "type": "color",
-      "default": [
-        245,
-        245,
-        245
-      ],
-      "group": "Borders and edge",
-      "palette": [
-        [
-          245,
-          245,
-          245
-        ],
-        [
-          22,
-          27,
-          38
-        ],
-        [
-          227,
-          181,
-          72
-        ],
-        [
-          213,
-          49,
-          61
-        ],
-        [
-          35,
-          104,
-          186
-        ],
-        [
-          37,
-          158,
-          107
-        ],
-        [
-          248,
-          139,
-          48
-        ],
-        [
-          165,
-          83,
-          195
-        ],
-        [
-          184,
-          188,
-          194
-        ],
-        [
-          138,
-          90,
-          54
-        ]
-      ],
-      "showIf": "rimSymbolType != 'none'"
-    },
-    {
-      "name": "barrelPattern",
-      "label": "Barrel / side pattern",
-      "type": "enum",
-      "default": "legacy",
-      "group": "Borders and edge",
-      "options": [
-        {
-          "value": "legacy",
-          "label": "Use classic edge stripe controls"
-        },
-        {
-          "value": "none",
-          "label": "None"
-        },
-        {
-          "value": "classic",
-          "label": "Classic stripe blocks"
-        },
-        {
-          "value": "apache",
-          "label": "Apache staggered spots"
-        },
-        {
-          "value": "alternating",
-          "label": "Alternating wide patches"
-        },
-        {
-          "value": "segmented",
-          "label": "Two rows of rectangles"
-        },
-        {
-          "value": "denomination",
-          "label": "Short value markers"
-        }
-      ]
-    },
-    {
-      "name": "barrelSegmentCount",
-      "label": "Barrel segment count",
-      "type": "number",
-      "default": 8,
-      "min": 4,
-      "max": 40,
-      "step": 1,
-      "unit": "",
-      "group": "Borders and edge",
-      "showIf": "barrelPattern != 'none'"
-    },
-    {
-      "name": "barrelPatternHeight",
-      "label": "Barrel pattern height",
-      "type": "number",
-      "default": 2.4,
-      "min": 0.5,
-      "max": 7,
-      "step": 0.1,
-      "unit": "mm",
-      "group": "Borders and edge",
-      "showIf": "barrelPattern != 'none'"
-    },
-    {
-      "name": "barrelPatternWidth",
-      "label": "Barrel spot tangential width",
-      "type": "number",
-      "default": 4,
-      "min": 1,
-      "max": 14,
-      "step": 0.25,
-      "unit": "mm",
-      "group": "Borders and edge",
-      "showIf": "barrelPattern != 'none'"
-    },
-    {
-      "name": "barrelPatternOffset",
-      "label": "Barrel pattern rotation",
-      "type": "number",
-      "default": 0,
-      "min": 0,
-      "max": 359,
-      "step": 5,
-      "unit": "deg",
-      "group": "Borders and edge",
-      "showIf": "barrelPattern != 'none'"
-    },
-    {
-      "name": "barrelPatternColor",
-      "label": "Barrel spot filament",
-      "type": "color",
-      "default": [
-        245,
-        245,
-        245
-      ],
-      "group": "Borders and edge",
-      "palette": [
-        [
-          245,
-          245,
-          245
-        ],
-        [
-          22,
-          27,
-          38
-        ],
-        [
-          227,
-          181,
-          72
-        ],
-        [
-          213,
-          49,
-          61
-        ],
-        [
-          35,
-          104,
-          186
-        ],
-        [
-          37,
-          158,
-          107
-        ],
-        [
-          248,
-          139,
-          48
-        ],
-        [
-          165,
-          83,
-          195
-        ],
-        [
-          184,
-          188,
-          194
-        ],
-        [
-          138,
-          90,
-          54
-        ]
-      ],
-      "showIf": "barrelPattern != 'none'"
-    },
-    {
-      "name": "barrelAltColor",
-      "label": "Alternate barrel filament",
-      "type": "color",
-      "default": [
-        213,
-        49,
-        61
-      ],
-      "group": "Borders and edge",
-      "palette": [
-        [
-          245,
-          245,
-          245
-        ],
-        [
-          22,
-          27,
-          38
-        ],
-        [
-          227,
-          181,
-          72
-        ],
-        [
-          213,
-          49,
-          61
-        ],
-        [
-          35,
-          104,
-          186
-        ],
-        [
-          37,
-          158,
-          107
-        ],
-        [
-          248,
-          139,
-          48
-        ],
-        [
-          165,
-          83,
-          195
-        ],
-        [
-          184,
-          188,
-          194
-        ],
-        [
-          138,
-          90,
-          54
-        ]
-      ],
-      "showIf": "barrelPattern == 'apache'"
+      "group": "Back face",
+      "showIf": "bSource == 'picture' || bSource == 'mixed'",
+      "advanced": true
     },
     {
       "name": "border",
-      "label": "Decorative border",
+      "label": "Border",
       "type": "enum",
       "default": "double",
-      "group": "Borders and edge",
+      "group": "Rim, border & texture",
       "options": [
         {
           "value": "none",
@@ -1569,14 +628,668 @@
       "max": 8,
       "step": 0.25,
       "unit": "mm",
-      "group": "Borders and edge"
+      "group": "Rim, border & texture"
+    },
+    {
+      "name": "fieldRecess",
+      "label": "Raised rim height",
+      "type": "number",
+      "default": 0,
+      "min": 0,
+      "max": 1.2,
+      "step": 0.1,
+      "unit": "mm",
+      "group": "Rim, border & texture",
+      "description": "Sinks the center below a raised rim on both faces, like a minted coin. 0 keeps the faces flat."
+    },
+    {
+      "name": "rimFont",
+      "label": "Rim text font",
+      "type": "font",
+      "default": "cinzel",
+      "group": "Rim, border & texture"
+    },
+    {
+      "name": "rimTextSize",
+      "label": "Rim text height",
+      "type": "number",
+      "default": 3,
+      "min": 1.5,
+      "max": 8,
+      "step": 0.1,
+      "unit": "mm",
+      "group": "Rim, border & texture"
+    },
+    {
+      "name": "rimTextInset",
+      "label": "Rim text inset",
+      "type": "number",
+      "default": 4.2,
+      "min": 1.5,
+      "max": 15,
+      "step": 0.1,
+      "unit": "mm",
+      "group": "Rim, border & texture",
+      "description": "From the edge to the middle of the rim lettering."
+    },
+    {
+      "name": "rimDivider",
+      "label": "Between top and bottom text",
+      "type": "enum",
+      "default": "star",
+      "group": "Rim, border & texture",
+      "widget": "segmented",
+      "options": [
+        {
+          "value": "none",
+          "label": "Nothing"
+        },
+        {
+          "value": "dot",
+          "label": "Dot"
+        },
+        {
+          "value": "star",
+          "label": "Star"
+        },
+        {
+          "value": "diamond",
+          "label": "Diamond"
+        }
+      ]
+    },
+    {
+      "name": "rimTextFrame",
+      "label": "Frame lines round rim text",
+      "type": "boolean",
+      "default": true,
+      "group": "Rim, border & texture"
+    },
+    {
+      "name": "rimTextColor",
+      "label": "Rim text color",
+      "type": "color",
+      "default": [227, 181, 72],
+      "palette": [[245, 245, 245], [22, 27, 38], [227, 181, 72], [196, 154, 108], [176, 141, 87], [184, 188, 194], [205, 127, 50], [213, 49, 61], [35, 104, 186], [37, 158, 107], [20, 90, 60], [248, 139, 48], [165, 83, 195], [236, 99, 156], [110, 190, 220], [138, 90, 54]],
+      "group": "Rim, border & texture"
+    },
+    {
+      "name": "rimTextSpacing",
+      "label": "Rim letter spacing",
+      "type": "number",
+      "default": 0.25,
+      "min": -0.5,
+      "max": 2,
+      "step": 0.05,
+      "unit": "mm",
+      "group": "Rim, border & texture",
+      "advanced": true
+    },
+    {
+      "name": "fieldPattern",
+      "label": "Background texture",
+      "type": "enum",
+      "default": "none",
+      "group": "Rim, border & texture",
+      "options": [
+        {
+          "value": "none",
+          "label": "None"
+        },
+        {
+          "value": "sunburst",
+          "label": "Sunburst rays"
+        },
+        {
+          "value": "rings",
+          "label": "Concentric rings"
+        },
+        {
+          "value": "dots",
+          "label": "Dots"
+        },
+        {
+          "value": "hexagons",
+          "label": "Honeycomb"
+        },
+        {
+          "value": "diamonds",
+          "label": "Diamonds"
+        },
+        {
+          "value": "waves",
+          "label": "Waves"
+        },
+        {
+          "value": "stars",
+          "label": "Stars"
+        },
+        {
+          "value": "seigaiha",
+          "label": "Scales (seigaiha)"
+        },
+        {
+          "value": "asanoha",
+          "label": "Hemp leaf (asanoha)"
+        }
+      ]
+    },
+    {
+      "name": "patternSize",
+      "label": "Texture size",
+      "type": "number",
+      "default": 3,
+      "min": 1.2,
+      "max": 10,
+      "step": 0.1,
+      "unit": "mm",
+      "group": "Rim, border & texture",
+      "showIf": "fieldPattern != 'none'"
+    },
+    {
+      "name": "patternFaces",
+      "label": "Texture on",
+      "type": "enum",
+      "default": "both",
+      "group": "Rim, border & texture",
+      "widget": "segmented",
+      "showIf": "fieldPattern != 'none'",
+      "options": [
+        {
+          "value": "both",
+          "label": "Both faces"
+        },
+        {
+          "value": "a",
+          "label": "Front"
+        },
+        {
+          "value": "b",
+          "label": "Back"
+        }
+      ]
+    },
+    {
+      "name": "patternFinish",
+      "label": "Texture finish",
+      "type": "enum",
+      "default": "texture",
+      "group": "Rim, border & texture",
+      "widget": "segmented",
+      "showIf": "fieldPattern != 'none'",
+      "options": [
+        {
+          "value": "texture",
+          "label": "Engraved texture"
+        },
+        {
+          "value": "color",
+          "label": "Colored inlay"
+        }
+      ]
+    },
+    {
+      "name": "patternColor",
+      "label": "Texture color",
+      "type": "color",
+      "default": [184, 188, 194],
+      "palette": [[245, 245, 245], [22, 27, 38], [227, 181, 72], [196, 154, 108], [176, 141, 87], [184, 188, 194], [205, 127, 50], [213, 49, 61], [35, 104, 186], [37, 158, 107], [20, 90, 60], [248, 139, 48], [165, 83, 195], [236, 99, 156], [110, 190, 220], [138, 90, 54]],
+      "group": "Rim, border & texture",
+      "showIf": "fieldPattern != 'none' && patternFinish == 'color'"
+    },
+    {
+      "name": "centerFieldDiameter",
+      "label": "Center medallion diameter",
+      "type": "number",
+      "default": 25,
+      "min": 12,
+      "max": 75,
+      "step": 1,
+      "unit": "mm",
+      "group": "Casino chip details",
+      "showIf": "style == 'poker'"
+    },
+    {
+      "name": "faceBandStyle",
+      "label": "Outer face band",
+      "type": "enum",
+      "default": "none",
+      "group": "Casino chip details",
+      "options": [
+        {
+          "value": "none",
+          "label": "Same as chip body"
+        },
+        {
+          "value": "solid",
+          "label": "Solid accent band"
+        },
+        {
+          "value": "split",
+          "label": "Alternating band segments"
+        }
+      ],
+      "showIf": "style == 'poker'"
+    },
+    {
+      "name": "bandColor",
+      "label": "Outer face band color",
+      "type": "color",
+      "default": [35, 104, 186],
+      "group": "Casino chip details",
+      "palette": [[245, 245, 245], [22, 27, 38], [227, 181, 72], [196, 154, 108], [176, 141, 87], [184, 188, 194], [205, 127, 50], [213, 49, 61], [35, 104, 186], [37, 158, 107], [20, 90, 60], [248, 139, 48], [165, 83, 195], [236, 99, 156], [110, 190, 220], [138, 90, 54]],
+      "showIf": "style == 'poker' && (faceBandStyle != 'none')"
+    },
+    {
+      "name": "bandAltColor",
+      "label": "Alternate band color",
+      "type": "color",
+      "default": [245, 245, 245],
+      "group": "Casino chip details",
+      "palette": [[245, 245, 245], [22, 27, 38], [227, 181, 72], [196, 154, 108], [176, 141, 87], [184, 188, 194], [205, 127, 50], [213, 49, 61], [35, 104, 186], [37, 158, 107], [20, 90, 60], [248, 139, 48], [165, 83, 195], [236, 99, 156], [110, 190, 220], [138, 90, 54]],
+      "showIf": "style == 'poker' && (faceBandStyle == 'split')"
+    },
+    {
+      "name": "spotCount",
+      "label": "Face edge spot count",
+      "type": "number",
+      "default": 6,
+      "min": 0,
+      "max": 24,
+      "step": 1,
+      "unit": "",
+      "group": "Casino chip details",
+      "showIf": "style == 'poker'"
+    },
+    {
+      "name": "spotWidth",
+      "label": "Face spot tangential width",
+      "type": "number",
+      "default": 7,
+      "min": 1,
+      "max": 14,
+      "step": 0.5,
+      "unit": "mm",
+      "group": "Casino chip details",
+      "showIf": "style == 'poker'"
+    },
+    {
+      "name": "spotLength",
+      "label": "Face spot radial length",
+      "type": "number",
+      "default": 6,
+      "min": 1,
+      "max": 14,
+      "step": 0.5,
+      "unit": "mm",
+      "group": "Casino chip details",
+      "showIf": "style == 'poker'"
+    },
+    {
+      "name": "spotColor",
+      "label": "Face spots filament",
+      "type": "color",
+      "default": [245, 245, 245],
+      "group": "Casino chip details",
+      "palette": [[245, 245, 245], [22, 27, 38], [227, 181, 72], [196, 154, 108], [176, 141, 87], [184, 188, 194], [205, 127, 50], [213, 49, 61], [35, 104, 186], [37, 158, 107], [20, 90, 60], [248, 139, 48], [165, 83, 195], [236, 99, 156], [110, 190, 220], [138, 90, 54]],
+      "showIf": "style == 'poker'"
+    },
+    {
+      "name": "alternateSpots",
+      "label": "Alternate face spot colors",
+      "type": "boolean",
+      "default": false,
+      "group": "Casino chip details",
+      "showIf": "style == 'poker'"
+    },
+    {
+      "name": "alternateSpotColor",
+      "label": "Alternate face spot filament",
+      "type": "color",
+      "default": [213, 49, 61],
+      "group": "Casino chip details",
+      "palette": [[245, 245, 245], [22, 27, 38], [227, 181, 72], [196, 154, 108], [176, 141, 87], [184, 188, 194], [205, 127, 50], [213, 49, 61], [35, 104, 186], [37, 158, 107], [20, 90, 60], [248, 139, 48], [165, 83, 195], [236, 99, 156], [110, 190, 220], [138, 90, 54]],
+      "showIf": "style == 'poker' && (alternateSpots)"
+    },
+    {
+      "name": "innerRingStyle",
+      "label": "Inner ring style",
+      "type": "enum",
+      "default": "dashed",
+      "group": "Casino chip details",
+      "options": [
+        {
+          "value": "none",
+          "label": "None"
+        },
+        {
+          "value": "solid",
+          "label": "Solid circle"
+        },
+        {
+          "value": "dashed",
+          "label": "Dash segments"
+        }
+      ],
+      "showIf": "style == 'poker'"
+    },
+    {
+      "name": "innerDashCount",
+      "label": "Inner dash count",
+      "type": "number",
+      "default": 16,
+      "min": 0,
+      "max": 48,
+      "step": 1,
+      "unit": "",
+      "group": "Casino chip details",
+      "showIf": "style == 'poker' && (innerRingStyle == 'dashed')"
+    },
+    {
+      "name": "innerDashColor",
+      "label": "Inner ring filament",
+      "type": "color",
+      "default": [245, 245, 245],
+      "group": "Casino chip details",
+      "palette": [[245, 245, 245], [22, 27, 38], [227, 181, 72], [196, 154, 108], [176, 141, 87], [184, 188, 194], [205, 127, 50], [213, 49, 61], [35, 104, 186], [37, 158, 107], [20, 90, 60], [248, 139, 48], [165, 83, 195], [236, 99, 156], [110, 190, 220], [138, 90, 54]],
+      "showIf": "style == 'poker' && (innerRingStyle != 'none')"
+    },
+    {
+      "name": "rimSymbolType",
+      "label": "Repeated rim symbols",
+      "type": "enum",
+      "default": "none",
+      "group": "Casino chip details",
+      "options": [
+        {
+          "value": "none",
+          "label": "None"
+        },
+        {
+          "value": "suits",
+          "label": "Mixed card suits"
+        },
+        {
+          "value": "club",
+          "label": "Clubs"
+        },
+        {
+          "value": "spade",
+          "label": "Spades"
+        },
+        {
+          "value": "heart",
+          "label": "Hearts"
+        },
+        {
+          "value": "diamond",
+          "label": "Diamonds"
+        },
+        {
+          "value": "dice",
+          "label": "Dice"
+        },
+        {
+          "value": "star",
+          "label": "Stars"
+        }
+      ],
+      "showIf": "style == 'poker'"
+    },
+    {
+      "name": "rimSymbolCount",
+      "label": "Repeated symbol count",
+      "type": "number",
+      "default": 4,
+      "min": 0,
+      "max": 16,
+      "step": 1,
+      "unit": "",
+      "group": "Casino chip details",
+      "showIf": "style == 'poker' && (rimSymbolType != 'none')"
+    },
+    {
+      "name": "rimSymbolSize",
+      "label": "Repeated symbol size",
+      "type": "number",
+      "default": 3,
+      "min": 1.5,
+      "max": 8,
+      "step": 0.5,
+      "unit": "mm",
+      "group": "Casino chip details",
+      "showIf": "style == 'poker' && (rimSymbolType != 'none')"
+    },
+    {
+      "name": "rimSymbolColor",
+      "label": "Symbol filament",
+      "type": "color",
+      "default": [245, 245, 245],
+      "group": "Casino chip details",
+      "palette": [[245, 245, 245], [22, 27, 38], [227, 181, 72], [196, 154, 108], [176, 141, 87], [184, 188, 194], [205, 127, 50], [213, 49, 61], [35, 104, 186], [37, 158, 107], [20, 90, 60], [248, 139, 48], [165, 83, 195], [236, 99, 156], [110, 190, 220], [138, 90, 54]],
+      "showIf": "style == 'poker' && (rimSymbolType != 'none')"
+    },
+    {
+      "name": "outerBandWidth",
+      "label": "Outer band width",
+      "type": "number",
+      "default": 6,
+      "min": 3,
+      "max": 14,
+      "step": 0.5,
+      "unit": "mm",
+      "group": "Casino chip details",
+      "showIf": "style == 'poker'",
+      "advanced": true
+    },
+    {
+      "name": "innerBandWidth",
+      "label": "Inner ring zone width",
+      "type": "number",
+      "default": 2,
+      "min": 1,
+      "max": 5,
+      "step": 0.25,
+      "unit": "mm",
+      "group": "Casino chip details",
+      "showIf": "style == 'poker'",
+      "advanced": true
+    },
+    {
+      "name": "spotCornerRadius",
+      "label": "Face spot corner radius",
+      "type": "number",
+      "default": 0.6,
+      "min": 0,
+      "max": 3,
+      "step": 0.1,
+      "unit": "mm",
+      "group": "Casino chip details",
+      "showIf": "style == 'poker'",
+      "advanced": true
+    },
+    {
+      "name": "spotRotationOffset",
+      "label": "Face spot angular offset",
+      "type": "number",
+      "default": 0,
+      "min": 0,
+      "max": 359,
+      "step": 5,
+      "unit": "deg",
+      "group": "Casino chip details",
+      "showIf": "style == 'poker'",
+      "advanced": true
+    },
+    {
+      "name": "innerDashWidth",
+      "label": "Inner dash tangential width",
+      "type": "number",
+      "default": 3,
+      "min": 1,
+      "max": 8,
+      "step": 0.25,
+      "unit": "mm",
+      "group": "Casino chip details",
+      "showIf": "style == 'poker' && (innerRingStyle == 'dashed')",
+      "advanced": true
+    },
+    {
+      "name": "innerDashLength",
+      "label": "Inner dash radial length",
+      "type": "number",
+      "default": 0.9,
+      "min": 0.4,
+      "max": 3,
+      "step": 0.1,
+      "unit": "mm",
+      "group": "Casino chip details",
+      "showIf": "style == 'poker' && (innerRingStyle == 'dashed')",
+      "advanced": true
+    },
+    {
+      "name": "innerDashCornerRadius",
+      "label": "Inner dash corner radius",
+      "type": "number",
+      "default": 0.25,
+      "min": 0,
+      "max": 1,
+      "step": 0.05,
+      "unit": "mm",
+      "group": "Casino chip details",
+      "showIf": "style == 'poker' && (innerRingStyle == 'dashed')",
+      "advanced": true
+    },
+    {
+      "name": "rimSymbolOffset",
+      "label": "Symbol angle offset",
+      "type": "number",
+      "default": 22.5,
+      "min": 0,
+      "max": 359,
+      "step": 0.5,
+      "unit": "deg",
+      "group": "Casino chip details",
+      "showIf": "style == 'poker' && (rimSymbolType != 'none')",
+      "advanced": true
+    },
+    {
+      "name": "edgeInsertMode",
+      "label": "Casino edge inserts",
+      "type": "enum",
+      "default": "through",
+      "group": "Chip edge (barrel)",
+      "description": "Surface keeps separate face and barrel decorations. Through-body makes each colored spot one continuous insert spanning the front, edge and reverse (flush multicolor inlay).",
+      "options": [
+        {
+          "value": "surface",
+          "label": "Separate face and barrel spots (legacy)"
+        },
+        {
+          "value": "through",
+          "label": "Continuous front-to-back inserts"
+        }
+      ],
+      "showIf": "style == 'poker'"
+    },
+    {
+      "name": "barrelPattern",
+      "label": "Barrel / side pattern",
+      "type": "enum",
+      "default": "legacy",
+      "group": "Chip edge (barrel)",
+      "options": [
+        {
+          "value": "legacy",
+          "label": "Use classic edge stripe controls"
+        },
+        {
+          "value": "none",
+          "label": "None"
+        },
+        {
+          "value": "classic",
+          "label": "Classic stripe blocks"
+        },
+        {
+          "value": "apache",
+          "label": "Apache staggered spots"
+        },
+        {
+          "value": "alternating",
+          "label": "Alternating wide patches"
+        },
+        {
+          "value": "segmented",
+          "label": "Two rows of rectangles"
+        },
+        {
+          "value": "denomination",
+          "label": "Short value markers"
+        }
+      ],
+      "showIf": "style == 'poker'"
+    },
+    {
+      "name": "barrelSegmentCount",
+      "label": "Barrel segment count",
+      "type": "number",
+      "default": 8,
+      "min": 4,
+      "max": 40,
+      "step": 1,
+      "unit": "",
+      "group": "Chip edge (barrel)",
+      "showIf": "style == 'poker' && (barrelPattern != 'none')"
+    },
+    {
+      "name": "barrelPatternHeight",
+      "label": "Barrel pattern height",
+      "type": "number",
+      "default": 2.4,
+      "min": 0.5,
+      "max": 7,
+      "step": 0.1,
+      "unit": "mm",
+      "group": "Chip edge (barrel)",
+      "showIf": "style == 'poker' && (barrelPattern != 'none')"
+    },
+    {
+      "name": "barrelPatternWidth",
+      "label": "Barrel spot tangential width",
+      "type": "number",
+      "default": 4,
+      "min": 1,
+      "max": 14,
+      "step": 0.25,
+      "unit": "mm",
+      "group": "Chip edge (barrel)",
+      "showIf": "style == 'poker' && (barrelPattern != 'none')"
+    },
+    {
+      "name": "barrelPatternColor",
+      "label": "Barrel spot filament",
+      "type": "color",
+      "default": [245, 245, 245],
+      "group": "Chip edge (barrel)",
+      "palette": [[245, 245, 245], [22, 27, 38], [227, 181, 72], [196, 154, 108], [176, 141, 87], [184, 188, 194], [205, 127, 50], [213, 49, 61], [35, 104, 186], [37, 158, 107], [20, 90, 60], [248, 139, 48], [165, 83, 195], [236, 99, 156], [110, 190, 220], [138, 90, 54]],
+      "showIf": "style == 'poker' && (barrelPattern != 'none')"
+    },
+    {
+      "name": "barrelAltColor",
+      "label": "Alternate barrel filament",
+      "type": "color",
+      "default": [213, 49, 61],
+      "group": "Chip edge (barrel)",
+      "palette": [[245, 245, 245], [22, 27, 38], [227, 181, 72], [196, 154, 108], [176, 141, 87], [184, 188, 194], [205, 127, 50], [213, 49, 61], [35, 104, 186], [37, 158, 107], [20, 90, 60], [248, 139, 48], [165, 83, 195], [236, 99, 156], [110, 190, 220], [138, 90, 54]],
+      "showIf": "style == 'poker' && (barrelPattern == 'apache')"
     },
     {
       "name": "edgeStripe",
       "label": "Poker edge stripes",
       "type": "enum",
       "default": "segments",
-      "group": "Borders and edge",
+      "group": "Chip edge (barrel)",
       "options": [
         {
           "value": "none",
@@ -1591,7 +1304,7 @@
           "label": "Thin pinstripes"
         }
       ],
-      "showIf": "style == 'poker' && barrelPattern == 'legacy'"
+      "showIf": "style == 'poker' && (style == 'poker' && barrelPattern == 'legacy')"
     },
     {
       "name": "stripeCount",
@@ -1602,8 +1315,8 @@
       "max": 16,
       "step": 1,
       "unit": "",
-      "group": "Borders and edge",
-      "showIf": "style == 'poker' && barrelPattern == 'legacy' && edgeStripe != 'none'"
+      "group": "Chip edge (barrel)",
+      "showIf": "style == 'poker' && (style == 'poker' && barrelPattern == 'legacy' && edgeStripe != 'none')"
     },
     {
       "name": "stripeWidth",
@@ -1612,199 +1325,133 @@
       "default": 3.2,
       "min": 1,
       "max": 7,
-      "step": 0.25,
+      "step": 0.1,
       "unit": "mm",
-      "group": "Borders and edge",
-      "showIf": "style == 'poker' && barrelPattern == 'legacy' && edgeStripe != 'none'"
-    },
-    {
-      "name": "bodyColor",
-      "label": "Main body",
-      "type": "color",
-      "default": [
-        22,
-        27,
-        38
-      ],
-      "group": "Colors and print",
-      "palette": [
-        [
-          245,
-          245,
-          245
-        ],
-        [
-          22,
-          27,
-          38
-        ],
-        [
-          227,
-          181,
-          72
-        ],
-        [
-          213,
-          49,
-          61
-        ],
-        [
-          35,
-          104,
-          186
-        ],
-        [
-          37,
-          158,
-          107
-        ],
-        [
-          248,
-          139,
-          48
-        ],
-        [
-          165,
-          83,
-          195
-        ],
-        [
-          184,
-          188,
-          194
-        ],
-        [
-          138,
-          90,
-          54
-        ]
-      ]
-    },
-    {
-      "name": "rimColor",
-      "label": "Rim filament",
-      "type": "color",
-      "default": [
-        234,
-        187,
-        71
-      ],
-      "group": "Colors and print",
-      "palette": [
-        [
-          245,
-          245,
-          245
-        ],
-        [
-          22,
-          27,
-          38
-        ],
-        [
-          227,
-          181,
-          72
-        ],
-        [
-          213,
-          49,
-          61
-        ],
-        [
-          35,
-          104,
-          186
-        ],
-        [
-          37,
-          158,
-          107
-        ],
-        [
-          248,
-          139,
-          48
-        ],
-        [
-          165,
-          83,
-          195
-        ],
-        [
-          184,
-          188,
-          194
-        ],
-        [
-          138,
-          90,
-          54
-        ]
-      ]
+      "group": "Chip edge (barrel)",
+      "showIf": "style == 'poker' && (style == 'poker' && barrelPattern == 'legacy' && edgeStripe != 'none')"
     },
     {
       "name": "stripeColor",
       "label": "Edge stripe filament",
       "type": "color",
-      "default": [
-        245,
-        245,
-        245
+      "default": [245, 245, 245],
+      "group": "Chip edge (barrel)",
+      "palette": [[245, 245, 245], [22, 27, 38], [227, 181, 72], [196, 154, 108], [176, 141, 87], [184, 188, 194], [205, 127, 50], [213, 49, 61], [35, 104, 186], [37, 158, 107], [20, 90, 60], [248, 139, 48], [165, 83, 195], [236, 99, 156], [110, 190, 220], [138, 90, 54]],
+      "showIf": "style == 'poker' && barrelPattern == 'legacy' && edgeStripe != 'none'"
+    },
+    {
+      "name": "barrelPatternOffset",
+      "label": "Barrel pattern rotation",
+      "type": "number",
+      "default": 0,
+      "min": 0,
+      "max": 359,
+      "step": 5,
+      "unit": "deg",
+      "group": "Chip edge (barrel)",
+      "showIf": "style == 'poker' && (barrelPattern != 'none')",
+      "advanced": true
+    },
+    {
+      "name": "bodyColor",
+      "label": "Body color",
+      "type": "color",
+      "default": [22, 27, 38],
+      "group": "Colors",
+      "palette": [[245, 245, 245], [22, 27, 38], [227, 181, 72], [196, 154, 108], [176, 141, 87], [184, 188, 194], [205, 127, 50], [213, 49, 61], [35, 104, 186], [37, 158, 107], [20, 90, 60], [248, 139, 48], [165, 83, 195], [236, 99, 156], [110, 190, 220], [138, 90, 54]]
+    },
+    {
+      "name": "rimColor",
+      "label": "Border & frame color",
+      "type": "color",
+      "default": [234, 187, 71],
+      "group": "Colors",
+      "palette": [[245, 245, 245], [22, 27, 38], [227, 181, 72], [196, 154, 108], [176, 141, 87], [184, 188, 194], [205, 127, 50], [213, 49, 61], [35, 104, 186], [37, 158, 107], [20, 90, 60], [248, 139, 48], [165, 83, 195], [236, 99, 156], [110, 190, 220], [138, 90, 54]]
+    },
+    {
+      "name": "twoTone",
+      "label": "Two-tone (bimetal) center",
+      "type": "boolean",
+      "default": false,
+      "group": "Colors",
+      "description": "Prints the middle of the coin in a second filament all the way through, like a two-euro coin."
+    },
+    {
+      "name": "twoToneDiameter",
+      "label": "Center diameter",
+      "type": "number",
+      "default": 26,
+      "min": 8,
+      "max": 80,
+      "step": 0.5,
+      "unit": "mm",
+      "group": "Colors",
+      "showIf": "twoTone"
+    },
+    {
+      "name": "twoToneColor",
+      "label": "Center color",
+      "type": "color",
+      "default": [184, 188, 194],
+      "palette": [[245, 245, 245], [22, 27, 38], [227, 181, 72], [196, 154, 108], [176, 141, 87], [184, 188, 194], [205, 127, 50], [213, 49, 61], [35, 104, 186], [37, 158, 107], [20, 90, 60], [248, 139, 48], [165, 83, 195], [236, 99, 156], [110, 190, 220], [138, 90, 54]],
+      "group": "Colors",
+      "showIf": "twoTone"
+    },
+    {
+      "name": "surface",
+      "label": "Artwork finish",
+      "type": "enum",
+      "default": "inlay",
+      "group": "Finish & printing",
+      "options": [
+        {
+          "value": "inlay",
+          "label": "Flush multicolor inlay",
+          "description": "Individual color bodies fit into shallow pockets on both faces"
+        },
+        {
+          "value": "emboss",
+          "label": "Raised relief",
+          "description": "Art stands above both faces"
+        },
+        {
+          "value": "engrave",
+          "label": "Engraved",
+          "description": "No color inserts; art cut into the faces"
+        }
       ],
-      "group": "Colors and print",
-      "palette": [
-        [
-          245,
-          245,
-          245
-        ],
-        [
-          22,
-          27,
-          38
-        ],
-        [
-          227,
-          181,
-          72
-        ],
-        [
-          213,
-          49,
-          61
-        ],
-        [
-          35,
-          104,
-          186
-        ],
-        [
-          37,
-          158,
-          107
-        ],
-        [
-          248,
-          139,
-          48
-        ],
-        [
-          165,
-          83,
-          195
-        ],
-        [
-          184,
-          188,
-          194
-        ],
-        [
-          138,
-          90,
-          54
-        ]
-      ]
+      "widget": "cards"
+    },
+    {
+      "name": "artDepth",
+      "label": "Artwork depth",
+      "type": "number",
+      "default": 0.7,
+      "min": 0.3,
+      "max": 1.6,
+      "step": 0.1,
+      "unit": "mm",
+      "group": "Finish & printing"
+    },
+    {
+      "name": "separateFaces",
+      "label": "Separate two printable halves",
+      "type": "boolean",
+      "default": false,
+      "group": "Finish & printing",
+      "description": "For easy single-sided printing. Two halves align with a centering boss/socket and glue together; unlike the assembled one-piece coin, both designs print face up."
+    },
+    {
+      "name": "joinClearance",
+      "label": "Half alignment clearance",
+      "type": "number",
+      "default": 0.2,
+      "min": 0.1,
+      "max": 0.6,
+      "step": 0.05,
+      "unit": "mm",
+      "group": "Finish & printing",
+      "showIf": "separateFaces"
     },
     {
       "name": "insertClearance",
@@ -1815,8 +1462,21 @@
       "max": 0.25,
       "step": 0.05,
       "unit": "mm",
-      "group": "Colors and print",
-      "description": "0 for AMS/MMU multicolor printing. Add clearance only when printing inlays separately."
+      "group": "Finish & printing",
+      "description": "0 for AMS/MMU multicolor printing. Add clearance only when printing inlays separately.",
+      "advanced": true
+    },
+    {
+      "name": "safeMargin",
+      "label": "Inside rim margin",
+      "type": "number",
+      "default": 2.2,
+      "min": 1,
+      "max": 7,
+      "step": 0.2,
+      "unit": "mm",
+      "group": "Finish & printing",
+      "advanced": true
     }
   ]
 }

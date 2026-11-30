@@ -1,8 +1,8 @@
 {
   "id": "coin-chip",
   "name": "Coins & Poker Chips",
-  "summary": "Two-sided multicolor poker chips and coins with text, SVGs, pictures, casino spot/ring/barrel designs and four preview modes.",
-  "version": "1.2.3",
+  "summary": "Poker chips, challenge coins, decision coins and tokens: 51 templates, curved rim text, raised rims, reeded or notched edges, textures and multicolor 3MF.",
+  "version": "2.0.0",
   "engine": "manifold",
   "process": "3d-print",
   "category": "gifts",
@@ -22,7 +22,16 @@
     "edge stripes",
     "dice ring",
     "card suits",
-    "poker chips preview"
+    "poker chips preview",
+    "rim text",
+    "reeded edge",
+    "raised rim",
+    "challenge coin",
+    "arcade token",
+    "bimetal",
+    "scalloped",
+    "polygon coin",
+    "board game coins"
   ],
   "exports": [
     "3mf",
@@ -36,5 +45,9 @@
     "preset": "all-in"
   },
   "license": "MIT",
-  "credits": "Original Print Factory generator using the bundled MIT-licensed Tabler symbols."
+  "credits": "Original Print Factory generator using the bundled MIT-licensed Tabler symbols.",
+  "screenshots": [
+    "challenge",
+    "fantasy-gold"
+  ]
 }
