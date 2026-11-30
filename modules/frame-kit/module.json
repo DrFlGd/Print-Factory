@@ -1,0 +1,14 @@
+{
+  "id": "frame-kit",
+  "name": "Frame Kit",
+  "summary": "Picture frames printed in four mitred pieces that snap together at the corners: twelve moulding profiles, wood, stone and rope textures, patterns, words and your own vector art as multi-colour inlays or separate pieces, with a back plate, kickstand and mat.",
+  "version": "1.0.0",
+  "engine": "manifold",
+  "process": "3d-print",
+  "category": "home",
+  "tags": ["picture frame", "photo", "frame", "moulding", "snap fit", "multicolour", "inlay", "wall art", "gift"],
+  "exports": ["3mf", "stl", "zip"],
+  "license": "MIT",
+  "thumbnail": { "preset": "garden", "zoom": 1.2 },
+  "screenshots": ["walnut-gallery", "flagstone", "asanoha", "script-inlays"]
+}

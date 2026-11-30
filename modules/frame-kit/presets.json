@@ -1,0 +1,402 @@
+[
+  {
+    "id": "walnut-gallery",
+    "name": "Walnut gallery",
+    "description": "An ogee moulding in walnut wood grain with a cream mat: the classic.",
+    "values": {
+      "frameColor": [
+        92,
+        60,
+        40
+      ],
+      "mat": true,
+      "matBorder": 20,
+      "text1": "Our first home",
+      "text1Font": "playfair-display",
+      "text1Size": 6,
+      "text1Color": [
+        232,
+        214,
+        178
+      ]
+    }
+  },
+  {
+    "id": "barnwood",
+    "name": "Rustic barnwood",
+    "description": "A wide, soft-edged board with deep weathered grain.",
+    "values": {
+      "profile": "soft",
+      "width": 36,
+      "depth": 18,
+      "relief": 3,
+      "texture": "weathered",
+      "textureDepth": 0.9,
+      "frameColor": [
+        138,
+        124,
+        108
+      ],
+      "backColor": [
+        110,
+        98,
+        84
+      ]
+    }
+  },
+  {
+    "id": "flagstone",
+    "name": "Black flagstone",
+    "description": "A deep flat frame of cracked stone, the pattern running on round the corners.",
+    "values": {
+      "profile": "flat",
+      "relief": 0,
+      "width": 30,
+      "depth": 24,
+      "texture": "stone",
+      "textureDepth": 0.9,
+      "frameColor": [
+        36,
+        36,
+        38
+      ],
+      "backColor": [
+        36,
+        36,
+        38
+      ]
+    }
+  },
+  {
+    "id": "garden",
+    "name": "Garden flowers",
+    "description": "Orange flowers scattered over a green bevel, with HOME and two hearts in white.",
+    "values": {
+      "orientation": "landscape",
+      "profile": "bevel",
+      "relief": 3,
+      "texture": "none",
+      "pattern": "symbols",
+      "patternSymbol": "tabler:flower",
+      "patternSize": 13,
+      "patternColor": [
+        226,
+        120,
+        60
+      ],
+      "frameColor": [
+        46,
+        94,
+        70
+      ],
+      "text1": "HOME",
+      "text1Font": "playfair-display",
+      "text1Size": 9,
+      "text1Place": "top",
+      "text1Color": [
+        245,
+        242,
+        235
+      ],
+      "art1": "tabler:heart",
+      "art1Size": 8,
+      "art1Place": "top",
+      "art1Offset": [
+        -27,
+        0
+      ],
+      "art2": "tabler:heart",
+      "art2Size": 8,
+      "art2Place": "top",
+      "art2Offset": [
+        27,
+        0
+      ],
+      "art2Color": [
+        245,
+        242,
+        235
+      ]
+    }
+  },
+  {
+    "id": "red-rope",
+    "name": "Red rope",
+    "description": "A rounded cushion moulding twisted like rope.",
+    "values": {
+      "profile": "cushion",
+      "relief": 6,
+      "width": 24,
+      "texture": "rope",
+      "textureDepth": 0.8,
+      "frameColor": [
+        168,
+        44,
+        48
+      ],
+      "backColor": [
+        168,
+        44,
+        48
+      ]
+    }
+  },
+  {
+    "id": "hammered-brass",
+    "name": "Hammered brass",
+    "description": "Beaten-metal dimples on a soft profile in a brass filament.",
+    "values": {
+      "profile": "soft",
+      "relief": 3,
+      "width": 22,
+      "texture": "hammered",
+      "textureDepth": 0.6,
+      "frameColor": [
+        196,
+        160,
+        80
+      ],
+      "backColor": [
+        196,
+        160,
+        80
+      ],
+      "photo": "5x7"
+    }
+  },
+  {
+    "id": "asanoha",
+    "name": "Indigo hemp leaf",
+    "description": "A white hemp-leaf inlay that leaves fine indigo lines across a flat face.",
+    "values": {
+      "profile": "flat",
+      "relief": 0,
+      "width": 28,
+      "texture": "none",
+      "pattern": "asanoha",
+      "patternSize": 16,
+      "patternWeb": 1.0,
+      "patternColor": [
+        240,
+        236,
+        228
+      ],
+      "frameColor": [
+        40,
+        56,
+        104
+      ]
+    }
+  },
+  {
+    "id": "deco",
+    "name": "Art deco sunburst",
+    "description": "A stepped gold moulding cut by black sunburst lines, with a monogram at the bottom.",
+    "values": {
+      "profile": "stepped",
+      "relief": 6,
+      "width": 30,
+      "depth": 18,
+      "texture": "none",
+      "pattern": "rays",
+      "patternSize": 18,
+      "patternStyle": "color",
+      "patternDepth": 0.6,
+      "patternColor": [
+        196,
+        160,
+        80
+      ],
+      "frameColor": [
+        30,
+        30,
+        32
+      ],
+      "text1": "A & J",
+      "text1Font": "cinzel",
+      "text1Size": 8,
+      "text1Color": [
+        196,
+        160,
+        80
+      ],
+      "patternWeb": 2.5
+    }
+  },
+  {
+    "id": "shadow-box",
+    "name": "Shadow box",
+    "description": "Narrow and deep with room behind the lip for tickets, flowers or a medal on a mat.",
+    "values": {
+      "profile": "flat",
+      "relief": 0,
+      "width": 18,
+      "depth": 40,
+      "rabbetExtra": 22,
+      "texture": "none",
+      "mat": true,
+      "matBorder": 15,
+      "frameColor": [
+        30,
+        30,
+        32
+      ],
+      "backColor": [
+        30,
+        30,
+        32
+      ],
+      "photo": "5x5"
+    }
+  },
+  {
+    "id": "script-inlays",
+    "name": "Script caption inlays",
+    "description": "Grey woodgrain with a caption printed separately and glued in: no multi-colour printer needed.",
+    "values": {
+      "frameColor": [
+        110,
+        112,
+        116
+      ],
+      "backColor": [
+        110,
+        112,
+        116
+      ],
+      "artStyle": "separate",
+      "artRaise": 0.8,
+      "text1": "McWay Falls",
+      "text1Font": "great-vibes",
+      "text1Size": 8,
+      "text1Color": [
+        245,
+        242,
+        235
+      ],
+      "text1Place": "bottom",
+      "text1Offset": [
+        22,
+        0
+      ]
+    }
+  },
+  {
+    "id": "instant-mini",
+    "name": "Instant mini",
+    "description": "A little rolling frame for an instant mini print, with a raised heart.",
+    "values": {
+      "photo": "mini",
+      "lip": 3,
+      "profile": "rolling",
+      "width": 16,
+      "depth": 12,
+      "relief": 3,
+      "texture": "none",
+      "frameColor": [
+        244,
+        190,
+        200
+      ],
+      "backColor": [
+        244,
+        190,
+        200
+      ],
+      "artStyle": "raised",
+      "art1": "tabler:heart",
+      "art1Size": 7,
+      "art1Place": "bottom",
+      "art1Color": [
+        214,
+        64,
+        92
+      ]
+    }
+  },
+  {
+    "id": "playroom",
+    "name": "Playroom checks",
+    "description": "Bright checks inlaid in a channel moulding with a raised name.",
+    "values": {
+      "profile": "channel",
+      "relief": 4,
+      "width": 30,
+      "texture": "none",
+      "pattern": "checks",
+      "patternSize": 12,
+      "patternColor": [
+        250,
+        204,
+        60
+      ],
+      "frameColor": [
+        60,
+        120,
+        200
+      ],
+      "artStyle": "raised",
+      "text1": "MILO",
+      "text1Font": "luckiest-guy",
+      "text1Size": 10,
+      "text1Color": [
+        226,
+        70,
+        60
+      ]
+    }
+  },
+  {
+    "id": "reeded-wall",
+    "name": "Reeded 8 \u00d7 10 for the wall",
+    "description": "A beaded, reeded moulding for an 8 \u00d7 10 in print with glass, hanging from a slot.",
+    "values": {
+      "photo": "8x10",
+      "orientation": "landscape",
+      "profile": "beaded",
+      "width": 32,
+      "depth": 20,
+      "relief": 6,
+      "texture": "reeded",
+      "textureDepth": 0.5,
+      "glazing": "2",
+      "stand": "none",
+      "hanger": "notch",
+      "frameColor": [
+        196,
+        160,
+        112
+      ],
+      "backColor": [
+        196,
+        160,
+        112
+      ]
+    }
+  },
+  {
+    "id": "linen-dots",
+    "name": "Linen and dots",
+    "description": "A soft linen weave with carved dots: one colour, no AMS.",
+    "values": {
+      "profile": "cove",
+      "relief": 4,
+      "texture": "linen",
+      "textureDepth": 0.4,
+      "pattern": "dots",
+      "patternSize": 9,
+      "patternStyle": "carved",
+      "patternDepth": 0.8,
+      "frameColor": [
+        232,
+        226,
+        214
+      ],
+      "backColor": [
+        232,
+        226,
+        214
+      ]
+    }
+  }
+]
