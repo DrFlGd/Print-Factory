@@ -23,19 +23,20 @@ describe('3mf', () => {
     ]);
   });
 
-  it('writes the model, Bambu, Prusa and colour assignments that agree', () => {
+  it('writes the model, Prusa and colour assignments that agree, and no Bambu project files', () => {
     const files = unzipSync(buildThreeMF(parts, { title: 'Test <&>', generator: 'test@1.0.0' }));
     const model = strFromU8(files['3D/3dmodel.model']!);
     expect(model).toContain('BambuStudio:3mfVersion');
     expect(model).toContain('Test &lt;&amp;&gt;');
     expect(model.match(/<item /g)).toHaveLength(2);
     expect(model).not.toContain('Ghost');
-    const bambu = strFromU8(files['Metadata/model_settings.config']!);
-    expect(bambu.match(/key="extruder" value="2"/g)).toHaveLength(1);
+    // Either Bambu file makes Bambu Studio open the file as a project and skip its colour
+    // matching, so every part comes in grey.
+    expect(files['Metadata/model_settings.config']).toBeUndefined();
+    expect(files['Metadata/project_settings.config']).toBeUndefined();
+    expect(model).toContain('<m:color color="#000000FF"/><m:color color="#FFFFFFFF"/>');
     const prusa = strFromU8(files['Metadata/Slic3r_PE_model.config']!);
     expect(prusa).toContain('firstid="12" lastid="23"');
-    const proj = JSON.parse(strFromU8(files['Metadata/project_settings.config']!));
-    expect(proj.filament_colour).toEqual(['#000000', '#FFFFFF']);
   });
 
   it('encodes each part color on every triangle for third-party slicer imports', () => {

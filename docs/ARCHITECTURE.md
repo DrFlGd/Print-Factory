@@ -64,9 +64,9 @@ Every engine speaks the same worker protocol (`@pf/core/protocol`): `build` requ
   cap-height sizing, letter spacing, alignment, multi-line, fallback fonts.
 - **trace**: decode, adjust, background removal, OKLab k-means, speck cleanup, marching
   squares. The shell's Prepare Image dialog sits on top of it.
-- **export**: 3MF written three ways at once (standard colour groups, Bambu/Orca
-  model_settings, PrusaSlicer volume config), so colours land on the right filament in
-  each slicer; STL, OBJ+MTL, SVG and DXF (R12) for laser software; zip.
+- **export**: 3MF with standard colour groups on every object and triangle (Bambu
+  Studio's colour-matching dialog reads these) plus PrusaSlicer's volume config. No Bambu
+  project files: with them Bambu Studio opens the parts grey; STL, OBJ+MTL, SVG and DXF (R12) for laser software; zip.
 - **project**: settings stored as the difference from defaults, so old files and links
   keep working as parameters are added.
 - **plate**: printer beds and laser sheets, a shelf packer, size warnings.
