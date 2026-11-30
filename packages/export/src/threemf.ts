@@ -57,13 +57,17 @@ function num(n: number): string {
   return Object.is(r, -0) ? '0' : String(r);
 }
 
-function meshXml(p: Part): string {
+function meshXml(p: Part, colorIndex: number): string {
   const v = p.positions;
   const parts: string[] = ['<mesh><vertices>'];
   for (let i = 0; i < v.length; i += 3) parts.push(`<vertex x="${num(v[i]!)}" y="${num(v[i + 1]!)}" z="${num(v[i + 2]!)}"/>`);
   parts.push('</vertices><triangles>');
   const t = p.indices;
-  for (let i = 0; i < t.length; i += 3) parts.push(`<triangle v1="${t[i]}" v2="${t[i + 1]}" v3="${t[i + 2]}"/>`);
+  // The object-wide pid/pindex defaults are retained for Orca/Prusa, but
+  // Bambu Studio's third-party 3MF color importer inspects triangle properties.
+  // Encode the same solid-color index on all three vertices of each triangle.
+  for (let i = 0; i < t.length; i += 3)
+    parts.push(`<triangle v1="${t[i]}" v2="${t[i + 1]}" v3="${t[i + 2]}" pid="1" p1="${colorIndex}" p2="${colorIndex}" p3="${colorIndex}"/>`);
   parts.push('</triangles></mesh>');
   return parts.join('');
 }
@@ -108,7 +112,7 @@ function modelXml(parts: Part[], pal: RGB[], meta: ThreeMFMeta, lay: Layout): st
   for (const g of lay.groups) {
     for (const { part, meshId } of g.parts) {
       const slot = slotOf(pal, part.color) - 1;
-      out.push(`<object id="${meshId}" type="model" name="${esc(part.name)}" pid="1" pindex="${Math.max(0, slot)}">${meshXml(part)}</object>`);
+      out.push(`<object id="${meshId}" type="model" name="${esc(part.name)}" pid="1" pindex="${Math.max(0, slot)}">${meshXml(part, Math.max(0, slot))}</object>`);
     }
     out.push(`<object id="${g.objectId}" type="model" name="${esc(g.name)}"><components>`);
     for (const { meshId } of g.parts) out.push(`<component objectid="${meshId}"/>`);
