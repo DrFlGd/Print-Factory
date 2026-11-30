@@ -8,6 +8,11 @@ on:
 permissions:
   contents: read
 
+# New pushes supersede earlier checks on the same pull request.
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
 jobs:
   check:
     runs-on: ubuntu-24.04 # Playwright 1.56 Chromium installation does not support Ubuntu 26.04
