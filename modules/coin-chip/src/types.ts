@@ -3,14 +3,29 @@ import type { ManifoldContext } from '@pf/engine-manifold';
 export type Source = 'text' | 'symbol' | 'svg' | 'picture' | 'mixed';
 export type Finish = 'inlay' | 'emboss' | 'engrave';
 export type ColorFace = 'a' | 'b';
+export type CoinShape = 'circle' | 'polygon' | 'scalloped';
+export type EdgeTexture = 'none' | 'reeded' | 'notched' | 'grooved';
+export type HoleStyle = 'none' | 'round' | 'square' | 'keyring';
+export type FieldPattern = 'none' | 'sunburst' | 'rings' | 'dots' | 'hexagons' | 'diamonds' | 'waves' | 'stars' | 'seigaiha' | 'asanoha';
 export interface FaceParams {
   source: Source;
   text: string; font: string; symbol: string; textScale: number; artScale: number;
   offsetX: number; offsetY: number; rotation: number; mirror: boolean;
   textColor: RGB; artColor: RGB; nativeColors: boolean;
+  rimTop: string; rimBottom: string;
 }
 export interface Params {
   style: 'poker' | 'challenge' | 'decision' | 'token';
+  shape: CoinShape; sides: number; cornerRadius: number; lobes: number; lobeDepth: number;
+  edgeTexture: EdgeTexture; edgeCount: number; edgeDepth: number;
+  hole: HoleStyle; holeSize: number;
+  fieldRecess: number;
+  rimFont: string; rimTextSize: number; rimTextInset: number; rimTextSpacing: number;
+  rimDivider: 'none' | 'dot' | 'star' | 'diamond'; rimTextFrame: boolean; rimTextColor: RGB;
+  aRimTop: string; aRimBottom: string; bRimTop: string; bRimBottom: string;
+  fieldPattern: FieldPattern; patternSize: number; patternFaces: 'both' | 'a' | 'b';
+  patternFinish: 'texture' | 'color'; patternColor: RGB;
+  twoTone: boolean; twoToneDiameter: number; twoToneColor: RGB;
   diameter: number; thickness: number; profile: 'flat' | 'bevel' | 'rounded';
   surface: Finish; artDepth: number; safeMargin: number;
   separateFaces: boolean; joinClearance: number;
@@ -54,5 +69,6 @@ export function faceParams(p: Params, face: ColorFace): FaceParams {
     offsetY: p[`${face}OffsetY`], rotation: p[`${face}Rotation`],
     mirror: p[`${face}Mirror`], textColor: p[`${face}TextColor`],
     artColor: p[`${face}ArtColor`], nativeColors: p[`${face}NativeColors`],
+    rimTop: p[`${face}RimTop`], rimBottom: p[`${face}RimBottom`],
   };
 }

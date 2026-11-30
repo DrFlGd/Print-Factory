@@ -7,6 +7,8 @@ import type { RGB } from '@pf/core';
 import type { CrossSection, Manifold } from '@pf/engine-manifold';
 import { circle, rect, star } from '@pf/shapes';
 import type { Ctx, Params } from './types';
+import { baseOutline, outlineBand } from './outline';
+import { inscribedRadius } from './face-extras';
 
 export interface Detail { section: CrossSection; color: RGB; name: string }
 export interface BarrelDetail { solid: Manifold; color: RGB; name: string }
@@ -60,7 +62,7 @@ export function continuousEdgeBands(ctx: Ctx, p: Params): Detail[] {
       p.spotCount <= 0 || p.spotWidth <= 0 || p.spotLength <= 0) return [];
   const R = p.diameter / 2;
   const n = Math.max(1, Math.round(p.spotCount));
-  const inner = Math.max(1, R - Math.min(p.spotLength, p.outerBandWidth));
+  const inner = Math.max(1, inscribedRadius(p) - Math.min(p.spotLength, p.outerBandWidth));
   const mid = (R + inner) / 2;
   const pitch = 2 * Math.PI / n;
   const halfAngle = Math.min(pitch * .43, p.spotWidth / (2 * mid));
@@ -88,13 +90,16 @@ export function continuousEdgeBands(ctx: Ctx, p: Params): Detail[] {
 }
 
 export function faceDecorations(ctx: Ctx, p: Params): Detail[] {
-  const R = p.diameter / 2;
+  // R is the radius of the largest circle in the silhouette: decorations placed on a circle
+  // stay inside polygon and scalloped coins too. Lines that follow the edge use the shape.
+  const R = inscribedRadius(p);
   const outerWidth = Math.min(p.outerBandWidth, R * .48);
   const innerWidth = Math.min(p.innerBandWidth, outerWidth);
   const centerRadius = Math.min(Math.max(4, p.centerFieldDiameter / 2), R - 1);
+  const shape = baseOutline(ctx, p);
   const out: Detail[] = [];
   if (p.faceBandStyle !== 'none') {
-    const band = ring(ctx, R - .28, Math.max(.5, R - .28 - centerRadius));
+    const band = shape.offset(-.28, 'Round', 2, 24).subtract(disk(ctx, Math.min(centerRadius, R - .78)));
     if (p.faceBandStyle === 'solid') out.push({ section: band, color: p.bandColor, name: 'colored outer face band' });
     else {
       const chunks: CrossSection[] = [];
@@ -105,7 +110,7 @@ export function faceDecorations(ctx: Ctx, p: Params): Detail[] {
         const pts: number[] = [0, 0];
         for (let j = 0; j <= 8; j++) {
           const ang = a - Math.PI / n + 2 * Math.PI * j / (n * 8);
-          pts.push((R + 1) * Math.cos(ang), (R + 1) * Math.sin(ang));
+          pts.push((p.diameter / 2 + 1) * Math.cos(ang), (p.diameter / 2 + 1) * Math.sin(ang));
         }
         (i % 2 ? alt : chunks).push(ctx.cs([pts]).intersect(band));
       }
@@ -115,8 +120,8 @@ export function faceDecorations(ctx: Ctx, p: Params): Detail[] {
   }
 
   if (p.border !== 'none') {
-    const decorations: CrossSection[] = [ring(ctx, R - .9, .7)];
-    if (p.border === 'double') decorations.push(ring(ctx, Math.max(centerRadius + .35, R - outerWidth), .5));
+    const decorations: CrossSection[] = [outlineBand(ctx, p, .9, .7)];
+    if (p.border === 'double') decorations.push(outlineBand(ctx, p, Math.min(R - centerRadius - .35, outerWidth), .5));
     if (p.border === 'rope') {
       const beads = Array.from({ length: 44 }, (_, i) => {
         const a = 2 * Math.PI * i / 44;
@@ -145,7 +150,7 @@ export function faceDecorations(ctx: Ctx, p: Params): Detail[] {
       const block = rectSpot(ctx, p.spotLength, p.spotWidth, p.spotCornerRadius);
       (p.alternateSpots && i % 2 ? blocksB : blocksA).push(placeRadial(block, radius, a));
     }
-    const circleClip = disk(ctx, R - .2).subtract(disk(ctx, Math.max(1, R - outerWidth + .1)));
+    const circleClip = shape.offset(-.2, 'Round', 2, 24).subtract(disk(ctx, Math.max(1, R - outerWidth + .1)));
     if (blocksA.length) out.push({ section: ctx.CrossSection.union(blocksA).intersect(circleClip), color: p.spotColor, name: 'casino face spots' });
     if (blocksB.length) out.push({ section: ctx.CrossSection.union(blocksB).intersect(circleClip), color: p.alternateSpotColor, name: 'alternate face spots' });
   }

@@ -1,120 +1,93 @@
 # Coins & Poker Chips
 
-Design custom **two-sided, multicolor** poker chips, challenge coins, decision coins and redeemable tokens.
+Design **two-sided, multicolor** poker chips, challenge coins, decision coins and tokens, and
+print them as one multicolor 3MF or as two face-up halves.
 
-## Start with a preset
+## Start from a template
 
-**Are you all in?** prints a classic 40 mm chip. The face reads **ARE YOU / ALL IN?** in white,
-and its reverse shows a gold **thumbs-up** (a filled vector traced from the supplied design). Other
-starter presets include **challenge coin**, **heads / tails**, **yes / no**, **thumbs up /
-thumbs down**, **coffee**, **drink**, **winner / try again**, and **go for it / wait**.
+The **Start from a template** panel shows 51 ready-made designs as pictures. Filter them by
+type and click one to load it; everything in the sections below stays editable.
 
-## Side A and Side B
+- **Poker chips:** the classic casino looks (6 and 8 stripe, suit ring, dice ring, Apache
+  spot, clay style), a complete home-game denomination set ($1 white, $5 red, $25 green,
+  $100 black, $500 purple, $1000 orange), a custom poker-night chip and a hexagonal dealer
+  button.
+- **Challenge coins:** excellence award, military unit, firefighter, police, corporate
+  award, graduation, hiking summit, gaming guild, healthcare heroes and anniversary. They
+  use raised rims, reeded edges, curved rim lettering and background textures.
+- **Decision coins:** heads / tails, yes / no, thumbs, go for it / wait, dinner decider,
+  truth or dare and who pays.
+- **Tokens:** coffee and drink tokens, arcade and transit tokens, a shopping-cart token
+  (23.25 mm, with a keyring hole), a square-hole cash coin, a pirate doubloon, board-game
+  gold and silver pieces, a two-tone bimetal coin, a heptagonal 50, chore reward, tooth
+  fairy, love token and party pass.
 
-Each face has its own artwork source, text, font, size, alignment, rotation, mirroring,
-palette and file import. Choose among:
+## The sections
 
-- **Text:** real, sharp font outlines. Newlines let you fit two-line phrases.
-- **Icon/emoji:** search and browse the bundled library of ~1,000 filled vector icons by name or category on either face. The custom thumbs-up reference is included as a favorite. These icons are real printable shapes, not platform-dependent emoji font glyphs.
-- **SVG vector:** any filled closed-path vector file. The SVG is stored in the project.
-- **Picture:** PNG, JPG, WebP or SVG traced by the existing Prepare Image tool.
-  Trace multiple colors and optionally preserve those source colors as distinct
-  3MF filament bodies. Works best with logos and bold silhouettes.
-- **Text + icon/image:** stacked artwork combining text and a vector or traced image.
+The form reads top to bottom in numbered sections. Each header shows a one-line summary of
+what is set inside it, so a folded section still tells you what it holds.
 
-The back face is mirrored *in the generated 3D body coordinates*, ensuring text reads
-correctly when the single coin is physically flipped over. In **two separately
-printable halves** mode, each side prints face-up without additional mirroring.
+1. **Coin type & shape.** The coin type decides which extras apply: only **poker chips**
+   get casino edge spots, edge inserts and barrel stripes. Pick a **round**, **polygon**
+   (5–16 sides, rounded corners) or **scalloped** outline, the size and thickness, the edge
+   profile, and an **edge texture**: **reeded** ridges like a quarter, finger-grip
+   **notches**, or a **groove** round the middle of the edge. Add a **hole**: round or
+   square through the center (transit and cash coins) or a keyring hole near the edge.
+2. **Front face** and 3. **Back face.** Each face has its own center artwork: text, an
+   icon, your SVG, a traced picture, or text with an icon. The **artwork kit** under the
+   choice has 16 one-click icons, the full 1,000-icon library, and picture or SVG upload
+   (or drop a file anywhere on the app). **Rim text · top** and **Rim text · bottom** bend
+   lettering round the edge, both reading upright, as on minted and challenge coins.
+4. **Rim, border & texture.** Border style and width, a **raised rim** that sinks the
+   center of both faces like a minted coin, the rim lettering's font, height, inset,
+   divider (dot, star or diamond) and frame lines, and a **background texture** for the
+   field: sunburst rays, concentric rings, dots, honeycomb, diamonds, waves, stars,
+   scales or hemp leaf. Textures are engraved in the body color or inlaid in a color of
+   their own, on both faces or one.
+5. **Casino chip details** (poker chips). Center medallion, outer face band, edge spots
+   (count, size, corners, alternating colors), inner ring (solid or dashes) and repeated
+   rim symbols (suits, single suits, dice pips or stars).
+6. **Chip edge (barrel)** (poker chips). **Continuous inserts** run each edge spot through
+   the whole chip, front, barrel and back, as one solid. Older designs that use separate
+   face and barrel spots show a one-click button to link them. Barrel patterns: classic
+   blocks, staggered Apache mosaic, alternating patches, two rows or denomination marks.
+7. **Colors.** Ten one-click **color themes** (navy & gold, black & silver, casino red,
+   felt green, antique bronze, pirate gold and more), the body and border colors, and a
+   **two-tone (bimetal) center** printed in a second filament all the way through.
+8. **Finish & printing.** Flush multicolor inlay, raised relief or engraved; artwork
+   depth; two separately printable halves; clearances.
+
+The right-hand **Preview both faces** panel shows the front and back side by side, turns
+the 3D view to either face, or spins the coin to show its edge. None of this changes the
+exported model.
 
 ## Finish and color
 
-Choose **flush multicolor inlays** (recommended), raised relief, or engraved designs.
-Flush inlays are carved into the core and returned as separate color 3D bodies that
-perfectly occupy those pockets. The exported **3MF contains real distinct filaments**,
-not merely viewport colors or coplanar overlapping meshes. With AMS/MMU, a single
-assembled coin can be printed with all colors, including the back face. Many printers
-produce the cleanest second face using **Separately printable halves**.
+**Flush multicolor inlay** (recommended) carves each colored detail into the core and
+returns it as its own body that fills its pocket exactly. The **3MF** holds real
+separate filaments, so an AMS/MMU prints a whole two-sided coin in one go. **Raised
+relief** stands the art proud of both faces; **engraved** uses one filament.
 
-**Separately printable halves** makes two face-up printable discs, plus a separate
-alignment ring fitting the shallow grooves on their back faces. Print each disc with
-its artwork facing up and the groove against the bed, then fit and glue the ring.
-Because the ring is a separate physical component, it is printed on the bed as well;
-no tall, unsupported peg is required. Check fit before gluing. The assembly depth
-is the requested final thickness (each half is half that thick).
+With a **raised rim**, everything inside the rim sits lower: artwork pockets, textures and
+relief all follow the recessed field, and details that cross the rim follow both levels.
 
-Styles: poker, challenge coin, decision coin and custom token. Decorate the two
-rims with thin, double, rope, star or laurel designs. Poker chips have selectable
-barrel edge stripes with their own filament color.
-
-## Previewing both faces
-
-The right-hand **Front · Back · Both · Turntable** panel lets you inspect the coin without
-changing its printable 3MF geometry:
-
-- **Front:** points the interactive stage at side A.
-- **Back:** looks at the underside of a one-piece coin (the print bed is hidden so
-  it cannot obscure the design). For separate face-up halves it shows the back disc
-  from above.
-- **Both:** shows two synchronized color snapshots labelled A and B alongside the
-  interactive 3D view; editing either side regenerates both previews.
-- **Turntable:** continuously orbits the camera over the front, side barrel and
-  reverse, with no rotation baked into the STL/3MF export.
-
-## Casino chip layout controls
-
-The **Borders and edge** section now separates the complete chip design into
-independently configurable zones:
-
-- **Center medallion diameter** defines the space reserved for front/back artwork.
-- **Outer face band:** body color, solid accent band, or alternating segments.
-  Adjust its width and filament colors independently of the main core.
-- **Casino edge inserts:** choose **Continuous front-to-back inserts** to turn each
-  outer white spot into one true solid that crosses the front face, the
-  bevel, the entire barrel and the reverse face. The classic 6/8 stripe,
-  Suit Ring, Blank Tournament and Minimal Clay presets use this by default.
-  The old separate face + barrel decorations remain available as
-  **Separate face and barrel spots (legacy)**. Continuous inserts require
-  flush multicolor inlay, and their positions/colors follow the face spot
-  count, rotation and alternation controls rather than independent barrel
-  segment settings.
-- **Edge spots:** 0–24 rounded rectangular spots, with adjustable tangential width,
-  radial length, corner radius, rotation offset and optional alternating filaments.
-  Six or eight bold ivory blocks reproduce common poker-chip designs.
-- **Inner ring:** off, continuous or a segmented dash ring, with independent count,
-  size, corners and filament color.
-- **Rim symbols:** repeated mixed card suits, individual clubs/spades/hearts/diamonds,
-  pip dice or stars. Select symbol count, size, angular offset and filament color.
-- **Barrel:** none, classic blocks, staggered Apache mosaics, alternating patches,
-  two-row rectangles or short denomination-style markers. Customize count, dimensions,
-  angular alignment, colors and overall vertical height.
-
-These details are **real multicolor meshes** carved into the base material, not
-flat graphics. The same face profile appears on both sides, but the center artwork
-and its colors remain independently editable.
-
-### Reference-inspired presets
-
-The added presets are **Classic 6 Stripe, Classic 8 Stripe, Suit Ring, Dice Ring,
-Blank Tournament, Denomination Ring, Apache Spot and Minimal Clay Style**.
-The blank chips deliberately leave the center clear so you can add custom lettering,
-pictures or vectors to either face.
+**Separately printable halves** makes two face-up discs (each half the thickness) and an
+alignment ring that fits grooves in their backs. Print both artwork-up, fit the ring and
+glue them back to back. Every feature, edge textures, rim text, holes and two-tone centers
+included, works on both halves.
 
 ## Printing tips
 
-- A 0.4 mm nozzle is best for artwork strokes at least 0.6 mm thick and lettering
-  at least 4 mm tall; tiny islands can fail regardless of total area.
-- **Flush inlay + 0 mm clearance** is the best AMS/MMU default. For printing inserts
-  separately increase clearance a little (0.1–0.2 mm) and test before gluing.
-- Single-piece coins with raised artwork on the underside need supports. Flush inlay
-  or separately printed face-up halves are better for smooth second-side detailing.
-- Save a project file to retain uploaded raster art and SVG content; share links
-  do not carry embedded image payloads.
-- Use the shared Print Factory Export menu for 3MF, STL, OBJ, vector outlines and ZIP.
-  STL is geometry-only and cannot encode filament color; prefer 3MF for multi-color.
-- In Bambu Studio, open the downloaded **.3mf**, not a companion STL from the
-  ZIP. When prompted by **Standard 3MF Import color**, map the detected chip
-  colors to your loaded filaments. A gray preview or all-one-color filament
-  assignment does not by itself mean the 3MF lacks colored bodies.
-- The 3MF contains both standard material color references on each triangle
-  and slicer-compatible part/filament metadata. Do a sliced layer/filament
-  preview before printing; slicer import settings can override colors.
+- A 0.4 mm nozzle suits artwork strokes of at least 0.6 mm and lettering at least 2 mm
+  tall. Rim text that is too long for its arc is made smaller automatically, and the build
+  says so.
+- **Flush inlay with 0 mm clearance** is the best AMS/MMU default. To print inserts
+  separately, raise the clearance to 0.1–0.2 mm and test before gluing.
+- Raised art on the underside of a one-piece coin needs supports. Flush inlay or two
+  face-up halves give a clean second face.
+- Reeds read best at 0.3–0.5 mm deep with 60–130 ridges; fewer, deeper notches make a
+  tactile edge you can feel in a pocket.
+- Shopping-cart locks take 23.25 mm × 2.33 mm tokens: start from that template.
+- Save a project file to keep uploaded pictures and SVGs; share links carry settings only.
+- In Bambu Studio open the **.3mf** (not an STL from the zip) and map each detected color
+  to a loaded filament in the import dialog. Check the sliced preview before printing.

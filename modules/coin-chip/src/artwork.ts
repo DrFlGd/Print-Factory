@@ -1,6 +1,6 @@
 /**
  * Side-specific artwork from font glyphs, Tabler pictograms, SVG geometry or the
- * shared Prepare Image tracer. All coordinates are mm, centred in the usable face.
+ * shared Prepare Image tracer. All coordinates are mm, centerd in the usable face.
  * Separate regions retain their true filament colours for multibody 3MF.
  */
 import type { Diagnostic, RGB } from '@pf/core';
@@ -81,8 +81,19 @@ export async function faceInk(
     if (t.missing.length) notes.push({ level: 'warning', message: 'Side ' + face.toUpperCase() + ': unsupported font glyphs: ' + t.missing.join(', ') });
     if (t.contours.length) {
       let section = ctx.cs(t.contours, 'NonZero');
+      const cy = mixed ? -radius * .40 : 0;
       section = fit(ctx, section, size * (mixed ? .77 : .90) * p.textScale / 100,
-        size * (mixed ? .30 : .60) * p.textScale / 100, 0, mixed ? -radius * .38 : 0);
+        size * (mixed ? .28 : .60) * p.textScale / 100, 0, cy);
+      // Keep the whole text block inside the round face: a wide word's corners would
+      // otherwise be clipped off by the edge of the usable circle.
+      const b = section.bounds();
+      const hw = (b.max[0] - b.min[0]) / 2, hh = (b.max[1] - b.min[1]) / 2;
+      const reach = (k: number) => Math.hypot(k * hw, Math.abs(cy) + k * hh);
+      if (reach(1) > radius * .97) {
+        let lo = 0, hi = 1;
+        for (let i = 0; i < 20; i++) { const mid = (lo + hi) / 2; if (reach(mid) > radius * .97) hi = mid; else lo = mid; }
+        section = section.translate([0, -cy]).scale([lo, lo]).translate([0, cy]);
+      }
       out.push({ section, color: p.textColor, name: 'lettering' });
     }
   }
@@ -121,11 +132,11 @@ export async function faceInk(
         const b = complete.bounds();
         const w = Math.max(.01, b.max[0] - b.min[0]), h = Math.max(.01, b.max[1] - b.min[1]);
         const maxW = size * (mixed ? .54 : .83) * p.artScale / 100;
-        const maxH = size * (mixed ? .46 : .83) * p.artScale / 100;
+        const maxH = size * (mixed ? .40 : .83) * p.artScale / 100;
         const scale = Math.min(maxW / w, maxH / h);
         const cx = (b.min[0] + b.max[0]) / 2, cy = (b.min[1] + b.max[1]) / 2;
         for (const g of graphic) {
-          g.section = g.section.translate([-cx, -cy]).scale([scale, scale]).translate([0, mixed ? radius * .28 : 0]);
+          g.section = g.section.translate([-cx, -cy]).scale([scale, scale]).translate([0, mixed ? radius * .32 : 0]);
           out.push(g);
         }
       }
