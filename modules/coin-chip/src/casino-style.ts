@@ -51,6 +51,42 @@ function motif(ctx: Ctx, kind: string, size: number, number = 1): CrossSection {
   return ctx.cs([star(5, r, r * .46)]);
 }
 
+/** Continuous casino inserts: a single XY footprint extruded through the full chip
+ * and intersected with the beveled/rounded outer shell. The same insert is
+ * exposed on the front, barrel and reverse with exactly matching angles.
+ */
+export function continuousEdgeBands(ctx: Ctx, p: Params): Detail[] {
+  if (p.edgeInsertMode !== 'through' || p.surface !== 'inlay' ||
+      p.spotCount <= 0 || p.spotWidth <= 0 || p.spotLength <= 0) return [];
+  const R = p.diameter / 2;
+  const n = Math.max(1, Math.round(p.spotCount));
+  const inner = Math.max(1, R - Math.min(p.spotLength, p.outerBandWidth));
+  const mid = (R + inner) / 2;
+  const pitch = 2 * Math.PI / n;
+  const halfAngle = Math.min(pitch * .43, p.spotWidth / (2 * mid));
+  const result: Detail[] = [];
+  for (let i = 0; i < n; i++) {
+    const center = (i * 360 / n + p.spotRotationOffset) * Math.PI / 180;
+    const points: number[] = [];
+    // Extend past the exterior so the bevel is covered all the way to the
+    // barrel; the final intersection with the profiled core clips it.
+    for (let j = 0; j <= 12; j++) {
+      const a = center - halfAngle + 2 * halfAngle * j / 12;
+      points.push((R + 1) * Math.cos(a), (R + 1) * Math.sin(a));
+    }
+    for (let j = 12; j >= 0; j--) {
+      const a = center - halfAngle + 2 * halfAngle * j / 12;
+      points.push(inner * Math.cos(a), inner * Math.sin(a));
+    }
+    result.push({
+      section: ctx.cs([points]),
+      color: p.alternateSpots && i % 2 ? p.alternateSpotColor : p.spotColor,
+      name: 'continuous casino edge insert ' + (i + 1),
+    });
+  }
+  return result;
+}
+
 export function faceDecorations(ctx: Ctx, p: Params): Detail[] {
   const R = p.diameter / 2;
   const outerWidth = Math.min(p.outerBandWidth, R * .48);
