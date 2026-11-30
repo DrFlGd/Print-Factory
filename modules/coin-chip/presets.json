@@ -3,7 +3,9 @@
     "id": "all-in",
     "name": "Are you all in?",
     "description": "Classic poker chip with the question on the front and a thumbs-up on the reverse.",
-    "values": {}
+    "values": {
+      "edgeInsertMode": "through"
+    }
   },
   {
     "id": "challenge",
