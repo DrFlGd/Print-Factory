@@ -25,6 +25,7 @@ export interface Params {
   bandColor: RGB; bandAltColor: RGB;
   spotCount: number; spotWidth: number; spotLength: number; spotCornerRadius: number;
   spotRotationOffset: number; spotColor: RGB; alternateSpots: boolean; alternateSpotColor: RGB;
+  edgeInsertMode: 'surface' | 'through';
   innerRingStyle: 'none' | 'solid' | 'dashed';
   innerDashCount: number; innerDashWidth: number; innerDashLength: number;
   innerDashCornerRadius: number; innerDashColor: RGB;
