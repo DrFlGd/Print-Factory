@@ -1587,6 +1587,41 @@ textarea {
   margin: 12px auto 0;
 }
 
+.pf-emoji-styles {
+  flex: 0 0 auto;
+}
+
+.pf-emoji-tones {
+  display: flex;
+  gap: 4px;
+  align-items: center;
+}
+
+.pf-emoji-tone {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  border: 2px solid var(--pf-line);
+  cursor: pointer;
+  padding: 0;
+}
+
+.pf-emoji-tone.pf-on {
+  border-color: var(--pf-accent);
+  box-shadow: 0 0 0 2px var(--pf-accent-soft);
+}
+
+.pf-emoji-cell img {
+  width: 40px;
+  height: 40px;
+  object-fit: contain;
+}
+
+.pf-emoji-grid[aria-busy='true'] {
+  opacity: 0.6;
+  pointer-events: none;
+}
+
 .pf-symbol-button .pf-symbol-preview {
   color: var(--pf-text);
 }

@@ -13,5 +13,7 @@ export { prefs, setPrefs, onPrefs, applyTheme, themeOf } from './prefs';
 export { h, icon, iconButton } from './dom';
 export { markdown } from './markdown';
 export { pickSymbol, symbolPreview } from './symbol-picker';
+export { pickEmoji } from './emoji';
+export type { PickedEmoji } from './emoji';
 export { imageInput, tracedPreview } from './image-input';
 export type { ImageInputOptions } from './image-input';

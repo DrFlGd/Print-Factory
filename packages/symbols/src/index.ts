@@ -1,7 +1,9 @@
 /**
  * Symbols: small filled pictures to put on a part (a heart on a pen topper, a logo on a
- * keycap). The bundled set is Tabler's filled icons (MIT, ~1,000), loaded on first use as a
- * separate chunk. Users can add their own SVGs, which are kept by content hash so a project
+ * keycap). The bundled sets are Tabler's filled icons (MIT, ~1,000), Phosphor's filled hands
+ * and gestures (MIT) and Google's one-colour Noto Emoji (OFL, ~1,900), each loaded on first
+ * use as its own chunk. Colour and 3D emoji, which are pictures rather than outlines, are in
+ * `@pf/symbols/emoji`. Users can add their own SVGs, which are kept by content hash so a project
  * that uses one can register it again on load.
  */
 import type { Contour } from '@pf/core';
@@ -17,6 +19,8 @@ export interface SymbolInfo {
 interface Entry extends SymbolInfo {
   /** Inner SVG markup in a 0..viewBox square (bundled) or a whole document (custom). */
   svg: string;
+  /** The bundled set's viewBox size. */
+  viewBox?: number;
 }
 
 export interface SymbolShape {
@@ -24,12 +28,45 @@ export interface SymbolShape {
   fillRule: 'NonZero' | 'EvenOdd';
 }
 
-let bundled: Promise<{ viewBox: number; symbols: Entry[] }> | null = null;
+type BundledSet = { viewBox: number; symbols: Entry[] };
+type Module = { default?: BundledSet } | BundledSet;
+
+/**
+ * The bundled sets by id prefix, in the order the "All" list shows them. Hands come first:
+ * they are what Tabler's filled set lacks. Each set is its own chunk, so a build that uses
+ * one Tabler icon never loads the emoji.
+ */
+const SETS: [prefix: string, load: () => Promise<Module>][] = [
+  ['phosphor', () => import('../data/phosphor-hands.json')],
+  ['tabler', () => import('../data/tabler-filled.json')],
+  ['noto', () => import('../data/noto-emoji.json')],
+];
+const loaded = new Map<string, Promise<Entry[]>>();
 const custom = new Map<string, Entry>();
 
-function load() {
-  if (!bundled) bundled = import('../data/tabler-filled.json').then((m) => (m.default ?? m) as { viewBox: number; symbols: Entry[] });
-  return bundled;
+function loadSet(prefix: string): Promise<Entry[]> {
+  let p = loaded.get(prefix);
+  if (!p) {
+    const def = SETS.find(([k]) => k === prefix);
+    p = def
+      ? def[1]().then((m) => {
+          const set = ('default' in m && m.default ? m.default : m) as BundledSet;
+          return set.symbols.map((s) => ({ ...s, viewBox: set.viewBox }));
+        })
+      : Promise.resolve([]);
+    loaded.set(prefix, p);
+  }
+  return p;
+}
+
+async function load(): Promise<{ symbols: Entry[] }> {
+  const sets = await Promise.all(SETS.map(([k]) => loadSet(k)));
+  return { symbols: sets.flat() };
+}
+
+async function find(id: string): Promise<Entry | undefined> {
+  const prefix = id.slice(0, id.indexOf(':'));
+  return (await loadSet(prefix)).find((x) => x.id === id);
 }
 
 export async function symbolIndex(): Promise<SymbolInfo[]> {
@@ -49,9 +86,9 @@ export async function symbolSvg(id: string, inputs?: Record<string, unknown>): P
   if (typeof fromInputs === 'string') return fromInputs;
   const own = custom.get(id);
   if (own) return own.svg;
-  const { symbols, viewBox } = await load();
-  const s = symbols.find((x) => x.id === id);
-  return s ? `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${viewBox} ${viewBox}" fill="currentColor">${s.svg}</svg>` : null;
+  const s = await find(id);
+  const v = s?.viewBox ?? 24;
+  return s ? `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${v} ${v}" fill="currentColor">${s.svg}</svg>` : null;
 }
 
 /**
@@ -62,7 +99,9 @@ export async function symbolShapes(id: string, size: number, inputs?: Record<str
   if (!id) return [];
   const svg = await symbolSvg(id, inputs);
   if (!svg) return [];
-  const doc = parseSvg(svg, 0.01);
+  // The same chord error relative to the drawing for every bundled set (0.01 on Tabler's 24).
+  const v = custom.has(id) || typeof inputs?.[symbolInputKey(id)] === 'string' ? 24 : (await find(id))?.viewBox ?? 24;
+  const doc = parseSvg(svg, (0.01 * v) / 24);
   const all = doc.shapes.flatMap((s) => s.contours);
   if (!all.length) return [];
   const b = bounds(all);

@@ -20,7 +20,7 @@ export function pickSymbol(current: string, host: Host, optional = true): Promis
     // undefined: cancelled; '' : none chosen; string: a symbol.
     let chosen: string | null | undefined = undefined;
     const d = dialog({ title: 'Choose a symbol', wide: true, onClose: () => resolve(chosen) });
-    const search = h('input', { type: 'search', class: 'pf-input', placeholder: 'Search 1,000 symbols: heart, star, paw…', 'aria-label': 'Search symbols' });
+    const search = h('input', { type: 'search', class: 'pf-input', placeholder: 'Search 2,900 symbols and emoji: heart, star, thumbs up…', 'aria-label': 'Search symbols' });
     const cats = h('select', { class: 'pf-select', 'aria-label': 'Category' });
     const grid = h('div', { class: 'pf-symbol-grid' });
     const note = h('p', { class: 'pf-error-text', role: 'alert' });

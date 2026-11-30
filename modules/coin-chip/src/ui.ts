@@ -9,7 +9,7 @@
  */
 import type { BuildResult, ModuleUI, ParamSchema, ParamValues, Part, PickedFile, Preset, RGB } from '@pf/core';
 import { applyPreset, diffFromDefaults } from '@pf/core';
-import { decodePicked, h, pickSymbol, prepareImage, tracedPreview } from '@pf/shell';
+import { decodePicked, h, pickEmoji, pickSymbol, prepareImage, tracedPreview } from '@pf/shell';
 import type { PreparedImage } from '@pf/shell';
 import { symbolSvg } from '@pf/symbols';
 import params from '../params.json';
@@ -39,6 +39,8 @@ const QUICK_ICONS: [string, string][] = [
   ['tabler:shield-check', 'Shield'], ['tabler:flame', 'Flame'], ['tabler:clover', 'Clover'], ['tabler:spade', 'Spade'],
   ['tabler:diamond', 'Diamond'], ['tabler:dice-5', 'Die'], ['tabler:mountain', 'Mountain'], ['tabler:paw', 'Paw'],
   ['tabler:chess-king', 'King'], ['tabler:moon', 'Moon'], ['tabler:bolt', 'Bolt'], ['tabler:award', 'Award'],
+  ['phosphor:thumbs-down', 'Thumbs down'], ['phosphor:hand-peace', 'Peace'], ['phosphor:hand-waving', 'Wave'], ['phosphor:hand-fist', 'Fist'],
+  ['phosphor:hand', 'Open hand'], ['phosphor:hand-pointing', 'Pointing'], ['phosphor:hands-clapping', 'Clapping'], ['phosphor:hands-praying', 'Praying'],
 ];
 
 interface Theme { name: string; body: RGB; accent: RGB; ink: RGB }
@@ -286,11 +288,12 @@ export function ui(api: ModuleUI): () => void {
     const preview = h('div', { class: 'pf-coin-preview' });
     const upload = h('button', { type: 'button', class: 'pf-btn' }, 'Upload picture…');
     const uploadSvg = h('button', { type: 'button', class: 'pf-btn' }, 'Upload SVG…');
-    const browse = h('button', { type: 'button', class: 'pf-btn' }, 'All 1,000 icons…');
+    const browse = h('button', { type: 'button', class: 'pf-btn' }, 'All icons…');
+    const emoji = h('button', { type: 'button', class: 'pf-btn', title: 'Google Noto emoji in 2D color or 3D, printed in up to 5 filament colors' }, 'Color emoji…');
     const clear = h('button', { type: 'button', class: 'pf-btn' }, 'Remove file');
     kit.append(
       h('span', { class: 'pf-coin-kit-label' }, 'Quick icons'), icons,
-      h('div', { class: 'pf-coin-row' }, browse, upload, uploadSvg, clear),
+      h('div', { class: 'pf-coin-row' }, browse, emoji, upload, uploadSvg, clear),
       status, preview);
     kit.addEventListener('pointerdown', () => { dropTarget = face; renderKit(); renderOtherKit(); });
 
@@ -312,9 +315,9 @@ export function ui(api: ModuleUI): () => void {
       if (picked) useSymbol(picked);
     })());
 
-    async function loadImage(file: PickedFile) {
+    async function loadImage(file: PickedFile | { name: string; blob: Blob }) {
       try {
-        const typed = /\.svg$/i.test(file.name) && !file.type ? { ...file, type: 'image/svg+xml' } : file;
+        const typed = 'blob' in file ? file.blob : /\.svg$/i.test(file.name) && !file.type ? { ...file, type: 'image/svg+xml' } : file;
         const decoded = await decodePicked(typed, 640);
         const prepared = await prepareImage(decoded, file.name, {}, { title: `Prepare the ${label} picture`, maxColors: 5 });
         if (!prepared) return;
@@ -337,6 +340,10 @@ export function ui(api: ModuleUI): () => void {
       renderKit();
       return true;
     }
+    emoji.addEventListener('click', () => void (async () => {
+      const picked = await pickEmoji();
+      if (picked) await loadImage(picked);
+    })());
     upload.addEventListener('click', () => void (async () => {
       const picked = await api.host.openFile('image/png,image/jpeg,image/webp,image/svg+xml,.svg');
       if (picked) await loadImage(picked);
