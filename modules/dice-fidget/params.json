@@ -203,6 +203,7 @@
     },
     {
       "name": "socketFit",
+      "clearance": true,
       "label": "Switch cutout allowance",
       "type": "number",
       "default": 0.15,

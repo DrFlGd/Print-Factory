@@ -40,7 +40,7 @@
     ] },
     { "name": "lipWidth", "label": "Lip width", "type": "number", "default": 1.2, "min": 0.6, "max": 2.4, "step": 0.1, "unit": "mm", "group": "Registration lip", "showIf": "lipPlacement != 'none'" },
     { "name": "lipHeight", "label": "Lip height", "type": "number", "default": 0.6, "min": 0.4, "max": 2.4, "step": 0.1, "unit": "mm", "group": "Registration lip", "showIf": "lipPlacement != 'none'" },
-    { "name": "lipClearance", "label": "Clearance per side", "type": "number", "default": 0.2, "min": 0, "max": 0.5, "step": 0.01, "unit": "mm", "group": "Registration lip", "showIf": "lipPlacement != 'none'", "description": "0.15 to 0.2 mm is a good first test." },
+    { "name": "lipClearance", "clearance": true, "label": "Clearance per side", "type": "number", "default": 0.2, "min": 0, "max": 0.5, "step": 0.01, "unit": "mm", "group": "Registration lip", "showIf": "lipPlacement != 'none'", "description": "0.15 to 0.2 mm is a good first test." },
 
     { "name": "marqueeLayout", "label": "Pattern", "type": "enum", "default": "none", "group": "Marquee lights", "widget": "select", "options": [
       { "value": "none", "label": "None" },

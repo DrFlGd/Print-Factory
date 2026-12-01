@@ -1444,6 +1444,7 @@
     },
     {
       "name": "joinClearance",
+      "clearance": true,
       "label": "Half alignment clearance",
       "type": "number",
       "default": 0.2,

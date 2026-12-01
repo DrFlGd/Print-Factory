@@ -1204,6 +1204,7 @@
     },
     {
       "name": "threadClearance",
+      "clearance": true,
       "label": "Thread clearance",
       "type": "number",
       "default": 0.15,
@@ -1289,6 +1290,7 @@
     },
     {
       "name": "fitClearance",
+      "clearance": true,
       "label": "Fit clearance",
       "type": "number",
       "default": 0.1,
@@ -1426,6 +1428,7 @@
     },
     {
       "name": "resolution",
+      "draft": "draft",
       "label": "Mesh",
       "type": "enum",
       "default": "standard",

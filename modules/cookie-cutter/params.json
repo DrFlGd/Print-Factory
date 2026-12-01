@@ -269,6 +269,7 @@
     },
     {
       "name": "stampClearance",
+      "clearance": true,
       "label": "Stamp alignment clearance",
       "type": "number",
       "default": 0.5,

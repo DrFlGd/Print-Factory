@@ -691,6 +691,7 @@
     },
     {
       "name": "tolerance",
+      "clearance": true,
       "label": "Cap clearance",
       "type": "number",
       "default": 0.4,
@@ -715,6 +716,7 @@
     },
     {
       "name": "socketFit",
+      "clearance": true,
       "label": "Plate cutout",
       "type": "number",
       "default": 0.1,

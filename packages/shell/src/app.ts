@@ -11,8 +11,8 @@
  * a teardown that stops the worker and removes every listener, so the hub can switch
  * modules without leaks.
  */
-import type { BuildResult, Diagnostic, ExportFormat, Host, InputValue, ModuleDefinition, ModuleUI, ParamValue, ParamValues, Preset } from '@pf/core';
-import { applyPreset, boundsSize, coerceValue, coerceValues, defaults, fillSummary, formatSize, groupName, partBounds, printable, triangleCount, translateParts } from '@pf/core';
+import type { BuildResult, Diagnostic, ExportFormat, Host, InputValue, ModuleDefinition, ModuleUI, NumberParam, ParamValue, ParamValues, Preset } from '@pf/core';
+import { applyPreset, boundsSize, coerceValue, coerceValues, defaults, estimate, fillSummary, formatEstimate, formatSize, groupName, partBounds, PRINTER_INPUT, printable, QUALITY_INPUT, triangleCount, translateParts } from '@pf/core';
 import type { SummaryPart } from '@pf/core';
 import { BEDS, bed as bedById, checkFit } from '@pf/plate';
 import type { Bed } from '@pf/plate';
@@ -21,7 +21,8 @@ import type { DrawingView, Stage, ViewPreset } from '@pf/viewer';
 import { createDrawingView, createStage, renderPicture } from '@pf/viewer';
 import { append, h, icon, iconButton } from './dom';
 import { createEngine } from './engine';
-import { available, baseName, exportFiles, formatLabel } from './exporter';
+import { available, baseName, colourCount, exportFiles, formatLabel } from './exporter';
+import { openPrinterSettings, printerProfile } from './printer-settings';
 import { createForm } from './form';
 import { createGallery, wantsGallery } from './gallery';
 import type { Gallery } from './gallery';
@@ -288,11 +289,23 @@ export function mountModule(target: HTMLElement, def: ModuleDefinition, opts: Mo
     ...(['3d', '2d'] as const).map((v) => h('button', { type: 'button', class: 'pf-seg', dataset: { view: v }, onclick: () => setView(v) }, v === '3d' ? '3D' : 'Drawing')),
   );
   setView(view);
+  let printerKey = JSON.stringify(printerProfile());
   cleanups.push(
-    onPrefs(() => {
+    onPrefs((p) => {
       applyTheme();
       stage?.setTheme(STAGE_THEMES[themeOf()]);
       form.refreshUnits();
+      // A different printer can change the build (plate split, fit, colour slots).
+      const k = JSON.stringify(printerProfile());
+      if (k !== printerKey) {
+        printerKey = k;
+        if (p.bed !== bed.id && !laser) {
+          bed = bedById(p.bed);
+          if ([...bedSelect.options].some((o) => o.value === bed.id)) bedSelect.value = bed.id;
+          stage?.setBed(bed);
+        }
+        schedule();
+      }
     }),
   );
   const mq = typeof matchMedia === 'function' ? matchMedia('(prefers-color-scheme: dark)') : null;
@@ -308,6 +321,19 @@ export function mountModule(target: HTMLElement, def: ModuleDefinition, opts: Mo
   engine.onLog((t) => console.info(`[${id}]`, t));
   cleanups.push(() => engine.dispose());
   let scheduled = false;
+  /** The next build is for a slider still moving: modules may build it coarse. */
+  let draft = false;
+  let builtDraft = false;
+  /** Clearances get the printer's fit offset (Settings), kept within the field's lower limit. */
+  const clearances = def.params.parameters.filter((p): p is NumberParam => (p.type === 'number' || p.type === 'integer') && Boolean(p.clearance));
+  const withFitOffset = (v: ParamValues): ParamValues => {
+    const off = printerProfile().fitOffset;
+    if (!off || !clearances.length || laser) return v;
+    const out = { ...v };
+    for (const p of clearances) out[p.name] = Math.max(Math.min(0, p.min ?? 0), Number(v[p.name]) + off);
+    return out;
+  };
+  const draftValues: ParamValues = Object.fromEntries(def.params.parameters.filter((p) => p.draft !== undefined).map((p) => [p.name, p.draft as ParamValue]));
 
   function schedule() {
     if (scheduled) return;
@@ -329,8 +355,13 @@ export function mountModule(target: HTMLElement, def: ModuleDefinition, opts: Mo
     busy.hidden = false;
     renderExports();
     try {
-      const out = await engine.build(values, inputs);
+      // The printer profile and draft quality ride along as inputs: never saved, never in links.
+      const thisDraft = draft;
+      // While dragging, detail settings drop to their `draft` value (the form keeps the real one).
+      const buildValues = withFitOffset(thisDraft ? { ...values, ...draftValues } : values);
+      const out = await engine.build(buildValues, { ...inputs, [PRINTER_INPUT]: printerProfile(), [QUALITY_INPUT]: thisDraft ? 'draft' : 'full' });
       if (!out) return;
+      builtDraft = thisDraft;
       error = null;
       lastMs = out.ms;
       builds++;
@@ -383,11 +414,31 @@ export function mountModule(target: HTMLElement, def: ModuleDefinition, opts: Mo
     if (drawingView && r.drawing) drawingView.setDrawing(r.drawing);
     const pr = printable(parts);
     const size = pr.length ? formatSize(boundsSize(partBounds(pr))) : '';
-    summary.textContent = [r.summary ?? size, pr.length ? `${triangleCount(pr).toLocaleString()} triangles` : '', lastMs ? `${Math.round(lastMs)} ms` : ''].filter(Boolean).join(' · ');
-    const diags = [...(r.diagnostics ?? []), ...(def.manifest.process === 'laser' ? [] : checkFit(parts, bed))];
+    // Filament, weight and time for every 3D module, unless its own summary already weighs it.
+    const est = pr.length && !laser && !/\d\s?g\b/.test(r.summary ?? '') ? formatEstimate(estimate(pr, printerProfile())) : '';
+    summary.textContent = [r.summary ?? size, est, builtDraft ? 'draft preview' : '', pr.length ? `${triangleCount(pr).toLocaleString()} triangles` : '', lastMs ? `${Math.round(lastMs)} ms` : ''].filter(Boolean).join(' · ');
+    if (est) summary.title = 'Filament, weight and time are estimates for typical slicer settings (2 walls, 15 % infill).';
+    const diags = [...(r.diagnostics ?? []), ...(laser ? [] : checkFit(parts, bed)), ...slotWarning(r)];
     showDiagnostics(diags);
     renderExports();
     if (fresh) resultListeners.forEach((cb) => cb(r));
+  }
+
+  /** More colours than the printer loads at once. */
+  function slotWarning(r: BuildResult): Diagnostic[] {
+    if (laser) return [];
+    const n = colourCount(r);
+    const slots = printerProfile().slots;
+    if (n <= slots) return [];
+    return [
+      {
+        level: 'warning',
+        message:
+          slots === 1
+            ? `This design uses ${n} colours and your printer loads one at a time: pause at the colour layers to swap filament, or change Colour slots in Settings.`
+            : `This design uses ${n} colours and your printer loads ${slots} at once: some colours will need a manual swap. Colour slots are in Settings.`,
+      },
+    ];
   }
 
   const DIAG_ICONS = { info: 'info', warning: 'alert', error: 'stop' } as const;
@@ -435,6 +486,7 @@ export function mountModule(target: HTMLElement, def: ModuleDefinition, opts: Mo
   }
 
   function change(patch: Partial<ParamValues>, final = true, record = true) {
+    draft = !final;
     const next = { ...values };
     for (const [k, v] of Object.entries(patch)) {
       const p = def.params.parameters.find((x) => x.name === k);
@@ -458,6 +510,7 @@ export function mountModule(target: HTMLElement, def: ModuleDefinition, opts: Mo
   }
 
   function replaceAll(v: ParamValues, record = true) {
+    draft = false;
     values = coerceValues(def.params, v);
     if (record) {
       history.seal();
@@ -533,6 +586,7 @@ export function mountModule(target: HTMLElement, def: ModuleDefinition, opts: Mo
       [
         { label: `Theme: ${p.theme === 'system' ? 'match system' : p.theme}`, hint: 'Light, dark or system', onSelect: () => setPrefs({ theme: p.theme === 'system' ? 'light' : p.theme === 'light' ? 'dark' : 'system' }) },
         { label: `Units: ${p.units === 'mm' ? 'millimetres' : 'inches'}`, hint: 'How lengths are shown; files are always mm', onSelect: () => setPrefs({ units: p.units === 'mm' ? 'in' : 'mm' }) },
+        { label: 'Printer and filament…', hint: 'Bed, nozzle, colour slots, fit, my filaments', onSelect: () => openPrinterSettings() },
         { label: 'Open project…', hint: 'Ctrl+O', separator: true, onSelect: () => void openProject() },
         { label: 'Save project', hint: 'Ctrl+S', onSelect: () => void saveProject() },
       ],
@@ -673,7 +727,7 @@ export function mountModule(target: HTMLElement, def: ModuleDefinition, opts: Mo
         const p = def.params.parameters.find((q) => q.name === k);
         if (p && x !== undefined) next[k] = coerceValue(p, x);
       }
-      const out = await previewEngine.build(next, inputs);
+      const out = await previewEngine.build(withFitOffset(next), { ...inputs, [PRINTER_INPUT]: printerProfile() });
       return out?.result ?? null;
     },
     picture: (parts, o) => renderPicture(parts, o),

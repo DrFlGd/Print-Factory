@@ -200,24 +200,44 @@ export function createForm(schema: ParamSchema, initial: ParamValues, opts: Form
   function colorControl(p: ColorParam): Control {
     const native = h('input', { type: 'color', class: 'pf-color-input', 'aria-label': `${labelOf(p)}: custom colour` });
     const hex = h('span', { class: 'pf-color-hex' });
-    const swatches = (p.palette ?? []).map((c) =>
-      h('button', {
-        type: 'button',
-        class: 'pf-swatch',
-        title: rgbToHex(c),
-        'aria-label': rgbToHex(c),
-        style: { background: rgbToHex(c) },
-        onclick: () => {
-          set(c);
-          emit(p, c);
-        },
-      }),
-    );
+    const row = h('div', { class: 'pf-color-row', role: 'group', 'aria-label': labelOf(p) });
+    const custom = h('label', { class: 'pf-color-custom' }, native, hex);
+    // The module's own palette when it has one, otherwise the filaments you own (Settings).
+    let shownFor = '';
+    let swatches: { c: RGB; el: HTMLButtonElement }[] = [];
+    const named = (c: RGB) => prefs().filaments.find((f) => rgbToHex(f.color) === rgbToHex(c))?.name;
+    function renderSwatches() {
+      const list: RGB[] = p.palette?.length ? p.palette : prefs().filaments.map((f) => f.color);
+      const key = JSON.stringify([list, prefs().filaments]);
+      if (key === shownFor) return;
+      shownFor = key;
+      swatches = list.map((c) => {
+        const name = named(c) ?? `Colour ${rgbToHex(c).toUpperCase()}`;
+        const el = h('button', {
+          type: 'button',
+          class: 'pf-swatch',
+          title: name,
+          'aria-label': name,
+          style: { background: rgbToHex(c) },
+          onclick: () => {
+            set(c);
+            emit(p, c);
+          },
+        });
+        return { c, el };
+      });
+      row.replaceChildren(...swatches.map((x) => x.el), custom);
+    }
     const set = (v: ParamValue) => {
+      renderSwatches();
       const c = v as RGB;
       native.value = rgbToHex(c);
-      hex.textContent = rgbToHex(c).toUpperCase();
-      swatches.forEach((s, i) => s.classList.toggle('pf-on', rgbToHex(p.palette![i]!) === rgbToHex(c)));
+      hex.textContent = named(c) ?? rgbToHex(c).toUpperCase();
+      swatches.forEach((s) => {
+        const on = rgbToHex(s.c) === rgbToHex(c);
+        s.el.classList.toggle('pf-on', on);
+        s.el.setAttribute('aria-pressed', String(on));
+      });
     };
     native.addEventListener('input', () => {
       const c = hexToRgb(native.value);
@@ -225,7 +245,8 @@ export function createForm(schema: ParamSchema, initial: ParamValues, opts: Form
       emit(p, c, false);
     });
     native.addEventListener('change', () => emit(p, hexToRgb(native.value), true));
-    return field(p, h('div', { class: 'pf-color-row' }, ...swatches, h('label', { class: 'pf-color-custom' }, native, hex)), set);
+    renderSwatches();
+    return field(p, row, set);
   }
 
   function fontControl(p: Param & { type: 'font' }): Control {

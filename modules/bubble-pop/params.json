@@ -290,6 +290,7 @@
     },
     {
       "name": "clearance",
+      "clearance": true,
       "label": "Bore clearance",
       "type": "number",
       "default": 0,

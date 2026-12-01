@@ -27,6 +27,11 @@ interface ParamBase {
   hidden?: boolean;
   /** Folded under "More settings" in its group. */
   advanced?: boolean;
+  /**
+   * The value builds use while a slider is being dragged (a mesh-detail setting's
+   * coarsest option), so heavy models follow the mouse; the full build follows on release.
+   */
+  draft?: string | number | boolean;
 }
 
 export interface NumberParam extends ParamBase {
@@ -38,6 +43,11 @@ export interface NumberParam extends ParamBase {
   unit?: Unit;
   /** `slider` (default when min and max are set) or a plain number box. */
   widget?: 'slider' | 'number';
+  /**
+   * A gap between parts that fit together, mm. Builds get it with the printer's fit
+   * offset (Settings) added; the form shows the value as set.
+   */
+  clearance?: boolean;
 }
 
 export interface BooleanParam extends ParamBase {

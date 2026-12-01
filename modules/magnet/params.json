@@ -405,6 +405,7 @@
   },
   {
    "name": "pocketFit",
+   "clearance": true,
    "label": "Fit clearance",
    "type": "number",
    "default": 0.2,

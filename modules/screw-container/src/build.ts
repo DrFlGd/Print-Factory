@@ -109,7 +109,7 @@ function kit(ctx: Ctx, notes: Diagnostic[]): Kit | null {
   const Rcc = maxRadius(ctx.contours(inner));
   const pitch = PITCH[p.pitch];
   const depth = depthOf(pitch);
-  const c = FIT[p.fit];
+  const c = ctx.fit(FIT[p.fit]);
   const starts = Number(p.starts) || 1;
   const lidWall = Math.max(1.2, w);
   const narrow = p.product === 'jar' && p.mouth === 'narrow';

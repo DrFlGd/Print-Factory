@@ -266,6 +266,7 @@
     },
     {
       "name": "detail",
+      "draft": "draft",
       "label": "Detail",
       "type": "enum",
       "default": "standard",

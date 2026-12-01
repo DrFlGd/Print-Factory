@@ -104,6 +104,7 @@
     },
     {
       "name": "lidPlay",
+      "clearance": true,
       "label": "Lid fit",
       "type": "number",
       "default": 0.6,

@@ -1545,6 +1545,7 @@
   },
   {
    "name": "fit_bore_clear",
+   "clearance": true,
    "label": "Bore clear",
    "type": "number",
    "group": "Print and fit",
@@ -1558,6 +1559,7 @@
   },
   {
    "name": "fit_bolt_clear",
+   "clearance": true,
    "label": "Bolt clear",
    "type": "number",
    "group": "Print and fit",
@@ -1584,6 +1586,7 @@
   },
   {
    "name": "fit_slot_clear",
+   "clearance": true,
    "label": "Slot clear",
    "type": "number",
    "group": "Print and fit",
@@ -1597,6 +1600,7 @@
   },
   {
    "name": "fit_key_clear",
+   "clearance": true,
    "label": "Key clear",
    "type": "number",
    "group": "Print and fit",
