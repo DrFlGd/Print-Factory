@@ -61,7 +61,7 @@ function uiStrings(o: unknown, out: string[], named = false): void {
   if (Array.isArray(o)) for (const x of o) uiStrings(x, out, named);
   else if (o && typeof o === 'object')
     for (const [k, v] of Object.entries(o)) {
-      if (typeof v === 'string' && (UI_KEYS.has(k) || (k === 'name' && named))) out.push(v);
+      if (typeof v === 'string' && (UI_KEYS.has(k) || (k === 'name' && named))) out.push(v.replace(/\{\w+\}/g, ' '));
       else if ((k === 'groups' || k === 'tags') && Array.isArray(v)) for (const g of v) typeof g === 'string' ? out.push(g) : uiStrings(g, out);
       else if (k !== 'values' && k !== 'default') uiStrings(v, out, false);
     }
