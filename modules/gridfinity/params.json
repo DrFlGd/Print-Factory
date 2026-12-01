@@ -1,0 +1,258 @@
+{
+  "groups": [
+    {"name": "What to make", "summary": "{product}"},
+    {"name": "Size", "summary": "{gridX} × {gridY}"},
+    {"name": "Inside", "summary": "{divX} × {divY} compartments"},
+    {"name": "Label", "summary": "{labelText}"},
+    {"name": "Base", "summary": "{holes}"},
+    {"name": "Colours"}
+  ],
+  "parameters": [
+    {
+      "name": "product",
+      "label": "What to make",
+      "type": "enum",
+      "default": "bin",
+      "widget": "cards",
+      "group": "What to make",
+      "options": [
+        {"value": "bin", "label": "Bin", "description": "Stands on the grid; stacks on other bins"},
+        {"value": "baseplate", "label": "Baseplate", "description": "The grid the bins lock into"}
+      ]
+    },
+    {
+      "name": "sizeBy",
+      "label": "Size by",
+      "type": "enum",
+      "default": "grid",
+      "group": "Size",
+      "showIf": "product == 'baseplate'",
+      "options": [
+        {"value": "grid", "label": "Number of squares"},
+        {"value": "drawer", "label": "Fill a drawer"}
+      ],
+      "description": "Fill a drawer fits as many squares as the drawer takes and fills the rest with a solid border."
+    },
+    {
+      "name": "gridX",
+      "label": "Width",
+      "type": "integer",
+      "default": 2,
+      "min": 1,
+      "max": 10,
+      "unit": "u",
+      "group": "Size",
+      "showIf": "product == 'bin' || sizeBy == 'grid'",
+      "description": "Squares across, 42 mm each."
+    },
+    {
+      "name": "gridY",
+      "label": "Depth",
+      "type": "integer",
+      "default": 1,
+      "min": 1,
+      "max": 10,
+      "unit": "u",
+      "group": "Size",
+      "showIf": "product == 'bin' || sizeBy == 'grid'",
+      "description": "Squares front to back, 42 mm each."
+    },
+    {
+      "name": "drawerWidth",
+      "label": "Drawer width",
+      "type": "number",
+      "default": 400,
+      "min": 42,
+      "max": 1000,
+      "step": 0.5,
+      "unit": "mm",
+      "widget": "number",
+      "group": "Size",
+      "showIf": "product == 'baseplate' && sizeBy == 'drawer'",
+      "description": "Inside the drawer, side to side. The plate comes out 0.5 mm smaller."
+    },
+    {
+      "name": "drawerDepth",
+      "label": "Drawer depth",
+      "type": "number",
+      "default": 300,
+      "min": 42,
+      "max": 1000,
+      "step": 0.5,
+      "unit": "mm",
+      "widget": "number",
+      "group": "Size",
+      "showIf": "product == 'baseplate' && sizeBy == 'drawer'",
+      "description": "Inside the drawer, front to back."
+    },
+    {
+      "name": "heightUnits",
+      "label": "Height",
+      "type": "integer",
+      "default": 3,
+      "min": 1,
+      "max": 20,
+      "unit": "u",
+      "group": "Size",
+      "showIf": "product == 'bin'",
+      "description": "In 7 mm steps, to the top of the walls. A 3u bin is 21 mm tall plus the stacking lip."
+    },
+    {
+      "name": "lip",
+      "label": "Stacking lip",
+      "type": "boolean",
+      "default": true,
+      "group": "Size",
+      "showIf": "product == 'bin'",
+      "description": "A rim shaped like the baseplate, so another bin stacks on top. Adds 4.4 mm."
+    },
+    {
+      "name": "splitToBed",
+      "label": "Split to fit the bed",
+      "type": "boolean",
+      "default": true,
+      "group": "Size",
+      "showIf": "product == 'baseplate'",
+      "description": "Cuts a plate larger than your printer's bed (from Settings) into pieces along the grid lines."
+    },
+    {
+      "name": "divX",
+      "label": "Compartments across",
+      "type": "integer",
+      "default": 1,
+      "min": 1,
+      "max": 10,
+      "group": "Inside",
+      "showIf": "product == 'bin'"
+    },
+    {
+      "name": "divY",
+      "label": "Compartments front to back",
+      "type": "integer",
+      "default": 1,
+      "min": 1,
+      "max": 10,
+      "group": "Inside",
+      "showIf": "product == 'bin'"
+    },
+    {
+      "name": "scoop",
+      "label": "Scoop",
+      "type": "boolean",
+      "default": false,
+      "group": "Inside",
+      "showIf": "product == 'bin'",
+      "description": "A curved floor at the front of each compartment, so small parts slide out on a fingertip."
+    },
+    {
+      "name": "labelTab",
+      "label": "Label shelf",
+      "type": "boolean",
+      "default": false,
+      "group": "Inside",
+      "showIf": "product == 'bin'",
+      "description": "A shelf along the back of each row of compartments, angled underneath so it prints without supports."
+    },
+    {
+      "name": "labelDepth",
+      "label": "Shelf depth",
+      "type": "number",
+      "default": 12,
+      "min": 6,
+      "max": 20,
+      "step": 0.5,
+      "unit": "mm",
+      "group": "Inside",
+      "advanced": true,
+      "showIf": "product == 'bin' && labelTab"
+    },
+    {
+      "name": "wall",
+      "label": "Wall thickness",
+      "type": "number",
+      "default": 1.2,
+      "min": 0.8,
+      "max": 3,
+      "step": 0.05,
+      "unit": "mm",
+      "group": "Inside",
+      "advanced": true,
+      "showIf": "product == 'bin'",
+      "description": "Outer walls and dividers. Three nozzle widths (1.2 mm) is sturdy; 0.8 mm saves filament."
+    },
+    {
+      "name": "labelText",
+      "label": "Names",
+      "type": "string",
+      "default": "",
+      "multiline": true,
+      "maxLength": 400,
+      "group": "Label",
+      "showIf": "product == 'bin' && labelTab",
+      "description": "One line per compartment, back row first, left to right."
+    },
+    {
+      "name": "labelStyle",
+      "label": "Names are",
+      "type": "enum",
+      "default": "engraved",
+      "group": "Label",
+      "showIf": "product == 'bin' && labelTab",
+      "options": [
+        {"value": "engraved", "label": "Engraved"},
+        {"value": "inlay", "label": "Inlaid in a second colour"}
+      ]
+    },
+    {
+      "name": "font",
+      "label": "Font",
+      "type": "font",
+      "default": "montserrat-700",
+      "group": "Label",
+      "showIf": "product == 'bin' && labelTab"
+    },
+    {
+      "name": "holes",
+      "label": "Holes underneath",
+      "type": "enum",
+      "default": "none",
+      "group": "Base",
+      "showIf": "product == 'bin'",
+      "options": [
+        {"value": "none", "label": "None"},
+        {"value": "magnets", "label": "Magnets"},
+        {"value": "screws", "label": "Screws"},
+        {"value": "both", "label": "Magnets and screws"}
+      ],
+      "description": "Four in each square for 6 × 2 mm disc magnets, M3 screws, or both in one stepped hole."
+    },
+    {
+      "name": "plateStyle",
+      "label": "Baseplate",
+      "type": "enum",
+      "default": "open",
+      "group": "Base",
+      "showIf": "product == 'baseplate'",
+      "options": [
+        {"value": "open", "label": "Open frame", "description": "Least filament; the drawer floor shows through"},
+        {"value": "solid", "label": "Solid floor"},
+        {"value": "magnets", "label": "Floor with magnet pockets", "description": "Holds bins with magnets in their feet"}
+      ]
+    },
+    {
+      "name": "bodyColor",
+      "label": "Body",
+      "type": "color",
+      "default": [70, 110, 160],
+      "group": "Colours"
+    },
+    {
+      "name": "textColor",
+      "label": "Names",
+      "type": "color",
+      "default": [245, 245, 240],
+      "group": "Colours",
+      "showIf": "product == 'bin' && labelTab && labelStyle == 'inlay'"
+    }
+  ]
+}
