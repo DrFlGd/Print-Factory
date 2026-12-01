@@ -16,7 +16,7 @@
     {
       "id": "print-factory",
       "name": "Print Factory",
-      "summary": "All 29 Print Factory generators in one app.",
+      "summary": "All 30 Print Factory generators in one app.",
       "process": "tool",
       "category": "collections",
       "icon": "apps/hub/public/favicon.svg",
@@ -174,6 +174,66 @@
         "modules/bauble/screenshots/1.jpg",
         "modules/bauble/screenshots/2.jpg",
         "modules/bauble/screenshots/3.jpg"
+      ]
+    },
+    {
+      "id": "pf-braille",
+      "name": "Braille Sign",
+      "version": "1.0.0",
+      "summary": "Tactile signs with raised capitals and braille dots to standard sizes, an optional pictogram, and braille-only labels for jars, switches and appliances.",
+      "process": "3d-print",
+      "exports": [
+        "3mf",
+        "stl"
+      ],
+      "distributions": [
+        {
+          "kind": "bundle",
+          "label": "Build from source",
+          "from": {
+            "type": "repo",
+            "repo": "DrFlGd/Print-Factory"
+          },
+          "entry": "index.html#/m/braille",
+          "build": {
+            "output": "dist",
+            "steps": [
+              [
+                "npm",
+                "run",
+                "build"
+              ]
+            ]
+          }
+        },
+        {
+          "kind": "bundle",
+          "label": "Install release",
+          "from": {
+            "type": "release",
+            "tag": "web-*",
+            "asset": "print-factory-web-*.zip"
+          },
+          "entry": "index.html#/m/braille"
+        }
+      ],
+      "category": "signs-text",
+      "tags": [
+        "braille",
+        "sign",
+        "tactile",
+        "accessibility",
+        "label",
+        "door sign",
+        "multicolour"
+      ],
+      "license": "MIT",
+      "icon": "modules/braille/thumbnail.png",
+      "screenshots": [
+        "modules/braille/screenshots/1.jpg",
+        "modules/braille/screenshots/2.jpg",
+        "modules/braille/screenshots/3.jpg",
+        "modules/braille/screenshots/4.jpg"
       ]
     },
     {

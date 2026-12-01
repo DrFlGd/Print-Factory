@@ -1,0 +1,8 @@
+[
+  {"id": "meeting-room", "name": "Door sign", "description": "Raised capitals and braille, left aligned", "values": {}},
+  {"id": "toilets", "name": "Accessible toilet", "description": "Pictogram above centred words", "values": {"text": "Accessible\ntoilet", "symbol": "tabler:accessible", "align": "center", "mount": "screws", "plateColor": [24, 70, 140]}},
+  {"id": "women", "name": "Women's toilet", "description": "Pictogram and one word", "values": {"text": "Women", "symbol": "tabler:woman", "align": "center", "capitalSigns": "first", "plateColor": [60, 60, 66]}},
+  {"id": "room-number", "name": "Room number", "description": "Larger letters, numbers in braille", "values": {"text": "Room 2.14", "capHeight": 20, "plateColor": [20, 20, 22], "textColor": [250, 200, 40]}},
+  {"id": "jar-label", "name": "Jar label", "description": "Braille only, with a hole to tie it on", "values": {"product": "label", "text": "Sugar", "mount": "hang", "margin": 4, "thickness": 1.6, "corner": 2, "plateColor": [235, 235, 230], "textColor": [30, 30, 30]}},
+  {"id": "switch", "name": "Switch label", "description": "A small braille strip to stick beside a switch", "values": {"product": "label", "text": "Lights", "margin": 3, "thickness": 1.4, "corner": 1.5, "plateColor": [240, 240, 236], "textColor": [240, 240, 236]}}
+]

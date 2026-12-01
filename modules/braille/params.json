@@ -1,0 +1,273 @@
+{
+  "groups": [
+    {"name": "What to make", "summary": "{product}"},
+    {"name": "Words", "summary": "{text}"},
+    {"name": "Braille", "summary": "{capitalSigns}"},
+    {"name": "Pictogram", "optional": {"param": "symbol", "add": "Add pictogram"}},
+    {"name": "Sign", "summary": "{thickness} mm thick"},
+    {"name": "Colours"}
+  ],
+  "parameters": [
+    {
+      "name": "product",
+      "label": "What to make",
+      "type": "enum",
+      "default": "sign",
+      "widget": "cards",
+      "group": "What to make",
+      "options": [
+        {"value": "sign", "label": "Sign", "description": "Raised capitals with braille underneath, for doors and walls"},
+        {"value": "label", "label": "Braille label", "description": "Braille only, for jars, switches and appliances"}
+      ]
+    },
+    {
+      "name": "text",
+      "label": "Words",
+      "type": "string",
+      "default": "Meeting room",
+      "multiline": true,
+      "maxLength": 200,
+      "group": "Words",
+      "description": "Each line becomes a line of raised letters and a line of braille."
+    },
+    {
+      "name": "upper",
+      "label": "Raised capitals",
+      "type": "boolean",
+      "default": true,
+      "group": "Words",
+      "showIf": "product == 'sign'",
+      "description": "Tactile letters read best in capitals; the braille is unaffected."
+    },
+    {
+      "name": "font",
+      "label": "Font",
+      "type": "font",
+      "default": "montserrat-700",
+      "group": "Words",
+      "showIf": "product == 'sign'",
+      "description": "Use a plain sans serif for letters read by touch."
+    },
+    {
+      "name": "capHeight",
+      "label": "Letter height",
+      "type": "number",
+      "default": 16,
+      "min": 8,
+      "max": 50,
+      "step": 1,
+      "unit": "mm",
+      "group": "Words",
+      "showIf": "product == 'sign'",
+      "description": "The height of a capital. Accessibility standards ask for 16 mm to 50 mm."
+    },
+    {
+      "name": "align",
+      "label": "Alignment",
+      "type": "enum",
+      "default": "left",
+      "widget": "segmented",
+      "group": "Words",
+      "showIf": "product == 'sign'",
+      "options": [
+        {"value": "left", "label": "Left"},
+        {"value": "center", "label": "Centre"}
+      ],
+      "description": "Left alignment puts each line of braille right under the start of its words, where fingers find it."
+    },
+    {
+      "name": "brailleFrom",
+      "label": "Braille says",
+      "type": "enum",
+      "default": "text",
+      "group": "Braille",
+      "options": [
+        {"value": "text", "label": "The same as the words"},
+        {"value": "custom", "label": "Something else"}
+      ]
+    },
+    {
+      "name": "brailleText",
+      "label": "Braille words",
+      "type": "string",
+      "default": "Meeting room",
+      "multiline": true,
+      "maxLength": 200,
+      "group": "Braille",
+      "showIf": "brailleFrom == 'custom'"
+    },
+    {
+      "name": "capitalSigns",
+      "label": "Capital signs",
+      "type": "enum",
+      "default": "none",
+      "group": "Braille",
+      "options": [
+        {"value": "none", "label": "None"},
+        {"value": "first", "label": "At the start of capitalised words"},
+        {"value": "all", "label": "Before every capital"}
+      ],
+      "description": "Signs usually leave them out. Mark the start of names, or every capital (a word in capitals takes the capital word sign)."
+    },
+    {
+      "name": "dotDiameter",
+      "label": "Dot diameter",
+      "type": "number",
+      "default": 1.5,
+      "min": 1.2,
+      "max": 2,
+      "step": 0.05,
+      "unit": "mm",
+      "group": "Braille",
+      "advanced": true,
+      "description": "1.5 mm to 1.9 mm at the base."
+    },
+    {
+      "name": "dotHeight",
+      "label": "Dot height",
+      "type": "number",
+      "default": 0.7,
+      "min": 0.4,
+      "max": 1,
+      "step": 0.05,
+      "unit": "mm",
+      "group": "Braille",
+      "advanced": true,
+      "description": "0.6 mm to 0.9 mm, domed."
+    },
+    {
+      "name": "dotSpacing",
+      "label": "Dot spacing",
+      "type": "number",
+      "default": 2.5,
+      "min": 2.2,
+      "max": 2.7,
+      "step": 0.05,
+      "unit": "mm",
+      "group": "Braille",
+      "advanced": true,
+      "description": "Centre to centre within a cell."
+    },
+    {
+      "name": "cellSpacing",
+      "label": "Cell spacing",
+      "type": "number",
+      "default": 6.2,
+      "min": 5.5,
+      "max": 7.6,
+      "step": 0.1,
+      "unit": "mm",
+      "group": "Braille",
+      "advanced": true,
+      "description": "From one cell's first dot to the next cell's first dot."
+    },
+    {
+      "name": "lineSpacing",
+      "label": "Line spacing",
+      "type": "number",
+      "default": 10,
+      "min": 9,
+      "max": 15,
+      "step": 0.1,
+      "unit": "mm",
+      "group": "Braille",
+      "advanced": true,
+      "description": "From one line's top dots to the next line's."
+    },
+    {
+      "name": "symbol",
+      "label": "Pictogram",
+      "type": "symbol",
+      "default": "",
+      "optional": true,
+      "group": "Pictogram",
+      "showIf": "product == 'sign'"
+    },
+    {
+      "name": "symbolSize",
+      "label": "Pictogram size",
+      "type": "number",
+      "default": 50,
+      "min": 20,
+      "max": 150,
+      "step": 1,
+      "unit": "mm",
+      "group": "Pictogram",
+      "showIf": "product == 'sign' && symbol != ''"
+    },
+    {
+      "name": "thickness",
+      "label": "Thickness",
+      "type": "number",
+      "default": 3,
+      "min": 1.5,
+      "max": 6,
+      "step": 0.1,
+      "unit": "mm",
+      "group": "Sign"
+    },
+    {
+      "name": "raise",
+      "label": "Letters stand up",
+      "type": "number",
+      "default": 0.8,
+      "min": 0.8,
+      "max": 2,
+      "step": 0.1,
+      "unit": "mm",
+      "group": "Sign",
+      "showIf": "product == 'sign'",
+      "description": "At least 0.8 mm, so they read by touch."
+    },
+    {
+      "name": "margin",
+      "label": "Margin",
+      "type": "number",
+      "default": 12,
+      "min": 3,
+      "max": 40,
+      "step": 0.5,
+      "unit": "mm",
+      "group": "Sign"
+    },
+    {
+      "name": "corner",
+      "label": "Corner radius",
+      "type": "number",
+      "default": 4,
+      "min": 0,
+      "max": 20,
+      "step": 0.5,
+      "unit": "mm",
+      "group": "Sign",
+      "advanced": true
+    },
+    {
+      "name": "mount",
+      "label": "Fixing",
+      "type": "enum",
+      "default": "none",
+      "group": "Sign",
+      "options": [
+        {"value": "none", "label": "None (tape or glue)"},
+        {"value": "screws", "label": "Two countersunk screw holes"},
+        {"value": "hang", "label": "A hole to hang it by"}
+      ]
+    },
+    {
+      "name": "plateColor",
+      "label": "Plate",
+      "type": "color",
+      "default": [36, 52, 84],
+      "group": "Colours"
+    },
+    {
+      "name": "textColor",
+      "label": "Letters and dots",
+      "type": "color",
+      "default": [240, 240, 236],
+      "group": "Colours",
+      "description": "Strong contrast with the plate helps people with low vision."
+    }
+  ]
+}
