@@ -7,6 +7,8 @@ import thumb3 from '../../../modules/business-card/thumbnail.png';
 import thumb4 from '../../../modules/cable-organiser/thumbnail.png';
 import thumb5 from '../../../modules/clicker/thumbnail.png';
 import thumb6 from '../../../modules/coin-chip/thumbnail.png';
+import thumb7 from '../../../modules/cookie-cutter/thumbnail.png';
+import thumb8 from '../../../modules/dice-fidget/thumbnail.png';
 import thumb9 from '../../../modules/foldbox/thumbnail.png';
 import thumb10 from '../../../modules/frame-kit/thumbnail.png';
 import thumb11 from '../../../modules/gearbox/thumbnail.png';
@@ -159,6 +161,12 @@ import preset7_6 from '../../../modules/cookie-cutter/presets/star.webp';
 import preset7_7 from '../../../modules/cookie-cutter/presets/stencil.webp';
 import preset7_8 from '../../../modules/cookie-cutter/presets/stocking-imprint.webp';
 import preset7_9 from '../../../modules/cookie-cutter/presets/two-piece-gingerbread.webp';
+import preset8_0 from '../../../modules/dice-fidget/presets/alphabet.webp';
+import preset8_1 from '../../../modules/dice-fidget/presets/blank-hex.webp';
+import preset8_2 from '../../../modules/dice-fidget/presets/d20-faces.webp';
+import preset8_3 from '../../../modules/dice-fidget/presets/d4-pyramid.webp';
+import preset8_4 from '../../../modules/dice-fidget/presets/default.webp';
+import preset8_5 from '../../../modules/dice-fidget/presets/recessed-d8.webp';
 import preset9_0 from '../../../modules/foldbox/presets/gift.webp';
 import preset9_1 from '../../../modules/foldbox/presets/mailer.webp';
 import preset9_2 from '../../../modules/foldbox/presets/set.webp';
@@ -376,6 +384,71 @@ import preset26_6 from '../../../modules/screw-container/presets/pill-stack.webp
 import preset26_7 from '../../../modules/screw-container/presets/spice.webp';
 import preset26_8 from '../../../modules/screw-container/presets/square-tub.webp';
 import preset26_9 from '../../../modules/screw-container/presets/tea-tins.webp';
+import option1_0_0 from '../../../modules/bauble/options/flatShape/bat.webp';
+import option1_0_1 from '../../../modules/bauble/options/flatShape/bell.webp';
+import option1_0_2 from '../../../modules/bauble/options/flatShape/bunny.webp';
+import option1_0_3 from '../../../modules/bauble/options/flatShape/candy-cane.webp';
+import option1_0_4 from '../../../modules/bauble/options/flatShape/egg.webp';
+import option1_0_5 from '../../../modules/bauble/options/flatShape/ghost.webp';
+import option1_0_6 from '../../../modules/bauble/options/flatShape/gingerbread.webp';
+import option1_0_7 from '../../../modules/bauble/options/flatShape/heart.webp';
+import option1_0_8 from '../../../modules/bauble/options/flatShape/jingle-bell.webp';
+import option1_0_9 from '../../../modules/bauble/options/flatShape/lantern-house.webp';
+import option1_0_10 from '../../../modules/bauble/options/flatShape/leaf.webp';
+import option1_0_11 from '../../../modules/bauble/options/flatShape/pumpkin.webp';
+import option1_0_12 from '../../../modules/bauble/options/flatShape/shamrock.webp';
+import option1_0_13 from '../../../modules/bauble/options/flatShape/snowflake.webp';
+import option1_0_14 from '../../../modules/bauble/options/flatShape/snowman.webp';
+import option1_0_15 from '../../../modules/bauble/options/flatShape/star-of-david.webp';
+import option1_0_16 from '../../../modules/bauble/options/flatShape/star.webp';
+import option1_0_17 from '../../../modules/bauble/options/flatShape/stocking.webp';
+import option1_0_18 from '../../../modules/bauble/options/flatShape/tree.webp';
+import option1_1_0 from '../../../modules/bauble/options/japanesePattern/asanoha.webp';
+import option1_1_1 from '../../../modules/bauble/options/japanesePattern/kagome.webp';
+import option1_1_2 from '../../../modules/bauble/options/japanesePattern/kikko.webp';
+import option1_1_3 from '../../../modules/bauble/options/japanesePattern/sakura.webp';
+import option1_1_4 from '../../../modules/bauble/options/japanesePattern/seigaiha.webp';
+import option1_1_5 from '../../../modules/bauble/options/japanesePattern/shippo.webp';
+import option1_1_6 from '../../../modules/bauble/options/japanesePattern/tachiwaki.webp';
+import option1_1_7 from '../../../modules/bauble/options/japanesePattern/uroko.webp';
+import option1_1_8 from '../../../modules/bauble/options/japanesePattern/yagasuri.webp';
+import option1_2_0 from '../../../modules/bauble/options/shape/bell.webp';
+import option1_2_1 from '../../../modules/bauble/options/shape/custom.webp';
+import option1_2_2 from '../../../modules/bauble/options/shape/egg.webp';
+import option1_2_3 from '../../../modules/bauble/options/shape/halves.webp';
+import option1_2_4 from '../../../modules/bauble/options/shape/icicle.webp';
+import option1_2_5 from '../../../modules/bauble/options/shape/jingle-bell.webp';
+import option1_2_6 from '../../../modules/bauble/options/shape/lantern.webp';
+import option1_2_7 from '../../../modules/bauble/options/shape/onion.webp';
+import option1_2_8 from '../../../modules/bauble/options/shape/sphere.webp';
+import option1_2_9 from '../../../modules/bauble/options/shape/spinning-top.webp';
+import option1_2_10 from '../../../modules/bauble/options/shape/teardrop.webp';
+import option1_2_11 from '../../../modules/bauble/options/shape/tree.webp';
+import option1_3_0 from '../../../modules/bauble/options/theme/art-deco.webp';
+import option1_3_1 from '../../../modules/bauble/options/theme/autumn.webp';
+import option1_3_2 from '../../../modules/bauble/options/theme/easter.webp';
+import option1_3_3 from '../../../modules/bauble/options/theme/geometric.webp';
+import option1_3_4 from '../../../modules/bauble/options/theme/gothic.webp';
+import option1_3_5 from '../../../modules/bauble/options/theme/halloween.webp';
+import option1_3_6 from '../../../modules/bauble/options/theme/hanukkah.webp';
+import option1_3_7 from '../../../modules/bauble/options/theme/japanese.webp';
+import option1_3_8 from '../../../modules/bauble/options/theme/new-year.webp';
+import option1_3_9 from '../../../modules/bauble/options/theme/oriental.webp';
+import option1_3_10 from '../../../modules/bauble/options/theme/plain.webp';
+import option1_3_11 from '../../../modules/bauble/options/theme/scandinavian.webp';
+import option1_3_12 from '../../../modules/bauble/options/theme/st-patricks.webp';
+import option1_3_13 from '../../../modules/bauble/options/theme/traditional.webp';
+import option1_3_14 from '../../../modules/bauble/options/theme/valentine.webp';
+import option1_4_0 from '../../../modules/bauble/options/topper/beaded-finial.webp';
+import option1_4_1 from '../../../modules/bauble/options/topper/classic-finial.webp';
+import option1_4_2 from '../../../modules/bauble/options/topper/double-ball-finial.webp';
+import option1_4_3 from '../../../modules/bauble/options/topper/north-star.webp';
+import option1_4_4 from '../../../modules/bauble/options/topper/onion-finial.webp';
+import option1_4_5 from '../../../modules/bauble/options/topper/palace-finial.webp';
+import option1_4_6 from '../../../modules/bauble/options/topper/radiant-star.webp';
+import option1_4_7 from '../../../modules/bauble/options/topper/retro-finial.webp';
+import option1_4_8 from '../../../modules/bauble/options/topper/snowflake.webp';
+import option1_4_9 from '../../../modules/bauble/options/topper/star.webp';
 
 export const modules: ModuleEntry[] = [
   {
@@ -384,10 +457,11 @@ export const modules: ModuleEntry[] = [
     thumbnail: thumb0,
   },
   {
-    manifest: {"id":"bauble","name":"Bauble Maker","summary":"Christmas and holiday ornaments: print-in-place baubles with screw-on caps, editable node profiles and wrapped SVG/raster artwork; lace or relief patterns, flat ornaments, flat star tree toppers and turned upright finials with tree-tip sockets.","version":"1.0.0","engine":"manifold","process":"3d-print","category":"gifts","tags":["christmas","bauble","ornament","vase mode","tree topper","halloween","easter","name","multicolour"],"exports":["3mf","stl","zip"],"license":"MIT","credits":"Feature set after DSCMaker's bauble maker (dscmaker.shop); written from scratch.","gallery":{"categories":[{"id":"bauble","label":"Baubles"},{"id":"flat","label":"Flat ornaments"},{"id":"topper","label":"Tree toppers"}]}},
+    manifest: {"id":"bauble","name":"Bauble Maker","summary":"Christmas and holiday ornaments: print-in-place baubles with screw-on caps, editable node profiles and wrapped SVG/raster artwork; lace or relief patterns, flat ornaments, flat star tree toppers and turned upright finials with tree-tip sockets.","version":"1.0.0","optionPictures":[{"param":"shape"},{"param":"flatShape","with":{"product":"flat"},"view":"top"},{"param":"topper","with":{"product":"topper"}},{"param":"theme"},{"param":"japanesePattern","with":{"theme":"japanese"}}],"engine":"manifold","process":"3d-print","category":"gifts","tags":["christmas","bauble","ornament","vase mode","tree topper","halloween","easter","name","multicolour"],"exports":["3mf","stl","zip"],"license":"MIT","credits":"Feature set after DSCMaker's bauble maker (dscmaker.shop); written from scratch.","gallery":{"categories":[{"id":"bauble","label":"Baubles"},{"id":"flat","label":"Flat ornaments"},{"id":"topper","label":"Tree toppers"}]}},
     load: () => import('../../../modules/bauble/src/index'),
     thumbnail: thumb1,
     presetThumbnails: { "asanoha": preset1_0, "deco-onion": preset1_1, "easter-egg": preset1_2, "flat-ghost": preset1_3, "flat-gingerbread": preset1_4, "flat-shamrock": preset1_5, "flat-snowflake": preset1_6, "flat-stocking": preset1_7, "gothic-bell": preset1_8, "halves-asanoha": preset1_9, "lace-kagome": preset1_10, "lace-snowflakes": preset1_11, "lit-onion": preset1_12, "nordic-lantern": preset1_13, "pumpkins": preset1_14, "seigaiha-egg": preset1_15, "snowflakes": preset1_16, "topper-north": preset1_17, "topper-snowflake": preset1_18, "topper-star": preset1_19, "tree-logo": preset1_20 },
+    optionThumbnails: { "flatShape": { "bat": option1_0_0, "bell": option1_0_1, "bunny": option1_0_2, "candy-cane": option1_0_3, "egg": option1_0_4, "ghost": option1_0_5, "gingerbread": option1_0_6, "heart": option1_0_7, "jingle-bell": option1_0_8, "lantern-house": option1_0_9, "leaf": option1_0_10, "pumpkin": option1_0_11, "shamrock": option1_0_12, "snowflake": option1_0_13, "snowman": option1_0_14, "star-of-david": option1_0_15, "star": option1_0_16, "stocking": option1_0_17, "tree": option1_0_18 }, "japanesePattern": { "asanoha": option1_1_0, "kagome": option1_1_1, "kikko": option1_1_2, "sakura": option1_1_3, "seigaiha": option1_1_4, "shippo": option1_1_5, "tachiwaki": option1_1_6, "uroko": option1_1_7, "yagasuri": option1_1_8 }, "shape": { "bell": option1_2_0, "custom": option1_2_1, "egg": option1_2_2, "halves": option1_2_3, "icicle": option1_2_4, "jingle-bell": option1_2_5, "lantern": option1_2_6, "onion": option1_2_7, "sphere": option1_2_8, "spinning-top": option1_2_9, "teardrop": option1_2_10, "tree": option1_2_11 }, "theme": { "art-deco": option1_3_0, "autumn": option1_3_1, "easter": option1_3_2, "geometric": option1_3_3, "gothic": option1_3_4, "halloween": option1_3_5, "hanukkah": option1_3_6, "japanese": option1_3_7, "new-year": option1_3_8, "oriental": option1_3_9, "plain": option1_3_10, "scandinavian": option1_3_11, "st-patricks": option1_3_12, "traditional": option1_3_13, "valentine": option1_3_14 }, "topper": { "beaded-finial": option1_4_0, "classic-finial": option1_4_1, "double-ball-finial": option1_4_2, "north-star": option1_4_3, "onion-finial": option1_4_4, "palace-finial": option1_4_5, "radiant-star": option1_4_6, "retro-finial": option1_4_7, "snowflake": option1_4_8, "star": option1_4_9 } },
   },
   {
     manifest: {"id":"bubble-pop","name":"Bubble Pop Fidget","summary":"A snap-through pop fidget in any shape or picture outline, with as many pop buttons as fit, printed in one go with the buttons in place.","version":"1.0.0","engine":"manifold","process":"3d-print","category":"puzzles-games","tags":["fidget","pop","toy","picture","print-in-place"],"exports":["3mf","stl","obj","zip"],"supersedes":["bubble-pop"],"credits":"Feature set after the Vostok Labs Bubble Pop Fidget Generator; the pop mechanism and shapes are modelled for Print Factory.","license":"MIT"},
@@ -422,11 +496,14 @@ export const modules: ModuleEntry[] = [
   {
     manifest: {"id":"cookie-cutter","name":"Cookie Cutter Studio","summary":"104 ready shapes, text, SVG or photo cookie cutters with imprint stamps; decorating stencils, texture rollers, mirrored and grid sets, alphabet exports and 1:1 PDF outlines.","version":"1.0.0","engine":"manifold","process":"3d-print","category":"gifts","tags":["cookie cutter","baking","christmas","imprint","stamp","stencil","roller","alphabet","SVG","picture"],"exports":["3mf","stl","obj","svg","dxf","zip"],"license":"MIT","credits":"Shapes, cutter geometry and the 1:1 template were drawn for Print Factory."},
     load: () => import('../../../modules/cookie-cutter/src/index'),
+    thumbnail: thumb7,
     presetThumbnails: { "bell-two-piece": preset7_0, "christmas": preset7_1, "gingerbread": preset7_2, "grid": preset7_3, "pair": preset7_4, "roller": preset7_5, "star": preset7_6, "stencil": preset7_7, "stocking-imprint": preset7_8, "two-piece-gingerbread": preset7_9 },
   },
   {
     manifest: {"id":"dice-fidget","name":"Dice Fidget","summary":"Build a polyhedral fidget with a mechanical switch on every face and individually engraved press-on panels.","version":"1.0.0","engine":"manifold","process":"3d-print","category":"puzzles-games","tags":["dice","fidget","keyboard","mx"],"exports":["3mf","stl","zip"],"license":"MIT"},
     load: () => import('../../../modules/dice-fidget/src/index'),
+    thumbnail: thumb8,
+    presetThumbnails: { "alphabet": preset8_0, "blank-hex": preset8_1, "d20-faces": preset8_2, "d4-pyramid": preset8_3, "default": preset8_4, "recessed-d8": preset8_5 },
   },
   {
     manifest: {"id":"foldbox","name":"Fold-Up Box","summary":"Glue-free box nets printed flat as a thin sheet with grooved fold lines: mailers, trays and tray-and-lid sets, with a logo, window and hand holes.","version":"1.0.0","engine":"manifold","process":"3d-print","category":"boxes","tags":["box","fold","mailer","tray","packaging","gift box"],"exports":["3mf","stl","obj","zip"],"supersedes":["foldbox"],"credits":"Feature set after the Vostok Labs Fold-Up Box Generator; nets and geometry written for Print Factory from the standard glue-free carton structures.","license":"MIT","thumbnail":{"zoom":2}},

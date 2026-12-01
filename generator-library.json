@@ -553,7 +553,13 @@
         "SVG",
         "picture"
       ],
-      "license": "MIT"
+      "license": "MIT",
+      "icon": "modules/cookie-cutter/thumbnail.png",
+      "screenshots": [
+        "modules/cookie-cutter/screenshots/1.jpg",
+        "modules/cookie-cutter/screenshots/2.jpg",
+        "modules/cookie-cutter/screenshots/3.jpg"
+      ]
     },
     {
       "id": "pf-dice-fidget",
@@ -603,7 +609,13 @@
         "keyboard",
         "mx"
       ],
-      "license": "MIT"
+      "license": "MIT",
+      "icon": "modules/dice-fidget/thumbnail.png",
+      "screenshots": [
+        "modules/dice-fidget/screenshots/1.jpg",
+        "modules/dice-fidget/screenshots/2.jpg",
+        "modules/dice-fidget/screenshots/3.jpg"
+      ]
     },
     {
       "id": "pf-foldbox",
