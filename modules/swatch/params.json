@@ -1,0 +1,192 @@
+{
+  "groups": [
+    {"name": "What to make", "summary": "{product}"},
+    {"name": "Words", "summary": "{title}"},
+    {"name": "Card", "summary": "{width} × {height} mm"},
+    {"name": "Layer steps", "summary": "{steps} steps"},
+    {"name": "Fit test", "summary": "{fitCount} holes"},
+    {"name": "Colours"}
+  ],
+  "parameters": [
+    {
+      "name": "product",
+      "label": "What to make",
+      "type": "enum",
+      "default": "swatch",
+      "widget": "cards",
+      "group": "What to make",
+      "options": [
+        {"value": "swatch", "label": "Swatch card", "description": "One per spool: its colour, name and how it lets light through"},
+        {"value": "fit", "label": "Fit-test card", "description": "Finds the fit offset for Settings"}
+      ]
+    },
+    {
+      "name": "title",
+      "label": "Colour name",
+      "type": "string",
+      "default": "Signal red",
+      "maxLength": 40,
+      "group": "Words",
+      "showIf": "product == 'swatch'"
+    },
+    {
+      "name": "details",
+      "label": "Details",
+      "type": "string",
+      "default": "PLA · Generic\n210 °C · bed 60 °C",
+      "multiline": true,
+      "maxLength": 200,
+      "group": "Words",
+      "showIf": "product == 'swatch'",
+      "description": "Up to three lines under the name: material, brand, temperatures, the date you opened it."
+    },
+    {
+      "name": "font",
+      "label": "Font",
+      "type": "font",
+      "default": "montserrat-700",
+      "group": "Words"
+    },
+    {
+      "name": "textStyle",
+      "label": "Words are",
+      "type": "enum",
+      "default": "engraved",
+      "group": "Words",
+      "showIf": "product == 'swatch'",
+      "options": [
+        {"value": "engraved", "label": "Engraved"},
+        {"value": "raised", "label": "Raised"}
+      ]
+    },
+    {
+      "name": "width",
+      "label": "Width",
+      "type": "number",
+      "default": 80,
+      "min": 50,
+      "max": 120,
+      "step": 1,
+      "unit": "mm",
+      "group": "Card",
+      "showIf": "product == 'swatch'"
+    },
+    {
+      "name": "height",
+      "label": "Height",
+      "type": "number",
+      "default": 40,
+      "min": 30,
+      "max": 80,
+      "step": 1,
+      "unit": "mm",
+      "group": "Card",
+      "showIf": "product == 'swatch'"
+    },
+    {
+      "name": "thickness",
+      "label": "Thickness",
+      "type": "number",
+      "default": 3,
+      "min": 2,
+      "max": 5,
+      "step": 0.2,
+      "unit": "mm",
+      "group": "Card"
+    },
+    {
+      "name": "corner",
+      "label": "Corner radius",
+      "type": "number",
+      "default": 4,
+      "min": 0,
+      "max": 10,
+      "step": 0.5,
+      "unit": "mm",
+      "group": "Card",
+      "advanced": true
+    },
+    {
+      "name": "hole",
+      "label": "Ring hole",
+      "type": "boolean",
+      "default": true,
+      "group": "Card",
+      "description": "A 5 mm hole in the top corner, to keep a set of cards on a ring."
+    },
+    {
+      "name": "steps",
+      "label": "Steps",
+      "type": "integer",
+      "default": 6,
+      "min": 0,
+      "max": 10,
+      "group": "Layer steps",
+      "showIf": "product == 'swatch'",
+      "description": "Thin windows along the bottom edge, one layer thicker each, to show how much light the colour lets through. 0 leaves them off."
+    },
+    {
+      "name": "stepHeight",
+      "label": "Each step adds",
+      "type": "number",
+      "default": 0.2,
+      "min": 0.08,
+      "max": 0.5,
+      "step": 0.02,
+      "unit": "mm",
+      "group": "Layer steps",
+      "showIf": "product == 'swatch' && steps > 0",
+      "description": "Set it to your layer height so each step is one layer."
+    },
+    {
+      "name": "fitStart",
+      "label": "First offset",
+      "type": "number",
+      "default": -0.1,
+      "min": -0.3,
+      "max": 0.3,
+      "step": 0.05,
+      "unit": "mm",
+      "group": "Fit test",
+      "showIf": "product == 'fit'"
+    },
+    {
+      "name": "fitStep",
+      "label": "Offset step",
+      "type": "number",
+      "default": 0.1,
+      "min": 0.05,
+      "max": 0.2,
+      "step": 0.05,
+      "unit": "mm",
+      "group": "Fit test",
+      "showIf": "product == 'fit'"
+    },
+    {
+      "name": "fitCount",
+      "label": "Holes",
+      "type": "integer",
+      "default": 5,
+      "min": 3,
+      "max": 8,
+      "group": "Fit test",
+      "showIf": "product == 'fit'"
+    },
+    {
+      "name": "bodyColor",
+      "label": "Card",
+      "type": "color",
+      "default": [200, 40, 40],
+      "group": "Colours"
+    },
+    {
+      "name": "textColor",
+      "label": "Words",
+      "type": "color",
+      "default": [250, 250, 250],
+      "group": "Colours",
+      "showIf": "product == 'swatch' && textStyle == 'raised'",
+      "description": "A second colour shows on a multi-colour printer; otherwise the words print in the card's colour."
+    }
+  ]
+}

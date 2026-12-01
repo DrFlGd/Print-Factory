@@ -1,0 +1,32 @@
+[
+  {
+    "id": "pla-red",
+    "name": "PLA swatch",
+    "description": "Name, material and temperatures, with six layer windows",
+    "values": {}
+  },
+  {
+    "id": "petg",
+    "name": "PETG swatch",
+    "description": "Raised words in a second colour",
+    "values": {"title": "Ocean blue", "details": "PETG · Generic\n240 °C · bed 80 °C", "textStyle": "raised", "bodyColor": [40, 110, 190], "textColor": [245, 245, 245]}
+  },
+  {
+    "id": "silk",
+    "name": "Small card",
+    "description": "A 60 × 35 mm card for a swatch box",
+    "values": {"title": "Silk gold", "details": "PLA silk\nOpened March 2026", "width": 60, "height": 35, "steps": 5, "bodyColor": [212, 170, 60]}
+  },
+  {
+    "id": "fit-test",
+    "name": "Fit-test card",
+    "description": "Five holes from −0.1 to +0.3 mm and a peg",
+    "values": {"product": "fit", "bodyColor": [235, 235, 230]}
+  },
+  {
+    "id": "fit-fine",
+    "name": "Fine fit test",
+    "description": "Eight holes in 0.05 mm steps, from −0.15 to +0.2 mm",
+    "values": {"product": "fit", "fitStart": -0.15, "fitStep": 0.05, "fitCount": 8, "bodyColor": [235, 235, 230]}
+  }
+]

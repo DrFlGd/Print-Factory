@@ -1,0 +1,15 @@
+{
+  "id": "swatch",
+  "name": "Filament Swatch",
+  "summary": "Swatch cards for every spool, with the name, temperatures and a staircase of layer thicknesses to show how it lets light through, and a fit-test card that tells you the fit offset for Settings.",
+  "version": "1.0.0",
+  "added": "0.9.0",
+  "engine": "manifold",
+  "process": "3d-print",
+  "category": "mechanical",
+  "tags": ["filament", "swatch", "colour", "sample", "calibration", "fit test", "tolerance", "workshop"],
+  "exports": ["3mf", "stl", "zip"],
+  "license": "MIT",
+  "thumbnail": { "preset": "pla-red", "zoom": 1.2 },
+  "screenshots": ["pla-red", "petg", "fit-test"]
+}
