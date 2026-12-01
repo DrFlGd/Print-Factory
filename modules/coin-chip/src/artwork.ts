@@ -51,7 +51,7 @@ function photoRegions(ctx: Ctx, image: PreparedArt, color: RGB, native: boolean)
   return image.regions.map((reg, i) => ({
     section: ctx.cs(reg.contours, 'EvenOdd'),
     color: native ? reg.color : color,
-    name: 'photo color ' + (i + 1),
+    name: 'photo colour ' + (i + 1),
   }));
 }
 function svgRegions(ctx: Ctx, markup: string, color: RGB): InkRegion[] {

@@ -439,7 +439,7 @@ function button(ctx: Ctx, notes: Diagnostic[], m: Manifold, H: number): ModelBui
   // its top seen from above at the centre and round two rings.
   const column = m.intersect(ctx.extrude(B, H + 2, -1));
   if (column.isEmpty()) {
-    notes.push({ level: 'error', message: 'The button is off the model: set its position to 0, 0 to place it automatically.' });
+    notes.push({ level: 'error', message: 'The button is off the model: set its position to 0, 0 to place it automatically.', param: ['buttonX', 'buttonY'] });
     return failed('button');
   }
   const topAt = (px: number, py: number): number | null => {

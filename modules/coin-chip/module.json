@@ -1,7 +1,7 @@
 {
   "id": "coin-chip",
   "name": "Coins & Poker Chips",
-  "summary": "Poker chips, challenge coins, decision coins and tokens: 51 templates, curved rim text, raised rims, reeded or notched edges, textures and multicolor 3MF.",
+  "summary": "Poker chips, challenge coins, decision coins and tokens: 51 templates, curved rim text, raised rims, reeded or notched edges, textures and multicolour 3MF.",
   "version": "2.1.0",
   "engine": "manifold",
   "process": "3d-print",
@@ -11,7 +11,7 @@
     "coins",
     "challenge coins",
     "heads tails",
-    "multicolor",
+    "multicolour",
     "two sided",
     "text",
     "image",

@@ -269,7 +269,8 @@
           "label": "Channel"
         }
       ],
-      "description": "The shape of the face in cross-section. The Profile panel draws it with the picture, glass and back in place."
+      "description": "The shape of the face in cross-section. The Profile panel draws it with the picture, glass and back in place.",
+      "hidden": true
     },
     {
       "name": "width",
@@ -408,7 +409,8 @@
           "label": "Brushed"
         }
       ],
-      "description": "Pressed into the face. Grain-like textures run along each piece and turn at the corners; stone, hammered, sand and ripples run on round the corners."
+      "description": "Pressed into the face. Grain-like textures run along each piece and turn at the corners; stone, hammered, sand and ripples run on round the corners.",
+      "hidden": true
     },
     {
       "name": "textureDepth",

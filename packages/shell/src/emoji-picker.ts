@@ -45,7 +45,7 @@ export function openEmojiPicker(initial: EmojiStyle = lastStyle): Promise<Picked
 
     const styles = h('div', { class: 'pf-segmented pf-emoji-styles', role: 'radiogroup', 'aria-label': 'Emoji style' });
     const styleButtons = (['color', '3d'] as const).map((s) => {
-      const b = h('button', { type: 'button', class: 'pf-seg', role: 'radio', dataset: { style: s } }, s === 'color' ? '2D color' : '3D render');
+      const b = h('button', { type: 'button', class: 'pf-seg', role: 'radio', dataset: { style: s } }, s === 'color' ? '2D colour' : '3D render');
       b.addEventListener('click', () => {
         style = s;
         void reload();
@@ -69,7 +69,7 @@ export function openEmojiPicker(initial: EmojiStyle = lastStyle): Promise<Picked
     const cats = h('select', { class: 'pf-select', 'aria-label': 'Category' });
     const grid = h('div', { class: 'pf-symbol-grid pf-emoji-grid' });
     const note = h('p', { class: 'pf-muted', style: 'margin:0;font-size:12px' },
-      '2D color emoji print best: Prepare Image turns each into a few filament colors. 3D renders are shaded, so they suit lithophanes, engraving and one- or two-color prints.');
+      '2D colour emoji print best: Prepare Image turns each into a few filament colours. 3D renders are shaded, so they suit lithophanes, engraving and one- or two-colour prints.');
     d.body.append(h('div', { class: 'pf-font-toolbar' }, styles, search, cats, tones), note, grid);
 
     let all: EmojiInfo[] = [];

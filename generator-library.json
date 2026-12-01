@@ -420,7 +420,7 @@
       "id": "pf-coin-chip",
       "name": "Coins & Poker Chips",
       "version": "2.1.0",
-      "summary": "Poker chips, challenge coins, decision coins and tokens: 51 templates, curved rim text, raised rims, reeded or notched edges, textures and multicolor 3MF.",
+      "summary": "Poker chips, challenge coins, decision coins and tokens: 51 templates, curved rim text, raised rims, reeded or notched edges, textures and multicolour 3MF.",
       "process": "3d-print",
       "exports": [
         "3mf",
@@ -466,7 +466,7 @@
         "coins",
         "challenge coins",
         "heads tails",
-        "multicolor",
+        "multicolour",
         "two sided",
         "text",
         "image",
@@ -1080,7 +1080,7 @@
       "tags": [
         "label",
         "gridfinity",
-        "organizer",
+        "organiser",
         "screws",
         "multicolour"
       ],

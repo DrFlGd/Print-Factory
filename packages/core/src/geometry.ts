@@ -75,6 +75,11 @@ export type DiagnosticLevel = 'info' | 'warning' | 'error';
 export interface Diagnostic {
   level: DiagnosticLevel;
   message: string;
+  /**
+   * The setting(s) the message is about. The form marks those fields, and clicking the
+   * message scrolls to the first one.
+   */
+  param?: string | string[];
 }
 
 /** What one build returns. */

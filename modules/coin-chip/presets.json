@@ -10,7 +10,7 @@
   {
     "id": "classic-six",
     "name": "Classic 6 Stripe",
-    "description": "Blue and ivory six-spot casino chip, broken inner white dash ring, open custom center.",
+    "description": "Blue and ivory six-spot casino chip, broken inner white dash ring, open custom centre.",
     "values": {
       "style": "poker",
       "diameter": 40,
@@ -168,7 +168,7 @@
   {
     "id": "apache-spot",
     "name": "Apache Spot",
-    "description": "Multi-row staggered side mosaics, bright two-color barrel patches and alternating face accents.",
+    "description": "Multi-row staggered side mosaics, bright two-colour barrel patches and alternating face accents.",
     "values": {
       "bodyColor": [39, 70, 143],
       "faceBandStyle": "solid",
@@ -397,7 +397,7 @@
   {
     "id": "tournament-hex",
     "name": "Dealer button \u00b7 hexagon",
-    "description": "A hexagonal dealer marker with a center star and a spot at each corner.",
+    "description": "A hexagonal dealer marker with a centre star and a spot at each corner.",
     "values": {
       "shape": "polygon",
       "sides": 6,
@@ -1034,7 +1034,7 @@
   {
     "id": "transit-token",
     "name": "Transit token",
-    "description": "Bronze fare token with a round center hole and lettering round the rim.",
+    "description": "Bronze fare token with a round centre hole and lettering round the rim.",
     "values": {
       "style": "token",
       "border": "single",
@@ -1230,7 +1230,7 @@
   {
     "id": "bimetal-coin",
     "name": "Bimetal 2 coin",
-    "description": "Two-tone coin printed in two filaments right through: brass ring, silver center, reeded edge.",
+    "description": "Two-tone coin printed in two filaments right through: brass ring, silver centre, reeded edge.",
     "values": {
       "style": "token",
       "border": "none",

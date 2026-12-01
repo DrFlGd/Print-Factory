@@ -275,7 +275,7 @@ export async function build(ctx: Ctx): Promise<BuildResult> {
   const pack = packRects(items, SW, SH, gap, gap);
   for (const id of pack.unplaced) {
     const it = items[Number(id)]!;
-    notes.push({ level: 'error', message: `The ${it.label.toLowerCase()} (${it.w.toFixed(0)} × ${it.h.toFixed(0)} mm) is larger than the sheet. Choose a bigger sheet or a smaller box.` });
+    notes.push({ level: 'error', message: `The ${it.label.toLowerCase()} (${it.w.toFixed(0)} × ${it.h.toFixed(0)} mm) is larger than the sheet. Choose a bigger sheet or a smaller box.`, param: ['sheet', 'length', 'width', 'height'] });
   }
   const SHEET_GAP = 20;
   const sheets: DrawingSheet[] = Array.from({ length: pack.sheets }, (_, k) => ({ name: `Sheet ${k + 1}`, x: k * (SW + SHEET_GAP), y: 0, width: SW, height: SH }));

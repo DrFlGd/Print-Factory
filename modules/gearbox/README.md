@@ -3,7 +3,7 @@
 A modular, 3D printed gear board: interlocking tiles with a grid of bolt sockets, spur
 gears riding on ball bearings, and add-ons from hand cranks to a Geneva drive. This is
 Jerred's GearBox (DrFlGd/GearBox) on Print Factory's OpenSCAD engine: the same OpenSCAD
-library, part table and kit catalog, rendered in the browser.
+library, part table and kit catalogue, rendered in the browser.
 
 ## Make
 
@@ -49,7 +49,7 @@ once.
 
 ## Credits and licences
 
-- The GearBox OpenSCAD library (`scad/`), part table and kit catalog (`catalog/`) are
+- The GearBox OpenSCAD library (`scad/`), part table and kit catalogue (`catalog/`) are
   Jerred's, ported directly, MIT.
 - `lib/BOSL2/` holds the 34 files of BOSL2 that GearBox uses (gears, threading, shapes),
   BSD-2-Clause, licence beside them.
