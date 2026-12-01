@@ -27,5 +27,30 @@
     "laser-studio"
   ],
   "credits": "Feature set after the Vostok Labs Laser Studio; every design written for Print Factory. QR codes by qrcode-generator (Kazuhiko Arase, MIT).",
-  "license": "MIT"
+  "license": "MIT",
+  "gallery": {
+    "view": "top",
+    "categories": [
+      {
+        "id": "tags",
+        "label": "Keychains & tags"
+      },
+      {
+        "id": "cards",
+        "label": "Cards & signs"
+      },
+      {
+        "id": "holders",
+        "label": "Stands & holders"
+      },
+      {
+        "id": "decor",
+        "label": "Ornaments & décor"
+      },
+      {
+        "id": "games",
+        "label": "Puzzles & games"
+      }
+    ]
+  }
 }

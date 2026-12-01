@@ -3,12 +3,14 @@
   "id": "asanoha",
   "name": "Asanoha sphere",
   "description": "Japanese hemp-leaf relief, vase mode",
+  "category": "bauble",
   "values": {}
  },
  {
   "id": "snowflakes",
   "name": "Snowflakes and a name",
   "description": "Traditional snowflakes, a name on the front",
+  "category": "bauble",
   "values": {
    "theme": "traditional",
    "traditionalPattern": "snowflakes",
@@ -25,6 +27,7 @@
   "id": "seigaiha-egg",
   "name": "Seigaiha egg",
   "description": "Waves on an egg, in blue",
+  "category": "bauble",
   "values": {
    "shape": "egg",
    "japanesePattern": "seigaiha",
@@ -45,6 +48,7 @@
   "id": "lace-kagome",
   "name": "Lace basket weave",
   "description": "Openwork kagome, printed normally",
+  "category": "bauble",
   "values": {
    "mode": "lace",
    "japanesePattern": "kagome",
@@ -61,6 +65,7 @@
   "id": "halves-asanoha",
   "name": "Round in two halves",
   "description": "A true sphere, asanoha relief all over, joined by a ring",
+  "category": "bauble",
   "values": {
    "shape": "halves",
    "repeats": 14,
@@ -80,6 +85,7 @@
   "id": "lace-snowflakes",
   "name": "Lace snowflakes",
   "description": "Snowflakes cut out of an openwork wall",
+  "category": "bauble",
   "values": {
    "mode": "lace",
    "theme": "traditional",
@@ -101,6 +107,7 @@
   "id": "lit-onion",
   "name": "Lit lace onion",
   "description": "Asanoha openwork, a light hole through the cap",
+  "category": "bauble",
   "values": {
    "shape": "onion",
    "mode": "lace",
@@ -122,6 +129,7 @@
   "id": "deco-onion",
   "name": "Art Deco onion",
   "description": "Fans on an onion dome, gold",
+  "category": "bauble",
   "values": {
    "shape": "onion",
    "theme": "art-deco",
@@ -144,6 +152,7 @@
   "id": "nordic-lantern",
   "name": "Nordic lantern",
   "description": "Scandinavian stars on a lantern",
+  "category": "bauble",
   "values": {
    "shape": "lantern",
    "theme": "scandinavian",
@@ -165,6 +174,7 @@
   "id": "gothic-bell",
   "name": "Gothic bell",
   "description": "Arches round a bell",
+  "category": "bauble",
   "values": {
    "shape": "bell",
    "theme": "gothic",
@@ -181,6 +191,7 @@
   "id": "pumpkins",
   "name": "Halloween pumpkins",
   "description": "Pumpkins on an orange sphere, black cap",
+  "category": "bauble",
   "values": {
    "theme": "halloween",
    "halloweenPattern": "pumpkins",
@@ -201,6 +212,7 @@
   "id": "easter-egg",
   "name": "Easter egg",
   "description": "Daisies on a pastel egg",
+  "category": "bauble",
   "values": {
    "shape": "egg",
    "theme": "easter",
@@ -223,6 +235,7 @@
   "id": "tree-logo",
   "name": "Name and tree",
   "description": "Plain sphere with a tree and a name",
+  "category": "bauble",
   "values": {
    "theme": "plain",
    "text": "Emma",
@@ -240,6 +253,7 @@
   "id": "flat-gingerbread",
   "name": "Gingerbread",
   "description": "Flat gingerbread man with white icing",
+  "category": "flat",
   "values": {
    "product": "flat",
    "flatShape": "gingerbread",
@@ -254,6 +268,7 @@
   "id": "flat-stocking",
   "name": "Stocking with a name",
   "description": "Red stocking, white cuff and name",
+  "category": "flat",
   "values": {
    "product": "flat",
    "flatShape": "stocking",
@@ -270,6 +285,7 @@
   "id": "flat-snowflake",
   "name": "Snowflake",
   "description": "One colour, white",
+  "category": "flat",
   "values": {
    "product": "flat",
    "flatShape": "snowflake",
@@ -286,6 +302,7 @@
   "id": "flat-ghost",
   "name": "Ghost",
   "description": "Halloween ghost, black face",
+  "category": "flat",
   "values": {
    "product": "flat",
    "flatShape": "ghost",
@@ -305,6 +322,7 @@
   "id": "flat-shamrock",
   "name": "Shamrock",
   "description": "St Patrick's shamrock",
+  "category": "flat",
   "values": {
    "product": "flat",
    "flatShape": "shamrock",
@@ -324,6 +342,7 @@
   "id": "topper-star",
   "name": "Star topper",
   "description": "Gold five-point star on its socket",
+  "category": "topper",
   "values": {
    "product": "topper",
    "ornamentColor": [
@@ -342,6 +361,7 @@
   "id": "topper-north",
   "name": "North star topper",
   "description": "Four long points, silver",
+  "category": "topper",
   "values": {
    "product": "topper",
    "topper": "north-star",
@@ -361,6 +381,7 @@
   "id": "topper-snowflake",
   "name": "Snowflake topper",
   "description": "White snowflake, one colour",
+  "category": "topper",
   "values": {
    "product": "topper",
    "topper": "snowflake",

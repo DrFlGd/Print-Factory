@@ -12,7 +12,8 @@
  * modules without leaks.
  */
 import type { BuildResult, Diagnostic, ExportFormat, Host, InputValue, ModuleDefinition, ModuleUI, ParamValue, ParamValues, Preset } from '@pf/core';
-import { applyPreset, boundsSize, coerceValue, coerceValues, defaults, formatSize, partBounds, printable, triangleCount, translateParts } from '@pf/core';
+import { applyPreset, boundsSize, coerceValue, coerceValues, defaults, fillSummary, formatSize, groupName, partBounds, printable, triangleCount, translateParts } from '@pf/core';
+import type { SummaryPart } from '@pf/core';
 import { BEDS, bed as bedById, checkFit } from '@pf/plate';
 import type { Bed } from '@pf/plate';
 import { clearAutosave, decodeSettings, deleteUserPreset, encodeSettings, History, loadAutosave, makeProject, projectValues, readProject, saveAutosave, saveUserPreset, userPresets } from '@pf/project';
@@ -22,6 +23,8 @@ import { append, h, icon, iconButton } from './dom';
 import { createEngine } from './engine';
 import { available, baseName, exportFiles, formatLabel } from './exporter';
 import { createForm } from './form';
+import { createGallery, wantsGallery } from './gallery';
+import type { Gallery } from './gallery';
 import { browserHost, readFile } from './host';
 import { markdown } from './markdown';
 import { customFontData, fontInputKey } from '@pf/text';
@@ -39,6 +42,8 @@ export interface MountOptions {
   onHome?: () => void;
   /** Called when the settings change, with the new share token (the hub mirrors it in the URL). */
   onSettings?: (token: string) => void;
+  /** Pre-rendered template thumbnails by preset id (`modules/<id>/presets/*.webp`). */
+  presetThumbnails?: Record<string, string>;
 }
 
 export interface Mounted {
@@ -49,6 +54,8 @@ export interface Mounted {
   exportFile(format: ExportFormat): Promise<{ name: string; bytes: number }>;
   /** Points the preview camera (for screenshots): a view, and how much closer than the fit. */
   view(preset: ViewPreset, zoom?: number): void;
+  /** A PNG data URL of the printable parts, as the template gallery shows them (for `pnpm shots`). */
+  picture(size?: number): Promise<string | null>;
 }
 
 /** The bed is a mid-grey build plate in both themes, so black and white parts both stand off it. */
@@ -90,10 +97,23 @@ export function mountModule(target: HTMLElement, def: ModuleDefinition, opts: Mo
   const collapsedKey = `pf:collapsed:${id}`;
   let collapsed: Set<string>;
   try {
-    collapsed = new Set(JSON.parse(localStorage.getItem(collapsedKey) ?? '[]') as string[]);
+    const stored = localStorage.getItem(collapsedKey);
+    // First visit: the sections the schema marks `collapsed` start folded.
+    collapsed = stored ? new Set(JSON.parse(stored) as string[]) : new Set((def.params.groups ?? []).filter((g) => typeof g !== 'string' && g.collapsed).map(groupName));
   } catch {
     collapsed = new Set();
   }
+  /** Section summaries: the schema's templates, then the module's own `summaries()`. */
+  const summaries = (v: ParamValues): Record<string, SummaryPart[]> => {
+    const out: Record<string, SummaryPart[]> = {};
+    for (const g of def.params.groups ?? []) if (typeof g !== 'string' && g.summary) out[g.name] = fillSummary(g.summary, def.params, v);
+    try {
+      for (const [k, x] of Object.entries(def.summaries?.(v) ?? {})) out[k] = typeof x === 'string' ? [x] : x;
+    } catch (e) {
+      console.warn(e);
+    }
+    return out;
+  };
 
   /* ---------------------------------------------------------------- layout */
   const undoBtn = iconButton('undo', 'Undo (Ctrl+Z)', () => undo());
@@ -159,6 +179,7 @@ export function mountModule(target: HTMLElement, def: ModuleDefinition, opts: Mo
     onChange: (name, v, final) => change({ [name]: v }, final),
     sampleText: () => (textParam ? String(values[textParam.name] ?? '') : ''),
     collapsed,
+    summaries,
     onToggleGroup(group, open) {
       if (open) collapsed.delete(group);
       else collapsed.add(group);
@@ -172,6 +193,7 @@ export function mountModule(target: HTMLElement, def: ModuleDefinition, opts: Mo
   left.append(form.element);
   const leftPanels = h('div', { class: 'pf-panels' });
   left.prepend(leftPanels);
+  let gallery: Gallery | null = null;
 
   /* ---------------------------------------------------------------- export panel */
   const exportBox = h('div', { class: 'pf-export' });
@@ -466,7 +488,8 @@ export function mountModule(target: HTMLElement, def: ModuleDefinition, opts: Mo
   /* ---------------------------------------------------------------- presets */
   async function openPresets() {
     const mine = await userPresets(host.storage, id);
-    const builtIn: Preset[] = def.presets ?? [];
+    // With a gallery the built-in templates live there; this menu keeps yours.
+    const builtIn: Preset[] = gallery ? [] : (def.presets ?? []);
     menu(presetsBtn, [
       ...builtIn.map((p) => ({ label: p.name, hint: p.description, onSelect: () => replaceAll(applyPreset(def.params, p)) })),
       ...mine.map((p, i) => ({
@@ -667,6 +690,32 @@ export function mountModule(target: HTMLElement, def: ModuleDefinition, opts: Mo
     },
   };
 
+  /* ---------------------------------------------------------------- template gallery */
+  if (wantsGallery(def)) {
+    gallery = createGallery({
+      def,
+      values: () => values,
+      apply: (p) => replaceAll(applyPreset(def.params, p)),
+      ...(opts.presetThumbnails ? { thumbnails: opts.presetThumbnails } : {}),
+      preview: (v) => api.preview(v),
+      picture: (parts, o) => renderPicture(parts, o),
+    });
+    const sec = h('details', { class: 'pf-group pf-module-panel', open: !collapsed.has('Templates'), dataset: { panel: 'templates' } }, h('summary', null, 'Start from a template'), h('div', { class: 'pf-group-body' }, gallery.element));
+    sec.addEventListener('toggle', () => {
+      if (sec.open) collapsed.delete('Templates');
+      else collapsed.add('Templates');
+      try {
+        localStorage.setItem(collapsedKey, JSON.stringify([...collapsed]));
+      } catch {
+        /* ignore */
+      }
+    });
+    leftPanels.prepend(sec);
+    const g = gallery;
+    valueListeners.add(() => g.refresh());
+    cleanups.push(() => g.dispose());
+  }
+
   /* ---------------------------------------------------------------- start */
   updateHistoryButtons();
   renderExports();
@@ -711,5 +760,10 @@ export function mountModule(target: HTMLElement, def: ModuleDefinition, opts: Mo
     setValues: (v) => change(v as Partial<Record<string, ParamValue>>),
     exportFile: doExport,
     view: (preset, zoom) => stage?.fit(preset, zoom),
+    async picture(size = 240) {
+      const parts = result ? printable(result.parts) : [];
+      if (!parts.length) return null;
+      return renderPicture(parts, { width: size, height: size, view: def.manifest.gallery?.view ?? 'iso' });
+    },
   };
 }

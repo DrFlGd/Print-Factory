@@ -49,5 +49,26 @@
   "screenshots": [
     "challenge",
     "fantasy-gold"
-  ]
+  ],
+  "gallery": {
+    "view": "top",
+    "categories": [
+      {
+        "id": "poker",
+        "label": "Poker"
+      },
+      {
+        "id": "challenge",
+        "label": "Challenge"
+      },
+      {
+        "id": "decision",
+        "label": "Decision"
+      },
+      {
+        "id": "token",
+        "label": "Tokens"
+      }
+    ]
+  }
 }

@@ -11,6 +11,12 @@
 
     pnpm build && pnpm shots [module-id …]   (then pnpm gen to list them)
 
+  With --presets it takes the template gallery pictures instead, one per preset:
+
+    modules/<id>/presets/<preset id>.webp   240 × 240, as the gallery shows the model
+
+    pnpm build && pnpm shots --presets [module-id …]   (only missing ones; --force for all)
+
   Needs Playwright with a Chromium (require('playwright')).
 */
 import { createServer } from 'node:http';
@@ -33,7 +39,7 @@ const SHOT = { width: 1280, height: 800 };
 const PRESET_SHOTS = 2;
 const ZOOM = Number(process.env.PF_ZOOM ?? 1.4);
 
-const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.wasm': 'application/wasm', '.svg': 'image/svg+xml', '.png': 'image/png', '.ttf': 'font/ttf', '.json': 'application/json' };
+const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.wasm': 'application/wasm', '.svg': 'image/svg+xml', '.png': 'image/png', '.ttf': 'font/ttf', '.json': 'application/json', '.webp': 'image/webp' };
 const server = createServer((req, res) => {
   const path = normalize(decodeURIComponent((req.url ?? '/').split('?')[0])).replace(/^(\.\.[/\\])+/, '');
   let file = join(DIST, path);
@@ -48,7 +54,8 @@ const server = createServer((req, res) => {
 await new Promise((r) => server.listen(0, '127.0.0.1', r));
 const base = `http://127.0.0.1:${server.address().port}/`;
 
-const wanted = process.argv.slice(2);
+const flags = new Set(process.argv.slice(2).filter((a) => a.startsWith('--')));
+const wanted = process.argv.slice(2).filter((a) => !a.startsWith('--'));
 const ids = readdirSync(join(ROOT, 'modules')).filter((d) => existsSync(join(ROOT, 'modules', d, 'module.json')) && (!wanted.length || wanted.includes(d)));
 
 const browser = await playwright.chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'] });
@@ -112,7 +119,47 @@ async function stagePng(zoom = ZOOM) {
   return png;
 }
 
+/** Template gallery pictures: every preset, rendered as the gallery shows it, as WebP. */
+async function presetPictures(id) {
+  const dir = join(ROOT, 'modules', id);
+  const presets = JSON.parse(readFileSync(join(dir, 'presets.json'), 'utf8'));
+  const schema = JSON.parse(readFileSync(join(dir, 'params.json'), 'utf8'));
+  const defs = Object.fromEntries(schema.parameters.map((q) => [q.name, q.default]));
+  const out = join(dir, 'presets');
+  mkdirSync(out, { recursive: true });
+  // Pictures of presets that no longer exist.
+  for (const f of readdirSync(out)) if (f.endsWith('.webp') && !presets.some((p) => `${p.id}.webp` === f)) rmSync(join(out, f));
+  const todo = presets.filter((p) => flags.has('--force') || !existsSync(join(out, `${p.id}.webp`)));
+  if (!todo.length) return console.log(`✓ ${id}: all ${presets.length} template pictures there`);
+  await page.evaluate(() => localStorage.clear());
+  await page.goto(`${base}#/m/${id}`);
+  await page.waitForSelector('.pf-app');
+  let builds = await waitBuilt(0);
+  for (const p of todo) {
+    const changed = await page.evaluate((v) => {
+      const m = window.__pf.mounted;
+      const differs = Object.entries(v).some(([k, x]) => JSON.stringify(m.state.values[k]) !== JSON.stringify(x));
+      if (differs) m.setValues(v);
+      return differs;
+    }, { ...defs, ...p.values });
+    if (changed) builds = await waitBuilt(builds);
+    const png = await page.evaluate(() => window.__pf.mounted.picture(240));
+    if (!png) {
+      console.log(`  ${id}/${p.id}: nothing printable to picture`);
+      continue;
+    }
+    writeFileSync(join(out, `${p.id}.webp`), await scale(Buffer.from(png.slice(png.indexOf(',') + 1), 'base64'), 240, 240, 'image/webp'));
+  }
+  console.log(`✓ ${id}: ${todo.length} template picture${todo.length === 1 ? '' : 's'}`);
+}
+
 await page.goto(base);
+if (flags.has('--presets')) {
+  for (const id of ids) await presetPictures(id);
+  await browser.close();
+  server.close();
+  process.exit(0);
+}
 for (const id of ids) {
   const dir = join(ROOT, 'modules', id);
   const manifest = JSON.parse(readFileSync(join(dir, 'module.json'), 'utf8'));

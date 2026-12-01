@@ -23,5 +23,21 @@
     "zip"
   ],
   "license": "MIT",
-  "credits": "Feature set after DSCMaker's bauble maker (dscmaker.shop); written from scratch."
+  "credits": "Feature set after DSCMaker's bauble maker (dscmaker.shop); written from scratch.",
+  "gallery": {
+    "categories": [
+      {
+        "id": "bauble",
+        "label": "Baubles"
+      },
+      {
+        "id": "flat",
+        "label": "Flat ornaments"
+      },
+      {
+        "id": "topper",
+        "label": "Tree toppers"
+      }
+    ]
+  }
 }

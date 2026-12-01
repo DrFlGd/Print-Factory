@@ -1,13 +1,14 @@
 {
+  "numbered": true,
   "groups": [
     "Coin type & shape",
     "Front face",
     "Back face",
     "Rim, border & texture",
     "Casino chip details",
-    "Chip edge (barrel)",
+    { "name": "Chip edge (barrel)", "collapsed": true },
     "Colours",
-    "Finish & printing"
+    { "name": "Finish & printing", "collapsed": true }
   ],
   "parameters": [
     {

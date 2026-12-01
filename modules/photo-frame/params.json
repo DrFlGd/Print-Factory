@@ -1,15 +1,15 @@
 {
  "groups": [
-  "Product",
-  "Photo",
-  "Frame",
-  "Words",
-  "Song",
-  "Post",
-  "Holder",
-  "Pattern",
-  "Stand",
-  "Colours"
+   {"name": "Product", "summary": "{product}"},
+   {"name": "Photo", "summary": "{photo} · {orientation}"},
+   {"name": "Frame", "summary": "{outline} · {corners} corners · {border} border"},
+   {"name": "Words", "summary": "{caption}"},
+   "Song",
+   "Post",
+   "Holder",
+   "Pattern",
+   {"name": "Stand", "summary": "{stand}"},
+   {"name": "Colours", "summary": "{bodyColor} {inkColor}"}
  ],
  "parameters": [
   {

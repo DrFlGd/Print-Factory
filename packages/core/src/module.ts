@@ -17,7 +17,7 @@
  * or the hub.
  */
 import type { BuildResult, Part } from './geometry';
-import type { ParamSchema, ParamValue, ParamValues, Preset } from './params';
+import type { ParamSchema, ParamValue, ParamValues, Preset, SummaryPart } from './params';
 import type { Host, PickedFile } from './host';
 
 export type Process = '3d-print' | 'laser' | 'cnc' | 'tool';
@@ -55,6 +55,12 @@ export interface ModuleManifest {
   author?: string;
   /** Which stage view opens first. */
   view?: '3d' | '2d';
+  /**
+   * The template gallery above the form (shown when there are 6 or more presets, or when
+   * this is set). `view` is how thumbnails look at the model; `categories` are its tabs,
+   * matched by each preset's `category`.
+   */
+  gallery?: { show?: boolean; view?: 'iso' | 'top'; categories?: { id: string; label: string }[] };
 }
 
 export type InputValue = unknown;
@@ -114,6 +120,11 @@ export interface ModuleDefinition {
   migrate?(values: Record<string, unknown>, fromVersion: string): Record<string, unknown>;
   /** The base of export file names; defaults to the module id. */
   fileName?(values: ParamValues): string;
+  /**
+   * Section summaries worked out in code, by group name, for what a `summary` template in
+   * params.json cannot say. Wins over the template for the groups it returns.
+   */
+  summaries?(values: ParamValues): Record<string, SummaryPart[] | string>;
 }
 
 export function defineModule(def: ModuleDefinition): ModuleDefinition {

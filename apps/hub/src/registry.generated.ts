@@ -33,7 +33,7 @@ export const modules: ModuleEntry[] = [
     thumbnail: thumb0,
   },
   {
-    manifest: {"id":"bauble","name":"Bauble Maker","summary":"Christmas and holiday ornaments: print-in-place baubles with screw-on caps, editable node profiles and wrapped SVG/raster artwork; lace or relief patterns, flat ornaments, flat star tree toppers and turned upright finials with tree-tip sockets.","version":"0.4.0","engine":"manifold","process":"3d-print","category":"gifts","tags":["christmas","bauble","ornament","vase mode","tree topper","halloween","easter","name","multicolour"],"exports":["3mf","stl","zip"],"license":"MIT","credits":"Feature set after DSCMaker's bauble maker (dscmaker.shop); written from scratch."},
+    manifest: {"id":"bauble","name":"Bauble Maker","summary":"Christmas and holiday ornaments: print-in-place baubles with screw-on caps, editable node profiles and wrapped SVG/raster artwork; lace or relief patterns, flat ornaments, flat star tree toppers and turned upright finials with tree-tip sockets.","version":"0.4.0","engine":"manifold","process":"3d-print","category":"gifts","tags":["christmas","bauble","ornament","vase mode","tree topper","halloween","easter","name","multicolour"],"exports":["3mf","stl","zip"],"license":"MIT","credits":"Feature set after DSCMaker's bauble maker (dscmaker.shop); written from scratch.","gallery":{"categories":[{"id":"bauble","label":"Baubles"},{"id":"flat","label":"Flat ornaments"},{"id":"topper","label":"Tree toppers"}]}},
     load: () => import('../../../modules/bauble/src/index'),
     thumbnail: thumb1,
   },
@@ -43,7 +43,7 @@ export const modules: ModuleEntry[] = [
     thumbnail: thumb2,
   },
   {
-    manifest: {"id":"business-card","name":"Business Card","summary":"Printed business cards in eighteen designs: your name and contact lines, a logo or your initials, a QR code and an NFC tag, on one face or both, raised or flush, in up to three colours.","version":"1.0.0","engine":"manifold","process":"3d-print","category":"signs-text","tags":["business card","qr","nfc","contact","card","multicolour"],"exports":["3mf","stl","zip"],"credits":"Feature set after the Vostok Labs Business Card Generator; every design written for Print Factory. QR codes by qrcode-generator (Kazuhiko Arase, MIT). Icons from Tabler (MIT).","license":"MIT"},
+    manifest: {"id":"business-card","name":"Business Card","summary":"Printed business cards in eighteen designs: your name and contact lines, a logo or your initials, a QR code and an NFC tag, on one face or both, raised or flush, in up to three colours.","version":"1.0.0","engine":"manifold","process":"3d-print","category":"signs-text","tags":["business card","qr","nfc","contact","card","multicolour"],"exports":["3mf","stl","zip"],"credits":"Feature set after the Vostok Labs Business Card Generator; every design written for Print Factory. QR codes by qrcode-generator (Kazuhiko Arase, MIT). Icons from Tabler (MIT).","license":"MIT","gallery":{"view":"top","categories":[{"id":"simple","label":"Simple"},{"id":"shapes","label":"Shapes"},{"id":"patterns","label":"Patterns"},{"id":"qr","label":"QR & NFC"}]}},
     load: () => import('../../../modules/business-card/src/index'),
     thumbnail: thumb3,
   },
@@ -53,12 +53,12 @@ export const modules: ModuleEntry[] = [
     thumbnail: thumb4,
   },
   {
-    manifest: {"id":"clicker","name":"Image to Clicker","summary":"A pocket clicker around a real mechanical keyboard switch: your picture, letters, an icon or your own 3D model, one key or a row, WASD or arrows of them, with a keyring loop.","version":"1.2.0","engine":"manifold","process":"3d-print","category":"puzzles-games","tags":["fidget","clicker","switch","mx","picture","keychain"],"exports":["3mf","stl","obj","zip"],"supersedes":["clicker-generator"],"screenshots":["letter","owl-exploded"],"credits":"Feature set after the Vostok Labs Clicker Generator; body, cap and switch fit written for Print Factory from the Cherry MX dimensions.","license":"MIT"},
+    manifest: {"id":"clicker","name":"Image to Clicker","summary":"A pocket clicker around a real mechanical keyboard switch: your picture, letters, an icon or your own 3D model, one key or a row, WASD or arrows of them, with a keyring loop.","version":"1.2.0","engine":"manifold","process":"3d-print","category":"puzzles-games","tags":["fidget","clicker","switch","mx","picture","keychain"],"exports":["3mf","stl","obj","zip"],"supersedes":["clicker-generator"],"screenshots":["letter","owl-exploded"],"credits":"Feature set after the Vostok Labs Clicker Generator; body, cap and switch fit written for Print Factory from the Cherry MX dimensions.","license":"MIT","gallery":{"categories":[{"id":"pictures","label":"Pictures & letters"},{"id":"pads","label":"Keypads"},{"id":"models","label":"Your model"}]}},
     load: () => import('../../../modules/clicker/src/index'),
     thumbnail: thumb5,
   },
   {
-    manifest: {"id":"coin-chip","name":"Coins & Poker Chips","summary":"Poker chips, challenge coins, decision coins and tokens: 51 templates, curved rim text, raised rims, reeded or notched edges, textures and multicolour 3MF.","version":"2.1.0","engine":"manifold","process":"3d-print","category":"gifts","tags":["poker chips","coins","challenge coins","heads tails","multicolour","two sided","text","image","vector","inlay","3mf","casino","edge stripes","dice ring","card suits","poker chips preview","rim text","reeded edge","raised rim","challenge coin","arcade token","bimetal","scalloped","polygon coin","board game coins"],"exports":["3mf","stl","obj","svg","dxf","zip"],"thumbnail":{"preset":"all-in"},"license":"MIT","credits":"Original Print Factory generator using the bundled MIT-licensed Tabler symbols.","screenshots":["challenge","fantasy-gold"]},
+    manifest: {"id":"coin-chip","name":"Coins & Poker Chips","summary":"Poker chips, challenge coins, decision coins and tokens: 51 templates, curved rim text, raised rims, reeded or notched edges, textures and multicolour 3MF.","version":"2.1.0","engine":"manifold","process":"3d-print","category":"gifts","tags":["poker chips","coins","challenge coins","heads tails","multicolour","two sided","text","image","vector","inlay","3mf","casino","edge stripes","dice ring","card suits","poker chips preview","rim text","reeded edge","raised rim","challenge coin","arcade token","bimetal","scalloped","polygon coin","board game coins"],"exports":["3mf","stl","obj","svg","dxf","zip"],"thumbnail":{"preset":"all-in"},"license":"MIT","credits":"Original Print Factory generator using the bundled MIT-licensed Tabler symbols.","screenshots":["challenge","fantasy-gold"],"gallery":{"view":"top","categories":[{"id":"poker","label":"Poker"},{"id":"challenge","label":"Challenge"},{"id":"decision","label":"Decision"},{"id":"token","label":"Tokens"}]}},
     load: () => import('../../../modules/coin-chip/src/index'),
     thumbnail: thumb6,
   },
@@ -116,7 +116,7 @@ export const modules: ModuleEntry[] = [
     thumbnail: thumb17,
   },
   {
-    manifest: {"id":"laser-studio","name":"Laser Studio","summary":"Pick a design, type your text, download the cut file: keychains, tags, charms, coasters, ornaments, cake toppers, plant stakes, place cards, QR tags and jigsaws, laid out on your sheet.","version":"1.0.0","engine":"manifold","process":"laser","view":"3d","category":"laser","tags":["laser","keychain","tag","ornament","coaster","cake topper","qr","jigsaw","place cards"],"exports":["svg","dxf","zip"],"supersedes":["laser-studio"],"credits":"Feature set after the Vostok Labs Laser Studio; every design written for Print Factory. QR codes by qrcode-generator (Kazuhiko Arase, MIT).","license":"MIT"},
+    manifest: {"id":"laser-studio","name":"Laser Studio","summary":"Pick a design, type your text, download the cut file: keychains, tags, charms, coasters, ornaments, cake toppers, plant stakes, place cards, QR tags and jigsaws, laid out on your sheet.","version":"1.0.0","engine":"manifold","process":"laser","view":"3d","category":"laser","tags":["laser","keychain","tag","ornament","coaster","cake topper","qr","jigsaw","place cards"],"exports":["svg","dxf","zip"],"supersedes":["laser-studio"],"credits":"Feature set after the Vostok Labs Laser Studio; every design written for Print Factory. QR codes by qrcode-generator (Kazuhiko Arase, MIT).","license":"MIT","gallery":{"view":"top","categories":[{"id":"tags","label":"Keychains & tags"},{"id":"cards","label":"Cards & signs"},{"id":"holders","label":"Stands & holders"},{"id":"decor","label":"Ornaments & décor"},{"id":"games","label":"Puzzles & games"}]}},
     load: () => import('../../../modules/laser-studio/src/index'),
     thumbnail: thumb18,
   },
@@ -126,7 +126,7 @@ export const modules: ModuleEntry[] = [
     thumbnail: thumb19,
   },
   {
-    manifest: {"id":"lithophane","name":"Lithophane","summary":"Turn a photo into a lithophane that shows when lit from behind: flat in six shapes, curved, a cylinder lamp, a lamp shade with an E14 or E27 fitting, a globe or a cube lamp, with feet, a light base or a hanging hole.","version":"1.0.0","engine":"manifold","process":"3d-print","category":"vases-lamps","tags":["lithophane","photo","lamp","night light","gift","ornament","lamp shade"],"exports":["3mf","stl","zip"],"license":"MIT"},
+    manifest: {"id":"lithophane","name":"Lithophane","summary":"Turn a photo into a lithophane that shows when lit from behind: flat in six shapes, curved, a cylinder lamp, a lamp shade with an E14 or E27 fitting, a globe or a cube lamp, with feet, a light base or a hanging hole.","version":"1.0.0","engine":"manifold","process":"3d-print","category":"vases-lamps","tags":["lithophane","photo","lamp","night light","gift","ornament","lamp shade"],"exports":["3mf","stl","zip"],"license":"MIT","gallery":{"categories":[{"id":"flat","label":"Flat"},{"id":"lamps","label":"Lamps & curved"}]}},
     load: () => import('../../../modules/lithophane/src/index'),
     thumbnail: thumb20,
   },
@@ -146,7 +146,7 @@ export const modules: ModuleEntry[] = [
     thumbnail: thumb23,
   },
   {
-    manifest: {"id":"photo-frame","name":"Photo Frame","summary":"Photo frames to print for an instant print or a paper photo: rectangles, arches, scallops, ric-rac and squiggles, with words, a crest, bold patterns and a stand; song plaques, social posts, and ledges, pebbles and hearts a print stands in.","version":"1.0.0","engine":"manifold","process":"3d-print","category":"gifts","tags":["photo","frame","picture","instax","gift","fridge magnet","multicolour"],"exports":["3mf","stl","zip"],"credits":"Feature set after the Vostok Labs Photo Frames Studio; every shape, pattern and stand written for Print Factory.","license":"MIT","thumbnail":{"zoom":1.3}},
+    manifest: {"id":"photo-frame","name":"Photo Frame","summary":"Photo frames to print for an instant print or a paper photo: rectangles, arches, scallops, ric-rac and squiggles, with words, a crest, bold patterns and a stand; song plaques, social posts, and ledges, pebbles and hearts a print stands in.","version":"1.0.0","engine":"manifold","process":"3d-print","category":"gifts","tags":["photo","frame","picture","instax","gift","fridge magnet","multicolour"],"exports":["3mf","stl","zip"],"credits":"Feature set after the Vostok Labs Photo Frames Studio; every shape, pattern and stand written for Print Factory.","license":"MIT","thumbnail":{"zoom":1.3},"gallery":{"categories":[{"id":"classic","label":"Classic"},{"id":"patterns","label":"Shapes & patterns"},{"id":"gifts","label":"Gifts"},{"id":"holders","label":"Songs, posts & holders"}]}},
     load: () => import('../../../modules/photo-frame/src/index'),
     thumbnail: thumb24,
   },

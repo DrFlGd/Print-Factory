@@ -1,17 +1,17 @@
 {
   "groups": [
-    "What to make",
+    {"name": "What to make", "summary": "{product} · {cutterType}"},
     "Cookie shape",
-    "Size",
+    {"name": "Size", "summary": "{size} mm"},
     "Adjust the shape",
     "Alphabet A–Z",
     "Text on the cookie",
     "Imprint and stamp",
     "Layout and set",
-    "Cutter",
+    {"name": "Cutter", "summary": "{height} mm tall"},
     "Stencil",
     "Texture roller",
-    "Colours"
+    {"name": "Colours", "summary": "{color}"}
   ],
   "parameters": [
     {

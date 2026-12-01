@@ -3,12 +3,14 @@
     "id": "picture",
     "name": "Picture clicker",
     "description": "One key with your picture",
+    "category": "pictures",
     "values": {}
   },
   {
     "id": "letter",
     "name": "Letter",
     "description": "A big letter on a round cap",
+    "category": "pictures",
     "values": {
       "source": "text",
       "legends": "A",
@@ -24,6 +26,7 @@
     "id": "keyring",
     "name": "Keyring clicker",
     "description": "Small, with a loop",
+    "category": "pictures",
     "values": {
       "source": "text",
       "legends": "★",
@@ -42,6 +45,7 @@
     "id": "trio",
     "name": "Three keys",
     "description": "A row with a letter each",
+    "category": "pictures",
     "values": {
       "source": "text",
       "legends": "C,T,V",
@@ -54,6 +58,7 @@
     "id": "pad",
     "name": "Fidget pad",
     "description": "Four plain keys in a grid",
+    "category": "pads",
     "values": {
       "source": "none",
       "keys": 4,
@@ -72,6 +77,7 @@
     "id": "model-slice",
     "name": "Your model, sliced",
     "description": "A 3D model cut in two; the top is the button (the toadstool until you load one)",
+    "category": "models",
     "values": {
       "source": "model",
       "cutter": "slice",
@@ -91,6 +97,7 @@
     "id": "model-stand",
     "name": "Your model on a stand",
     "description": "The whole model rides on a pressable plate",
+    "category": "models",
     "values": {
       "source": "model",
       "cutter": "stand",
@@ -111,6 +118,7 @@
     "id": "model-button",
     "name": "Button in your model",
     "description": "A round button cut into the model's top",
+    "category": "models",
     "values": {
       "source": "model",
       "cutter": "button",
@@ -131,6 +139,7 @@
     "id": "owl-exploded",
     "name": "Owl, pulled apart",
     "description": "The sample owl sliced, shown exploded with its switch",
+    "category": "models",
     "values": {
       "source": "model",
       "sample": "owl",
@@ -152,6 +161,7 @@
     "id": "acorn-button",
     "name": "Acorn with a button",
     "description": "A button in the sample acorn's cup",
+    "category": "models",
     "values": {
       "source": "model",
       "sample": "acorn",
@@ -173,6 +183,7 @@
     "id": "snowman-stand",
     "name": "Snowman on a stand",
     "description": "The whole snowman rides on the plate",
+    "category": "models",
     "values": {
       "source": "model",
       "sample": "snowman",
@@ -194,6 +205,7 @@
     "id": "cactus-slice",
     "name": "Cactus, sliced",
     "description": "The sample cactus cut through its stem",
+    "category": "models",
     "values": {
       "source": "model",
       "sample": "cactus",
@@ -215,6 +227,7 @@
     "id": "name-blocks",
     "name": "Name blocks",
     "description": "One key per letter",
+    "category": "pads",
     "values": {
       "source": "blocks",
       "blockText": "Name",
@@ -236,6 +249,7 @@
     "id": "wasd",
     "name": "WASD",
     "description": "Four keys in an inverted T",
+    "category": "pads",
     "values": {
       "source": "blocks",
       "blockText": "W/ASD",
@@ -253,6 +267,7 @@
     "id": "arrows",
     "name": "Arrow keys",
     "description": "Arrow symbols on an inverted T",
+    "category": "pads",
     "values": {
       "source": "blocks",
       "blockText": ":arrow-big-up:/:arrow-big-left::arrow-big-down::arrow-big-right:",
@@ -274,6 +289,7 @@
     "id": "icon",
     "name": "Icon",
     "description": "A heart from the symbol library",
+    "category": "pictures",
     "values": {
       "source": "icon",
       "icon": "tabler:heart",
