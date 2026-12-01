@@ -17,3 +17,5 @@ export { pickEmoji } from './emoji';
 export type { PickedEmoji } from './emoji';
 export { imageInput, tracedPreview } from './image-input';
 export type { ImageInputOptions } from './image-input';
+export { listDesigns, saveDesign, deleteDesign, openLater } from './designs';
+export type { Design, DesignVersion } from './designs';

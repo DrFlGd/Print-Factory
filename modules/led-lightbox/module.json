@@ -3,6 +3,7 @@
   "name": "Image LED Lightbox",
   "summary": "Turn a picture into a lightbox: a hollow shell with an LED ledge, and a translucent cover with the picture's colours inlaid in its face.",
   "version": "1.0.0",
+  "backlit": true,
   "engine": "manifold",
   "process": "3d-print",
   "category": "vases-lamps",

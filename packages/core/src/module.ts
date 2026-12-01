@@ -66,6 +66,8 @@ export interface ModuleManifest {
   author?: string;
   /** Which stage view opens first. */
   view?: '3d' | '2d';
+  /** Offers "Lit from behind" in the 3D view (lithophanes, lamps, suncatchers); `true` opens in it. */
+  backlit?: boolean | 'open';
   /**
    * The template gallery above the form (shown when there are 6 or more presets, or when
    * this is set). `view` is how thumbnails look at the model; `categories` are its tabs,
