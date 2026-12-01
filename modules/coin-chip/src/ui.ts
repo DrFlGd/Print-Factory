@@ -9,9 +9,12 @@ import type { BuildResult, ModuleUI, ParamSchema, Part, PickedFile, RGB } from '
 import { groupName } from '@pf/core';
 import { decodePicked, h, pickEmoji, pickSymbol, prepareImage, tracedPreview } from '@pf/shell';
 import type { PreparedImage } from '@pf/shell';
-import { symbolSvg } from '@pf/symbols';
+import { defineSymbolPicture, symbolSvg } from '@pf/symbols';
 import params from '../params.json';
 import { COIN_THUMB_ID, coinThumbSvg } from './thumb-art';
+
+// The form's symbol fields and the icon kit preview the hand-drawn thumbs up like any symbol.
+defineSymbolPicture(COIN_THUMB_ID, coinThumbSvg.replace(/#000/g, 'currentColor'));
 
 const schema = params as ParamSchema;
 const svgPattern = /<svg[\s>]/i;
@@ -56,6 +59,7 @@ const css = `
 .pf-coin-themes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
 .pf-coin-theme{display:flex;align-items:center;gap:8px;padding:6px 8px;border:1px solid var(--pf-line);border-radius:var(--pf-radius-sm);background:var(--pf-panel);color:var(--pf-text);font:12px var(--pf-font);cursor:pointer;text-align:left}
 .pf-coin-theme:hover{border-color:var(--pf-line-strong)}
+.pf-coin-theme.pf-on{border-color:var(--pf-accent);box-shadow:inset 0 0 0 1px var(--pf-accent);font-weight:600}
 .pf-coin-theme i{flex:none;width:22px;height:22px;border-radius:50%}
 .pf-coin-notice{padding:10px;border-radius:var(--pf-radius-sm);background:var(--pf-warn-soft);display:flex;flex-direction:column;gap:8px;font-size:12.5px}
 .pf-coin-faces{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
@@ -114,7 +118,7 @@ export function ui(api: ModuleUI): () => void {
       const b = h('button', { type: 'button', class: 'pf-coin-icon', title: name, 'aria-label': `${name} on the ${label}`, dataset: { icon: id } });
       b.addEventListener('click', () => useSymbol(id));
       icons.append(b);
-      void (id === COIN_THUMB_ID ? Promise.resolve(coinThumbSvg.replace(/#000/g, 'currentColor')) : symbolSvg(id)).then((svg) => {
+      void symbolSvg(id).then((svg) => {
         if (svg && !disposed) b.innerHTML = svg.replace(/<script[\s\S]*?<\/script>/gi, '');
       }).catch(() => undefined);
     }
@@ -205,8 +209,9 @@ export function ui(api: ModuleUI): () => void {
   const colors = groupBody(order[6]!);
   if (colors) {
     const themes = h('div', { class: 'pf-coin-themes' });
+    const themeButtons: [Theme, HTMLElement][] = [];
     for (const t of THEMES) {
-      const b = h('button', { type: 'button', class: 'pf-coin-theme', title: `Apply ${t.name}` },
+      const b = h('button', { type: 'button', class: 'pf-coin-theme', title: `Apply ${t.name}`, 'aria-pressed': 'false' },
         h('i', { style: `background:conic-gradient(${hex(t.body)} 0 50%, ${hex(t.accent)} 50% 100%);box-shadow:inset 0 0 0 2px ${hex(t.ink)}` }),
         h('span', null, t.name));
       b.addEventListener('click', () => api.setMany({
@@ -214,8 +219,21 @@ export function ui(api: ModuleUI): () => void {
         spotColor: t.accent, innerDashColor: t.accent, barrelPatternColor: t.accent, bandColor: t.accent, rimSymbolColor: t.ink,
       }));
       themes.append(b);
+      themeButtons.push([t, b]);
     }
     colors.prepend(h('span', { class: 'pf-coin-kit-label' }, 'Colour themes'), themes);
+    // The theme the coin's main colours match, if any, shows as chosen.
+    const markTheme = () => {
+      const v = api.values();
+      const same = (a: unknown, b: RGB) => hex(a as RGB) === hex(b);
+      for (const [t, b] of themeButtons) {
+        const on = same(v.bodyColor, t.body) && same(v.rimColor, t.accent) && same(v.aTextColor, t.ink);
+        b.classList.toggle('pf-on', on);
+        b.setAttribute('aria-pressed', String(on));
+      }
+    };
+    markTheme();
+    stops.push(api.onValues(markTheme));
   }
 
   /* ------------------------------------------------------------ legacy edge notice */
@@ -280,7 +298,10 @@ export function ui(api: ModuleUI): () => void {
     else {
       api.view3d('iso');
       orbitPhase = 0;
-      timer = window.setInterval(() => { orbitPhase = (orbitPhase + 0.11) % (Math.PI * 4); api.orbit3d(orbitPhase); }, 100);
+      // With reduced motion, turn in still quarter steps rather than a smooth spin.
+      const still = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+      api.orbit3d(orbitPhase);
+      timer = window.setInterval(() => { orbitPhase = (orbitPhase + (still ? Math.PI / 2 : 0.11)) % (Math.PI * 4); api.orbit3d(orbitPhase); }, still ? 2000 : 100);
     }
   }
   for (const [name, text] of [['front', 'Front'], ['back', 'Back'], ['both', 'Both'], ['turntable', 'Spin']] as [View, string][]) {
@@ -289,9 +310,13 @@ export function ui(api: ModuleUI): () => void {
     viewButtons.set(name, button);
     viewBar.append(button);
   }
+  // The face pictures follow the model a moment after it settles, not on every drag step.
+  let faceTimer: number | undefined;
+  stops.push(() => window.clearTimeout(faceTimer));
   stops.push(api.onResult((result) => {
     latest = result;
-    if (mode === 'both') void renderBoth();
+    window.clearTimeout(faceTimer);
+    if (mode === 'both') faceTimer = window.setTimeout(() => void renderBoth(), 250);
     else if (mode !== 'turntable') api.view3d(mode === 'front' || api.values().separateFaces ? 'top' : 'bottom');
   }));
   selectView('both');

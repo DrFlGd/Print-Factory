@@ -4,9 +4,9 @@
     "Model",
     "Cap",
     "Keys",
-    "Body",
-    "Fit",
-    "Colours"
+    {"name": "Body", "collapsed": true},
+    "Colours",
+    {"name": "Fit", "collapsed": true}
   ],
   "parameters": [
     {

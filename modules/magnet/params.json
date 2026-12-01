@@ -1,19 +1,19 @@
 {
  "groups": [
-  "Product",
-  "Design",
-  "Shape",
-  "Colours",
-  "Magnets",
-  "Slider"
- ],
+    "What to make",
+    "Design",
+    "Shape",
+    "Magnets",
+    "Slider",
+    "Colours"
+  ],
  "parameters": [
   {
    "name": "product",
-   "label": "Make",
+   "label": "What to make",
    "type": "enum",
    "default": "magnet",
-   "group": "Product",
+   "group": "What to make",
    "widget": "cards",
    "options": [
     {

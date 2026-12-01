@@ -44,6 +44,17 @@ export interface ModuleManifest {
   supersedes?: string[];
   /** Where the idea came from, for the credits line. */
   credits?: string;
+  /** The app version this module arrived in, or last changed a lot in (the hub's New and Updated badges). */
+  added?: string;
+  updated?: string;
+  /**
+   * Choice cards that show a picture of each option, rendered by `pnpm shots --options`
+   * into `options/<param>/<value>.webp`; `with` sets other values first (the product the
+   * choice belongs to).
+   */
+  optionPictures?: { param: string; with?: Record<string, unknown>; view?: 'iso' | 'top' }[];
+  /** Other generators people choosing this one should know about, with when to use them. */
+  related?: { id: string; name: string; why: string }[];
   /**
    * How `pnpm shots` takes the gallery picture: a preset to show instead of the defaults,
    * and how much closer than the fitted view (default 1.4).
@@ -101,6 +112,11 @@ export interface ModuleUI {
   view3d(preset: 'iso' | 'top' | 'bottom' | 'front' | 'side'): void;
   /** Move the 3D camera around the current model for preview animation only. */
   orbit3d(phase: number): void;
+  /**
+   * An extra download in the Export panel, after the formats (a 1:1 PDF template). It is
+   * offered when the build worked; `run` gets the result shown. Returns a remover.
+   */
+  addExport(opts: { label: string; hint?: string; run(result: BuildResult): void | Promise<void> }): () => void;
 }
 
 export interface ModuleDefinition {

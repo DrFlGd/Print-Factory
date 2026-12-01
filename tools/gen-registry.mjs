@@ -33,7 +33,17 @@ const manifests = ids.map((dir) => {
   // Template gallery pictures, made by `pnpm shots --presets`: presets/<preset id>.webp
   const pdir = join(ROOT, 'modules', dir, 'presets');
   const presetThumbs = existsSync(pdir) ? readdirSync(pdir).filter((f) => f.endsWith('.webp')).sort().map((f) => f.slice(0, -5)) : [];
-  return { dir, m, thumb: existsSync(join(ROOT, 'modules', dir, 'thumbnail.png')), presetThumbs };
+  // Choice card pictures, made by `pnpm shots --options`: options/<param>/<value>.webp
+  const odir = join(ROOT, 'modules', dir, 'options');
+  const optionThumbs = existsSync(odir)
+    ? readdirSync(odir, { withFileTypes: true })
+        .filter((e) => e.isDirectory())
+        .map((e) => e.name)
+        .sort()
+        .map((param) => ({ param, values: readdirSync(join(odir, param)).filter((f) => f.endsWith('.webp')).sort().map((f) => f.slice(0, -5)) }))
+        .filter((o) => o.values.length)
+    : [];
+  return { dir, m, thumb: existsSync(join(ROOT, 'modules', dir, 'thumbnail.png')), presetThumbs, optionThumbs };
 });
 if (problems.length) {
   console.error(problems.join('\n'));
@@ -44,13 +54,21 @@ const registry = `// Written by tools/gen-registry.mjs. Do not edit; run \`pnpm 
 import type { ModuleEntry } from '@pf/hub';
 ${manifests.map(({ dir, thumb }, i) => (thumb ? `import thumb${i} from '../../../modules/${dir}/thumbnail.png';\n` : '')).join('')}${manifests
   .map(({ dir, presetThumbs }, i) => presetThumbs.map((p, j) => `import preset${i}_${j} from '../../../modules/${dir}/presets/${p}.webp';\n`).join(''))
+  .join('')}${manifests
+  .map(({ dir, optionThumbs }, i) =>
+    optionThumbs.map((o, k) => o.values.map((v, j) => `import option${i}_${k}_${j} from '../../../modules/${dir}/options/${o.param}/${v}.webp';\n`).join('')).join(''),
+  )
   .join('')}
 export const modules: ModuleEntry[] = [
 ${manifests
   .map(
-    ({ dir, m, thumb, presetThumbs }, i) =>
+    ({ dir, m, thumb, presetThumbs, optionThumbs }, i) =>
       `  {\n    manifest: ${JSON.stringify(m)},\n    load: () => import('../../../modules/${dir}/src/index'),${thumb ? `\n    thumbnail: thumb${i},` : ''}${
         presetThumbs.length ? `\n    presetThumbnails: { ${presetThumbs.map((p, j) => `${JSON.stringify(p)}: preset${i}_${j}`).join(', ')} },` : ''
+      }${
+        optionThumbs.length
+          ? `\n    optionThumbnails: { ${optionThumbs.map((o, k) => `${JSON.stringify(o.param)}: { ${o.values.map((v, j) => `${JSON.stringify(v)}: option${i}_${k}_${j}`).join(', ')} }`).join(', ')} },`
+          : ''
       }\n  },`,
   )
   .join('\n')}

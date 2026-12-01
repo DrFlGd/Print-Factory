@@ -5,7 +5,7 @@
   "version": "1.0.0",
   "engine": "manifold",
   "process": "laser",
-  "view": "3d",
+  "view": "2d",
   "category": "laser",
   "tags": [
     "laser",

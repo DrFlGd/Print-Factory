@@ -49,6 +49,18 @@ export const BRITISH: Record<string, string> = {
   recognize: 'recognise',
   normalized: 'normalised',
   artifact: 'artefact',
+  beveled: 'bevelled',
+  traveled: 'travelled',
+  jewelry: 'jewellery',
+  meter: 'metre',
+  meters: 'metres',
+  liter: 'litre',
+  liters: 'litres',
+  mold: 'mould',
+  molding: 'moulding',
+  gage: 'gauge',
+  defense: 'defence',
+  license: 'licence',
 };
 const WORDS = new RegExp(`\\b(${Object.keys(BRITISH).join('|')})\\b`, 'gi');
 
@@ -115,5 +127,17 @@ describe('house style: British spelling', () => {
     for (const f of [...tsFiles(join(ROOT, 'packages/shell/src')), ...tsFiles(join(ROOT, 'packages/hub/src'))])
       for (const t of sourceStrings(readFileSync(f, 'utf8'))) for (const w of americanIn(t)) found.push(`${f.slice(ROOT.length)}: "${w}" in “${t.slice(0, 80)}”`);
     expect(found).toEqual([]);
+  });
+});
+
+/** Help under settings: every module explains at least this share of what people can see. */
+const MIN_HELP = 0.2;
+
+describe('house style: help text', () => {
+  it.each(modules)('module %s', (id) => {
+    const schema = JSON.parse(readFileSync(join(ROOT, 'modules', id, 'params.json'), 'utf8')) as { parameters: { hidden?: boolean; description?: string }[] };
+    const shown = schema.parameters.filter((p) => !p.hidden);
+    const helped = shown.filter((p) => p.description?.trim()).length;
+    expect(helped / shown.length, `${helped} of ${shown.length} settings have help`).toBeGreaterThanOrEqual(MIN_HELP);
   });
 });

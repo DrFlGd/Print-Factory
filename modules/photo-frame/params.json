@@ -1,23 +1,24 @@
 {
  "groups": [
-   {"name": "Product", "summary": "{product}"},
-   {"name": "Photo", "summary": "{photo} · {orientation}"},
-   {"name": "Frame", "summary": "{outline} · {corners} corners · {border} border"},
-   {"name": "Words", "summary": "{caption}"},
-   "Song",
-   "Post",
-   "Holder",
-   "Pattern",
-   {"name": "Stand", "summary": "{stand}"},
-   {"name": "Colours", "summary": "{bodyColor} {inkColor}"}
- ],
+    {"name": "What to make", "summary": "{product}"},
+    {"name": "Photo", "summary": "{photo} · {orientation}"},
+    {"name": "Frame", "summary": "{outline} · {corners} corners · {border} border"},
+    {"name": "Words", "summary": "{caption}"},
+    "Song",
+    "Post",
+    "Holder",
+    "Pattern",
+    {"name": "Stand", "summary": "{stand}"},
+    {"name": "Colours", "summary": "{bodyColor} {inkColor}"}
+  ],
  "parameters": [
   {
    "name": "product",
-   "label": "Make",
+   "description": "A frame for a photo, a song or social-post plaque, or a small holder a print stands in.",
+   "label": "What to make",
    "type": "enum",
    "default": "frame",
-   "group": "Product",
+   "group": "What to make",
    "options": [
     {
      "value": "frame",
@@ -44,6 +45,7 @@
   },
   {
    "name": "photo",
+   "description": "The print it holds. Instant film sizes are the picture area of the film card.",
    "label": "Print",
    "type": "enum",
    "default": "4x6",
@@ -142,6 +144,7 @@
   },
   {
    "name": "outline",
+   "description": "The frame's outside shape. Scallops, ric-rac and squiggles suit thicker borders.",
    "label": "Shape",
    "type": "enum",
    "default": "rect",
@@ -200,6 +203,7 @@
   },
   {
    "name": "border",
+   "description": "How wide the frame is round the photo.",
    "label": "Border",
    "type": "enum",
    "default": "regular",
@@ -226,6 +230,7 @@
   },
   {
    "name": "profile",
+   "description": "Flat, a bevel down to the photo, or a deep shadow box with a mat.",
    "label": "Profile",
    "type": "enum",
    "default": "bevel",
@@ -270,6 +275,7 @@
   },
   {
    "name": "wordsAt",
+   "description": "A line or two of words above or below the photo.",
    "label": "Words",
    "type": "enum",
    "default": "bottom",
@@ -318,6 +324,7 @@
   },
   {
    "name": "textAuto",
+   "description": "Fits the words to the frame's width; turn off to set the letter height yourself.",
    "label": "Size to fit",
    "type": "boolean",
    "default": true,
@@ -427,6 +434,7 @@
   },
   {
    "name": "pattern",
+   "description": "A pattern inlaid on the face in the words colour.",
    "label": "Pattern",
    "type": "enum",
    "default": "none",
@@ -512,6 +520,7 @@
   },
   {
    "name": "stand",
+   "description": "How it stands or hangs: a foot or kickstand behind, a base, magnets for a fridge, or a key ring loop.",
    "label": "Stand",
    "type": "enum",
    "default": "foot",
@@ -577,6 +586,7 @@
   },
   {
    "name": "magnet",
+   "description": "Round magnets, diameter × thickness. Pause the print to drop them in.",
    "label": "Magnet",
    "type": "enum",
    "default": "10x3",

@@ -9,7 +9,8 @@
 import type { RGB } from './geometry';
 import { compileExpression, identifiers } from './expr';
 
-export type Unit = 'mm' | 'deg' | '%' | 'u' | 'x' | 's' | '';
+export type Unit = 'mm' | 'deg' | '%' | 'u' | 'x' | 's';
+export const UNITS: readonly Unit[] = ['mm', 'deg', '%', 'u', 'x', 's'];
 
 interface ParamBase {
   /** Key in the params object. Letters, digits and underscores. */
@@ -127,6 +128,12 @@ export type GroupSpec =
       summary?: string;
       /** Folded the first time someone opens the generator. */
       collapsed?: boolean;
+      /**
+       * A section used only when wanted (a second line of text): hidden while `param` has its
+       * default, with an "Add …" button (`add`, shared by a run of such sections) to show the
+       * next one and a Remove button that puts `param` back to its default.
+       */
+      optional?: { param: string; add: string };
     };
 
 export interface ParamSchema {
@@ -346,6 +353,9 @@ export function validateSchema(schema: ParamSchema): string[] {
     if (!/^[A-Za-z_][A-Za-z0-9_]*$/.test(p.name)) problems.push(`${p.name}: not a valid name`);
     if (names.has(p.name)) problems.push(`${p.name}: duplicate name`);
     names.add(p.name);
+    // Units come from one list (the form shows "deg" as °), so data never mixes spellings.
+    const unit = (p as { unit?: string }).unit;
+    if (unit !== undefined && !UNITS.includes(unit as Unit)) problems.push(`${p.name}: unit "${unit}" is not one of ${UNITS.join(', ')}`);
     if ((p.type === 'number' || p.type === 'integer') && p.min !== undefined && p.max !== undefined) {
       if (p.min > p.max) problems.push(`${p.name}: min is above max`);
       if (p.default < p.min || p.default > p.max) problems.push(`${p.name}: default ${p.default} outside ${p.min}..${p.max}`);
@@ -355,7 +365,9 @@ export function validateSchema(schema: ParamSchema): string[] {
     }
   }
   for (const g of schema.groups ?? []) {
-    if (typeof g === 'string' || !g.summary) continue;
+    if (typeof g === 'string') continue;
+    if (g.optional && !names.has(g.optional.param)) problems.push(`group ${g.name}: optional reads unknown "${g.optional.param}"`);
+    if (!g.summary) continue;
     for (const m of g.summary.matchAll(/\{(\w+)\}/g)) if (!names.has(m[1]!)) problems.push(`group ${g.name}: summary reads unknown "${m[1]}"`);
   }
   for (const p of schema.parameters) {

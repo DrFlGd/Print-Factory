@@ -91,9 +91,9 @@ export function schema(): ParamSchema {
   const parameters: Param[] = [
     {
       name: 'mode',
-      label: 'Make',
+      label: 'What to make',
       type: 'enum',
-      group: 'Make',
+      group: 'What to make',
       default: 'part',
       widget: 'cards',
       options: [
@@ -105,7 +105,7 @@ export function schema(): ParamSchema {
       name: 'part',
       label: 'Part',
       type: 'enum',
-      group: 'Make',
+      group: 'What to make',
       default: 'gear',
       showIf: "mode == 'part'",
       options: kinds.map((k) => ({ value: k.id, label: k.title, description: k.group })),
@@ -114,7 +114,7 @@ export function schema(): ParamSchema {
       name: 'kit',
       label: 'Kit',
       type: 'enum',
-      group: 'Make',
+      group: 'What to make',
       default: 'starter',
       showIf: "mode == 'kit'",
       options: KIT_IDS.map((id) => ({ value: id, label: kitLabel(id) })),
@@ -123,7 +123,7 @@ export function schema(): ParamSchema {
       name: 'kit_view',
       label: 'Show',
       type: 'enum',
-      group: 'Make',
+      group: 'What to make',
       default: 'print',
       widget: 'segmented',
       description: 'Print layout is every part to print. Assembled and Exploded are a picture to build from, with the hardware in grey; not every kit has one.',
@@ -186,7 +186,7 @@ export function schema(): ParamSchema {
       }),
     ),
   ];
-  return { groups: ['Make', 'Size', 'Part settings', 'Print and fit'], parameters };
+  return { groups: ['What to make', 'Size', 'Part settings', 'Print and fit'], parameters };
 }
 
 /** Kits that have an assembled picture. */

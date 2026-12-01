@@ -1,4 +1,4 @@
-import type { BuildResult, ModuleUI, Part } from '@pf/core';
+import type { ModuleUI, Part } from '@pf/core';
 import { buildSTL, buildThreeMF, buildZip } from '@pf/export';
 import { decodePicked, h, imageInput, prepareImage } from '@pf/shell';
 import { symbolSvg } from '@pf/symbols';
@@ -24,12 +24,12 @@ const iconSvg = (body: string) => '<svg aria-hidden="true" viewBox="-60 -75 120 
 
 const style = [
   '.pf-cookie-source {display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 12px}',
-  '.pf-cookie-source button,.pf-cookie-chips button {background:var(--pf-panel-2);color:inherit;border:1px solid var(--pf-border,#343a42);border-radius:12px;padding:8px 10px;cursor:pointer;font-size:12px}',
-  '.pf-cookie-source button.selected,.pf-cookie-chips button.selected,.pf-cookie-cell.selected {background:color-mix(in srgb,#f97316 14%,transparent);border-color:#f97316;color:#f97316}',
+  '.pf-cookie-source button,.pf-cookie-chips button {background:var(--pf-panel-2);color:inherit;border:1px solid var(--pf-line);border-radius:12px;padding:8px 10px;cursor:pointer;font-size:12px}',
+  '.pf-cookie-source button.selected,.pf-cookie-chips button.selected,.pf-cookie-cell.selected {background:var(--pf-accent-soft);border-color:var(--pf-accent);color:var(--pf-accent)}',
   '.pf-cookie-chips {display:flex;gap:5px;flex-wrap:wrap;margin:10px 0}',
   '.pf-cookie-chips button {border-radius:28px;font-size:11px;padding:7px 9px}',
   '.pf-cookie-catalog {max-height:375px;overflow-y:auto;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;margin:10px 0 4px}',
-  '.pf-cookie-cell {border:1px solid var(--pf-border,#353a42);border-radius:12px;min-height:70px;padding:8px 4px;background:var(--pf-panel-2);color:inherit;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;cursor:pointer}',
+  '.pf-cookie-cell {border:1px solid var(--pf-line);border-radius:12px;min-height:70px;padding:8px 4px;background:var(--pf-panel-2);color:inherit;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;cursor:pointer}',
   '.pf-cookie-cell span:first-child {display:flex;align-items:center;justify-content:center;height:27px;width:35px;font-size:25px;line-height:1}',
   '.pf-cookie-cell svg {height:27px;width:27px;max-width:100%;fill:currentColor}',
   '.pf-cookie-cell span:last-child {font-size:10px;line-height:1.2;text-align:center;overflow-wrap:anywhere}',
@@ -208,18 +208,16 @@ export function ui(api: ModuleUI): () => void {
   as3mf.addEventListener('click', () => void alphabetExport('3mf'));
   asStl.addEventListener('click', () => void alphabetExport('stl'));
 
-  const downloads = api.panel({ title: 'Download the model', id: 'cookie-download' });
-  downloads.append(h('p', { class: 'pf-muted' }, 'Use Print Factory’s Export menu for 3MF, STL, OBJ, SVG, DXF, ZIP and a shareable project link.'));
-  const pdf = h('button', { type: 'button', class: 'pf-btn pf-cookie-export' }, '1:1 outline PDF');
-  downloads.append(pdf, h('p', { class: 'pf-muted' }, 'Print at 100% / Actual size. Check the 100 mm calibration line before using it as a dough template.'));
-  let latest: BuildResult | null = null;
-  pdf.addEventListener('click', () => {
-    try {
-      if (!latest?.drawing) throw new Error('No outline is ready.');
-      void api.host.saveFile('cookie-outline-1-to-1.pdf', outlinePdf(latest.drawing), 'application/pdf');
-    } catch (e) { api.toast((e as Error).message, 'error'); }
+  // The 1:1 template sits with the other downloads in Export.
+  const offPdf = api.addExport({
+    label: '1:1 outline PDF',
+    hint: 'Print at 100 % and check the 100 mm line',
+    run: (result) => {
+      if (!result.drawing) throw new Error('No outline is ready.');
+      void api.host.saveFile('cookie-outline-1-to-1.pdf', outlinePdf(result.drawing), 'application/pdf');
+    },
   });
-  const print = api.panel({ title: 'How to print', id: 'cookie-print' });
+  const print = api.panel({ title: 'Printing and food safety', id: 'cookie-print' });
   print.append(h('p', { class: 'pf-cookie-print-note' },
     'Print the cutter rim down and cutting edge up; typically no supports or infill. 0.2 mm layers and 2 walls work well. A 1.2 mm wall is three 0.4 mm lines. For longer food contact use a suitable material and food-safe fabrication process; layer grooves can harbour bacteria. Hand wash in lukewarm water—PLA may deform above 55–60°C.'));
 
@@ -234,7 +232,6 @@ export function ui(api: ModuleUI): () => void {
     if (source === 'ready') renderGallery();
     if (source === 'svg') updateSvg();
   });
-  const offResult = api.onResult(result => { latest = result; });
   const offDrop = api.onDrop(f => {
     if (api.values().source === 'svg' && /\.svg$/i.test(f.name)) void loadSvg(f);
   });
@@ -288,6 +285,6 @@ export function ui(api: ModuleUI): () => void {
   return () => {
     alive = false;
     document.removeEventListener('paste', onPaste);
-    offImage(); offValues(); offResult(); offDrop();
+    offImage(); offValues(); offPdf(); offDrop();
   };
 }

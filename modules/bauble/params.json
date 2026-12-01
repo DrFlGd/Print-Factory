@@ -1,6 +1,6 @@
 {
   "groups": [
-    {"name": "Product", "summary": "{product}"},
+    {"name": "What to make", "summary": "{product}"},
     {"name": "Shape", "summary": "{shape} · {diameter} mm · {mode}"},
     {"name": "Pattern", "summary": "{theme}"},
     {"name": "Logo or text", "summary": "{text} · {logo}"},
@@ -13,10 +13,10 @@
   "parameters": [
     {
       "name": "product",
-      "label": "Make",
+      "label": "What to make",
       "type": "enum",
       "default": "bauble",
-      "group": "Product",
+      "group": "What to make",
       "widget": "cards",
       "options": [
         {
@@ -1365,7 +1365,7 @@
       "min": 30,
       "max": 60,
       "step": 1,
-      "unit": "°",
+      "unit": "deg",
       "group": "Advanced",
       "showIf": "product == 'bauble'",
       "advanced": true,
@@ -1392,7 +1392,7 @@
       "min": 0,
       "max": 15,
       "step": 0.5,
-      "unit": "°",
+      "unit": "deg",
       "group": "Advanced",
       "showIf": "product == 'bauble' && mode == 'vase' && shape != 'halves'",
       "advanced": true,

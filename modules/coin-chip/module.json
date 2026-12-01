@@ -3,6 +3,7 @@
   "name": "Coins & Poker Chips",
   "summary": "Poker chips, challenge coins, decision coins and tokens: 51 templates, curved rim text, raised rims, reeded or notched edges, textures and multicolour 3MF.",
   "version": "2.1.0",
+  "updated": "0.8.0",
   "engine": "manifold",
   "process": "3d-print",
   "category": "gifts",
@@ -42,7 +43,7 @@
     "zip"
   ],
   "thumbnail": {
-    "preset": "all-in"
+    "preset": "chip-1"
   },
   "license": "MIT",
   "credits": "Original Print Factory generator using the bundled MIT-licensed Tabler symbols.",

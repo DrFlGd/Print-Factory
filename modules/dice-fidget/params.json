@@ -8,6 +8,7 @@
   "parameters": [
     {
       "name": "die",
+      "description": "Which die to make. Each face holds one keyboard switch.",
       "label": "Die",
       "type": "enum",
       "default": "d6",
@@ -53,6 +54,7 @@
     },
     {
       "name": "preview",
+      "description": "Shows the die put together next to the parts laid out to print. Never exported.",
       "label": "Show assembled die beside print layout",
       "type": "boolean",
       "default": false,
@@ -60,6 +62,7 @@
     },
     {
       "name": "shape",
+      "description": "The outline of each face panel.",
       "label": "Panel outline",
       "type": "enum",
       "default": "rounded-square",
@@ -85,6 +88,7 @@
     },
     {
       "name": "profile",
+      "description": "The shape of each panel's top: flat, dished like a keycap, or bevelled.",
       "label": "Top contour",
       "type": "enum",
       "default": "flat",
@@ -100,7 +104,7 @@
         },
         {
           "value": "bevel",
-          "label": "Beveled"
+          "label": "Bevelled"
         }
       ]
     },
@@ -126,6 +130,7 @@
     },
     {
       "name": "recessDepth",
+      "description": "How far the panels sit into the die body.",
       "label": "Recess depth",
       "type": "number",
       "default": 5,
@@ -138,6 +143,7 @@
     },
     {
       "name": "legend",
+      "description": "What each face shows: its number, a letter, your own words, or nothing.",
       "label": "Face labels",
       "type": "enum",
       "default": "numbers",
@@ -174,6 +180,7 @@
     },
     {
       "name": "font",
+      "description": "The typeface for the face labels.",
       "label": "Label font",
       "type": "font",
       "default": "space-mono-700",
@@ -203,6 +210,7 @@
     },
     {
       "name": "socketFit",
+      "description": "Extra room in each switch cutout. Raise it if switches won't press in.",
       "clearance": true,
       "label": "Switch cutout allowance",
       "type": "number",
@@ -215,6 +223,7 @@
     },
     {
       "name": "stemFit",
+      "description": "Extra room in each panel's stem socket. Raise it if panels are hard to push on.",
       "label": "Stem socket allowance",
       "type": "number",
       "default": 0.1,

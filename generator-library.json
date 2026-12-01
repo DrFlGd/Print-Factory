@@ -118,7 +118,7 @@
     {
       "id": "pf-bauble",
       "name": "Bauble Maker",
-      "version": "0.4.0",
+      "version": "1.0.0",
       "summary": "Christmas and holiday ornaments: print-in-place baubles with screw-on caps, editable node profiles and wrapped SVG/raster artwork; lace or relief patterns, flat ornaments, flat star tree toppers and turned upright finials with tree-tip sockets.",
       "process": "3d-print",
       "exports": [
@@ -558,7 +558,7 @@
     {
       "id": "pf-dice-fidget",
       "name": "Dice Fidget",
-      "version": "0.4.0",
+      "version": "1.0.0",
       "summary": "Build a polyhedral fidget with a mechanical switch on every face and individually engraved press-on panels.",
       "process": "3d-print",
       "exports": [
@@ -1531,7 +1531,7 @@
       "id": "pf-photo-frame",
       "name": "Photo Frame",
       "version": "1.0.0",
-      "summary": "Photo frames to print for an instant print or a paper photo: rectangles, arches, scallops, ric-rac and squiggles, with words, a crest, bold patterns and a stand; song plaques, social posts, and ledges, pebbles and hearts a print stands in.",
+      "summary": "One-piece photo frames for an instant print or a small paper photo: rectangles, arches, scallops, ric-rac and squiggles, with words, a crest, bold patterns and a stand; song plaques, social posts, and ledges, pebbles and hearts a print stands in.",
       "process": "3d-print",
       "exports": [
         "3mf",

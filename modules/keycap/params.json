@@ -1,5 +1,13 @@
 {
-  "groups": ["Key", "Legend", "Second legend", "Finish", "Fit", "Colours", "Printing"],
+  "groups": [
+    "Key",
+    "Legend",
+    "Second legend",
+    "Finish",
+    "Colours",
+    "Fit",
+    "Printing"
+  ],
   "parameters": [
     { "name": "product", "label": "Make", "type": "enum", "default": "keycap", "group": "Key", "widget": "segmented", "options": [{ "value": "keycap", "label": "Keycap" }, { "value": "fit-test", "label": "Stem fit test" }] },
     { "name": "profile", "label": "Profile", "type": "enum", "default": "standard", "group": "Key", "widget": "cards", "options": [
@@ -29,7 +37,7 @@
     { "name": "font", "label": "Font", "type": "font", "default": "montserrat-700", "group": "Legend", "showIf": "product == 'keycap' && (legend == 'text' || text2 != '')" },
     { "name": "legendSize", "label": "Size", "type": "number", "default": 8, "min": 2, "max": 40, "step": 0.1, "unit": "mm", "group": "Legend", "showIf": "product == 'keycap' && legend != 'none'", "description": "Letter height for text; the longer side for an icon." },
     { "name": "letterSpacing", "label": "Letter spacing", "type": "number", "default": 0, "min": -2, "max": 4, "step": 0.1, "unit": "mm", "group": "Legend", "advanced": true, "showIf": "product == 'keycap' && legend == 'text'" },
-    { "name": "rotation", "label": "Rotation", "type": "number", "default": 0, "min": -180, "max": 180, "step": 1, "unit": "°", "group": "Legend", "showIf": "product == 'keycap' && legend != 'none'" },
+    { "name": "rotation", "label": "Rotation", "type": "number", "default": 0, "min": -180, "max": 180, "step": 1, "unit": "deg", "group": "Legend", "showIf": "product == 'keycap' && legend != 'none'" },
     { "name": "offsetX", "label": "Nudge across", "type": "number", "default": 0, "min": -50, "max": 50, "step": 0.1, "unit": "mm", "group": "Legend", "showIf": "product == 'keycap' && legend != 'none'" },
     { "name": "offsetY", "label": "Nudge back", "type": "number", "default": 0, "min": -8, "max": 8, "step": 0.1, "unit": "mm", "group": "Legend", "showIf": "product == 'keycap' && legend != 'none'" },
     { "name": "mirror", "label": "Mirror", "type": "boolean", "default": false, "group": "Legend", "showIf": "product == 'keycap' && legend != 'none'" },

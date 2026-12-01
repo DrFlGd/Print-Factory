@@ -1,20 +1,21 @@
 {
   "groups": [
-    "Product",
+    "What to make",
     "Shape",
     "Size",
     "Drainage",
     "Tray",
-    "Output",
-    "Colours"
+    "Colours",
+    "Printing"
   ],
   "parameters": [
     {
       "name": "parts",
-      "label": "Make",
+      "description": "A pot with its drip tray, or either on its own.",
+      "label": "What to make",
       "type": "enum",
       "default": "both",
-      "group": "Product",
+      "group": "What to make",
       "options": [
         {
           "value": "both",
@@ -36,6 +37,7 @@
     },
     {
       "name": "shape",
+      "description": "The pot's outline seen from above; it tapers out towards the top.",
       "label": "Shape",
       "type": "enum",
       "default": "fluted",
@@ -116,7 +118,7 @@
       "min": -180,
       "max": 180,
       "step": 5,
-      "unit": "\u00b0",
+      "unit": "deg",
       "group": "Shape",
       "description": "Turns the shape from the base to the rim, for a spiral."
     },
@@ -156,6 +158,7 @@
     },
     {
       "name": "wall",
+      "description": "Thicker walls are stronger and hold moisture longer.",
       "label": "Wall",
       "type": "number",
       "default": 2,
@@ -198,6 +201,7 @@
     },
     {
       "name": "drain",
+      "description": "Holes in the floor so water drains into the tray.",
       "label": "Drainage",
       "type": "enum",
       "default": "several",
@@ -233,6 +237,7 @@
     },
     {
       "name": "gap",
+      "description": "Room between the pot's base and the tray's wall.",
       "label": "Gap round the pot",
       "type": "number",
       "default": 4,
@@ -270,7 +275,7 @@
       "label": "Detail",
       "type": "enum",
       "default": "standard",
-      "group": "Output",
+      "group": "Printing",
       "options": [
         {
           "value": "draft",

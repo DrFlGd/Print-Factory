@@ -1,5 +1,13 @@
 {
-  "groups": ["Text", "Symbol", "Shape", "Pen", "Fit", "Colours", "Printing"],
+  "groups": [
+    "Text",
+    "Symbol",
+    "Shape",
+    "Pen",
+    "Colours",
+    "Fit",
+    "Printing"
+  ],
   "parameters": [
     { "name": "name", "label": "Name", "type": "string", "default": "Alex", "maxLength": 24, "group": "Text" },
     { "name": "secondLine", "label": "Second line", "type": "string", "default": "", "maxLength": 30, "group": "Text", "placeholder": "Optional" },

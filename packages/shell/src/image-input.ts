@@ -12,7 +12,7 @@ import { rgbToHex } from '@pf/core';
 import type { Raster } from '@pf/trace';
 import { h, icon } from './dom';
 import type { ImageSettings, PreparedImage, PrepareOptions } from './prepare-image';
-import { decodePicked, prepareImage } from './prepare-image';
+import { decodePicked, DEFAULT_IMAGE_SETTINGS, prepareImage, traceWith } from './prepare-image';
 import { pickEmoji } from './emoji';
 
 export interface ImageInputOptions extends PrepareOptions {
@@ -24,6 +24,12 @@ export interface ImageInputOptions extends PrepareOptions {
   hint?: string;
   /** Called after a new image is confirmed or removed. */
   onChange?(image: PreparedImage | undefined): void;
+  /**
+   * A bundled colour emoji traced in as a stand-in until someone picks their own, so the
+   * generator opens on a finished design. `id` names the generator, to remember when
+   * someone removed the sample on purpose.
+   */
+  sample?: { id: string; emoji: string; settings?: Partial<ImageSettings> };
 }
 
 const IMAGE_FILE = /\.(png|jpe?g|webp|gif|bmp|avif|svg)$/i;
@@ -72,6 +78,7 @@ export function imageInput(api: ModuleUI, opts: ImageInputOptions = {}): () => v
     class: 'pf-btn',
     onclick: () => {
       source = null;
+      if (isSample()) rememberNoSample();
       api.setInput(key, undefined);
       opts.onChange?.(undefined);
       render();
@@ -113,6 +120,36 @@ export function imageInput(api: ModuleUI, opts: ImageInputOptions = {}): () => v
     render();
   }
 
+  /* ------------------------------------------------------------ sample picture */
+  const noSampleKey = opts.sample ? `pf:no-sample:${opts.sample.id}:${key}` : '';
+  const isSample = () => Boolean(api.getInput<PreparedImage & { sample?: boolean }>(key)?.sample);
+  const rememberNoSample = () => {
+    try {
+      localStorage.setItem(noSampleKey, '1');
+    } catch {
+      /* storage blocked */
+    }
+  };
+  async function loadSample() {
+    if (!opts.sample || api.getInput(key)) return;
+    try {
+      if (localStorage.getItem(noSampleKey)) return;
+    } catch {
+      /* storage blocked: show the sample */
+    }
+    const { emojiPicture } = await import('@pf/symbols/emoji');
+    const pic = await emojiPicture('color', opts.sample.emoji);
+    if (!pic || api.getInput(key)) return;
+    const raster = await decodePicked(pic.blob, Math.min(600, opts.resolution ?? 600));
+    if (api.getInput(key)) return;
+    source = { raster, name: pic.name };
+    const traced = { ...traceWith(raster, { ...DEFAULT_IMAGE_SETTINGS, ...(opts.sample.settings ?? {}) }, `Sample: ${pic.name}`), sample: true };
+    // Not saved: a sample is replaced by the person's own picture, and comes back on its own.
+    api.setInput(key, traced, { persist: false });
+    opts.onChange?.(traced);
+    render();
+  }
+
   function render() {
     const img = api.getInput<PreparedImage>(key);
     if (img === shown && preview.childElementCount) return;
@@ -121,7 +158,9 @@ export function imageInput(api: ModuleUI, opts: ImageInputOptions = {}): () => v
     if (img) {
       preview.append(tracedPreview(img));
       const colours = img.regions.length;
-      caption.textContent = `${img.name}: ${colours} colour${colours === 1 ? '' : 's'}${source ? '' : ' (choose it again to change how it is traced)'}.`;
+      caption.textContent = isSample()
+        ? `A sample picture (${colours} colour${colours === 1 ? '' : 's'}). Choose your own image or an emoji to replace it.`
+        : `${img.name}: ${colours} colour${colours === 1 ? '' : 's'}${source ? '' : ' (choose it again to change how it is traced)'}.`;
     } else {
       preview.append(h('div', { class: 'pf-image-empty' }, icon('image', 28), h('span', null, 'Drop an image here')));
       caption.textContent = opts.hint ?? 'PNG, JPG, WebP or SVG, or an emoji. Logos and flat artwork work best.';
@@ -136,7 +175,10 @@ export function imageInput(api: ModuleUI, opts: ImageInputOptions = {}): () => v
   // Opening a project replaces the inputs; the next result shows the new image.
   const offResult = api.onResult(() => render());
   render();
+  // After the autosave has had its chance to restore a picture.
+  const sampleTimer = setTimeout(() => void loadSample().catch((e) => console.warn('sample picture', e)), 0);
   return () => {
+    clearTimeout(sampleTimer);
     offDrop();
     offResult();
   };

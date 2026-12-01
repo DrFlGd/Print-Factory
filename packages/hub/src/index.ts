@@ -20,6 +20,8 @@ export interface ModuleEntry {
   thumbnail?: string;
   /** Template gallery pictures by preset id. */
   presetThumbnails?: Record<string, string>;
+  /** Choice card pictures by parameter, then option value. */
+  optionThumbnails?: Record<string, Record<string, string>>;
 }
 
 export interface HubOptions {
@@ -29,9 +31,59 @@ export interface HubOptions {
   host?: Host;
   /** Links shown in the gallery footer. */
   links?: { label: string; href: string }[];
+  /** The app version; modules `added` or `updated` in this or the previous minor version get a badge. */
+  version?: string;
 }
 
 const PROCESS_LABELS: Record<string, string> = { '3d-print': '3D print', laser: 'Laser', cnc: 'CNC', tool: 'Tool' };
+
+/**
+ * The hub's categories: fewer than the Generator Library's slugs, so no chip holds a
+ * single generator. Laser cutting goes by process. A slug not listed gets its own chip.
+ */
+export const HUB_CATEGORIES: { id: string; label: string; slugs?: string[]; process?: string }[] = [
+  { id: 'gifts', label: 'Gifts', slugs: ['gifts'] },
+  { id: 'home', label: 'Home and lighting', slugs: ['home', 'vases-lamps'] },
+  { id: 'text', label: 'Signs, text and keychains', slugs: ['signs-text', 'keychains', 'customizers'] },
+  { id: 'storage', label: 'Storage and boxes', slugs: ['storage', 'boxes'] },
+  { id: 'games', label: 'Games and fidgets', slugs: ['puzzles-games'] },
+  { id: 'mechanical', label: 'Tools and mechanical', slugs: ['mechanical'] },
+  { id: 'laser', label: 'Laser cutting', process: 'laser' },
+];
+
+/** A slug as words: "puzzles-games" → "Puzzles and games". */
+export const slugLabel = (slug: string): string => {
+  const words = slug.split('-');
+  const text = words.length === 2 ? `${words[0]} and ${words[1]}` : words.join(' ');
+  return text.charAt(0).toUpperCase() + text.slice(1);
+};
+
+/** The hub category a module shows under (the first that takes its slug), for its card tag. */
+export function hubCategory(m: ModuleManifest): { id: string; label: string } | null {
+  const c = HUB_CATEGORIES.find((x) => x.slugs?.includes(m.category ?? ''));
+  if (c) return c;
+  return m.category ? { id: m.category, label: slugLabel(m.category) } : null;
+}
+
+const inCategory = (m: ModuleManifest, id: string): boolean => {
+  const c = HUB_CATEGORIES.find((x) => x.id === id);
+  if (!c) return m.category === id;
+  return (c.process !== undefined && m.process === c.process) || Boolean(c.slugs?.includes(m.category ?? ''));
+};
+
+/** "New" or "Updated" when the module changed in this or the previous minor version. */
+export function badgeFor(m: ModuleManifest, version: string | undefined): 'New' | 'Updated' | null {
+  if (!version) return null;
+  const minor = (v: string) => {
+    const [a = 0, b = 0] = v.split('.').map(Number);
+    return a * 1000 + b;
+  };
+  const now = minor(version);
+  const recent = (v?: string) => v !== undefined && now - minor(v) <= 1 && now >= minor(v);
+  if (recent(m.added)) return 'New';
+  if (recent(m.updated)) return 'Updated';
+  return null;
+}
 
 export interface Route {
   view: 'gallery' | 'module';
@@ -55,49 +107,81 @@ export function createHub(root: HTMLElement, opts: HubOptions): { dispose(): voi
   let category = '';
   applyTheme();
 
+  const badge = (m: ModuleManifest) => {
+    const b = badgeFor(m, opts.version);
+    return b ? h('span', { class: `pf-hub-badge ${b === 'Updated' ? 'pf-updated' : ''}` }, b) : null;
+  };
+  /** The process and the category, once each ("Laser", not "Laser · Laser"). */
+  const tags = (m: ModuleManifest): string[] => {
+    const out = [PROCESS_LABELS[m.process] ?? m.process];
+    const c = hubCategory(m);
+    if (c && !out.some((t) => c.label.toLowerCase().startsWith(t.toLowerCase()))) out.push(c.label);
+    return out;
+  };
+
   function gallery() {
     document.title = title;
     const search = h('input', { type: 'search', class: 'pf-input pf-hub-search', placeholder: 'Search generators', value: query, 'aria-label': 'Search generators' });
-    const cats = [...new Set(opts.modules.map((m) => m.manifest.category).filter(Boolean))] as string[];
+    const extra = [...new Set(opts.modules.map((m) => m.manifest.category).filter((c): c is string => Boolean(c) && !HUB_CATEGORIES.some((x) => x.slugs?.includes(c!))))];
+    const cats = [...HUB_CATEGORIES, ...extra.map((id) => ({ id, label: slugLabel(id) }))].filter((c) => opts.modules.some((m) => inCategory(m.manifest, c.id)));
     const chips = h('div', { class: 'pf-hub-chips', role: 'radiogroup', 'aria-label': 'Category' });
     const grid = h('div', { class: 'pf-hub-grid' });
-    const renderChips = () =>
-      chips.replaceChildren(
-        ...['', ...cats].map((c) =>
-          h(
-            'button',
-            {
-              type: 'button',
-              class: `pf-seg ${category === c ? 'pf-on' : ''}`,
-              onclick: () => {
-                category = c;
-                renderChips();
-                renderGrid();
-              },
+    const choices = [{ id: '', label: 'All' }, ...cats];
+    const renderChips = (focus = false) => {
+      const buttons = choices.map((c, i) =>
+        h(
+          'button',
+          {
+            type: 'button',
+            role: 'radio',
+            'aria-checked': String(category === c.id),
+            tabindex: category === c.id ? '0' : '-1',
+            class: `pf-seg ${category === c.id ? 'pf-on' : ''}`,
+            onclick: () => pickCategory(c.id),
+            onkeydown: (e: KeyboardEvent) => {
+              const step = e.key === 'ArrowRight' || e.key === 'ArrowDown' ? 1 : e.key === 'ArrowLeft' || e.key === 'ArrowUp' ? -1 : 0;
+              if (!step) return;
+              e.preventDefault();
+              pickCategory(choices[(i + step + choices.length) % choices.length]!.id, true);
             },
-            c ? c.replace(/-/g, ' ') : 'All',
-          ),
+          },
+          c.label,
         ),
       );
+      chips.replaceChildren(...buttons);
+      if (focus) buttons.find((b) => b.getAttribute('aria-checked') === 'true')?.focus();
+    };
+    const pickCategory = (id: string, focus = false) => {
+      category = id;
+      renderChips(focus);
+      renderGrid();
+    };
     const renderGrid = () => {
       const q = query.trim().toLowerCase();
-      const list = opts.modules.filter(
-        (m) =>
-          (!category || m.manifest.category === category) &&
-          (!q || [m.manifest.name, m.manifest.summary, ...(m.manifest.tags ?? [])].join(' ').toLowerCase().includes(q)),
-      );
+      const list = opts.modules
+        .filter(
+          (m) =>
+            (!category || inCategory(m.manifest, category)) &&
+            (!q || [m.manifest.name, m.manifest.summary, ...(m.manifest.tags ?? [])].join(' ').toLowerCase().includes(q)),
+        )
+        .sort((a, b) => a.manifest.name.localeCompare(b.manifest.name, 'en'));
       grid.replaceChildren(
         ...list.map((m) =>
           h(
             'a',
             { class: 'pf-hub-card', href: `#/m/${m.manifest.id}`, dataset: { id: m.manifest.id } },
-            h('div', { class: 'pf-hub-thumb' }, m.thumbnail ? h('img', { src: m.thumbnail, alt: '', loading: 'lazy' }) : icon(m.manifest.process === 'laser' ? 'layers' : 'cube', 40)),
+            h(
+              'div',
+              { class: 'pf-hub-thumb' },
+              m.thumbnail ? h('img', { src: m.thumbnail, alt: '', loading: 'lazy' }) : icon(m.manifest.process === 'laser' ? 'layers' : 'cube', 40),
+              badge(m.manifest),
+            ),
             h(
               'div',
               { class: 'pf-hub-card-body' },
               h('h2', null, m.manifest.name),
               h('p', null, m.manifest.summary),
-              h('div', { class: 'pf-hub-tags' }, h('span', { class: 'pf-tag' }, PROCESS_LABELS[m.manifest.process] ?? m.manifest.process), m.manifest.category ? h('span', { class: 'pf-tag' }, m.manifest.category.replace(/-/g, ' ')) : null),
+              h('div', { class: 'pf-hub-tags' }, ...tags(m.manifest).map((t) => h('span', { class: 'pf-tag' }, t))),
             ),
           ),
         ),
@@ -150,8 +234,10 @@ export function createHub(root: HTMLElement, opts: HubOptions): { dispose(): voi
         if (location.hash !== next) history.replaceState(null, '', next);
       },
     };
+    mountOpts.moduleLink = (id) => `#/m/${id}`;
     if (r.share) mountOpts.share = r.share;
     if (entry.presetThumbnails) mountOpts.presetThumbnails = entry.presetThumbnails;
+    if (entry.optionThumbnails) mountOpts.optionThumbnails = entry.optionThumbnails;
     mounted = mountModule(root, def, mountOpts);
   }
 

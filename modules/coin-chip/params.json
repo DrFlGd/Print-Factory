@@ -13,6 +13,7 @@
   "parameters": [
     {
       "name": "style",
+      "description": "Sets the starting layout: poker chips get edge spots and a barrel pattern, challenge coins a rim and medallion, decision coins two different faces.",
       "label": "Coin type",
       "type": "enum",
       "default": "poker",
@@ -43,6 +44,7 @@
     },
     {
       "name": "shape",
+      "description": "The coin's outline seen from the front.",
       "label": "Shape",
       "type": "enum",
       "default": "circle",
@@ -123,6 +125,7 @@
     },
     {
       "name": "thickness",
+      "description": "Total thickness, both faces included. Real poker chips are about 3.3 mm.",
       "label": "Thickness",
       "type": "number",
       "default": 3.4,
@@ -134,6 +137,7 @@
     },
     {
       "name": "profile",
+      "description": "How the outer edge is finished: square, chamfered or rounded.",
       "label": "Edge profile",
       "type": "enum",
       "default": "bevel",
@@ -156,6 +160,7 @@
     },
     {
       "name": "edgeTexture",
+      "description": "A pattern round the side: reeded ridges like a coin, notches or grooves.",
       "label": "Edge texture",
       "type": "enum",
       "default": "none",
@@ -209,6 +214,7 @@
     },
     {
       "name": "hole",
+      "description": "A hole through the coin, or a loop for a key ring.",
       "label": "Hole",
       "type": "enum",
       "default": "none",
@@ -247,6 +253,7 @@
     },
     {
       "name": "aSource",
+      "description": "What fills the middle of the front: words, an icon, your SVG, a traced picture, or words with an icon.",
       "label": "Centre artwork",
       "type": "enum",
       "default": "text",
@@ -305,6 +312,7 @@
     },
     {
       "name": "aTextScale",
+      "description": "As a percentage of the centre's width, so it stays in proportion when the coin's size changes.",
       "label": "Text size",
       "type": "number",
       "default": 100,
@@ -317,6 +325,7 @@
     },
     {
       "name": "aArtScale",
+      "description": "As a percentage of the centre's width.",
       "label": "Artwork size",
       "type": "number",
       "default": 100,
@@ -347,6 +356,7 @@
     },
     {
       "name": "aRimTop",
+      "description": "Words curved round the top of the rim. Leave empty for none.",
       "label": "Rim text \u00b7 top",
       "type": "string",
       "default": "",
@@ -418,6 +428,7 @@
     },
     {
       "name": "bSource",
+      "description": "What fills the middle of the back: words, an icon, your SVG, a traced picture, or words with an icon.",
       "label": "Centre artwork",
       "type": "enum",
       "default": "symbol",
@@ -476,6 +487,7 @@
     },
     {
       "name": "bTextScale",
+      "description": "As a percentage of the centre's width, so it stays in proportion when the coin's size changes.",
       "label": "Text size",
       "type": "number",
       "default": 100,
@@ -589,6 +601,7 @@
     },
     {
       "name": "border",
+      "description": "A decoration just inside the rim.",
       "label": "Border",
       "type": "enum",
       "default": "double",
@@ -622,6 +635,7 @@
     },
     {
       "name": "rimWidth",
+      "description": "The band round the edge that holds the rim text.",
       "label": "Rim width",
       "type": "number",
       "default": 3.5,
@@ -652,6 +666,7 @@
     },
     {
       "name": "rimTextSize",
+      "description": "The capital height of the rim text in millimetres.",
       "label": "Rim text height",
       "type": "number",
       "default": 3,
@@ -728,6 +743,7 @@
     },
     {
       "name": "fieldPattern",
+      "description": "A texture behind the centre artwork.",
       "label": "Background texture",
       "type": "enum",
       "default": "none",
@@ -892,13 +908,14 @@
     },
     {
       "name": "spotCount",
+      "description": "Rectangular spots round the edge of each face, as on casino chips.",
       "label": "Face edge spot count",
       "type": "number",
       "default": 6,
       "min": 0,
       "max": 24,
       "step": 1,
-      "unit": "",
+      
       "group": "Casino chip details",
       "showIf": "style == 'poker'"
     },
@@ -928,7 +945,7 @@
     },
     {
       "name": "spotColor",
-      "label": "Face spots filament",
+      "label": "Face spots colour",
       "type": "color",
       "default": [245, 245, 245],
       "group": "Casino chip details",
@@ -945,7 +962,7 @@
     },
     {
       "name": "alternateSpotColor",
-      "label": "Alternate face spot filament",
+      "label": "Alternate face spot colour",
       "type": "color",
       "default": [213, 49, 61],
       "group": "Casino chip details",
@@ -982,13 +999,13 @@
       "min": 0,
       "max": 48,
       "step": 1,
-      "unit": "",
+      
       "group": "Casino chip details",
       "showIf": "style == 'poker' && (innerRingStyle == 'dashed')"
     },
     {
       "name": "innerDashColor",
-      "label": "Inner ring filament",
+      "label": "Inner ring colour",
       "type": "color",
       "default": [245, 245, 245],
       "group": "Casino chip details",
@@ -1045,7 +1062,7 @@
       "min": 0,
       "max": 16,
       "step": 1,
-      "unit": "",
+      
       "group": "Casino chip details",
       "showIf": "style == 'poker' && (rimSymbolType != 'none')"
     },
@@ -1063,7 +1080,7 @@
     },
     {
       "name": "rimSymbolColor",
-      "label": "Symbol filament",
+      "label": "Symbol colour",
       "type": "color",
       "default": [245, 245, 245],
       "group": "Casino chip details",
@@ -1195,6 +1212,7 @@
     },
     {
       "name": "barrelPattern",
+      "description": "The pattern round the chip's side that shows when chips are stacked.",
       "label": "Barrel / side pattern",
       "type": "enum",
       "default": "legacy",
@@ -1239,7 +1257,7 @@
       "min": 4,
       "max": 40,
       "step": 1,
-      "unit": "",
+      
       "group": "Chip edge (barrel)",
       "showIf": "style == 'poker' && (barrelPattern != 'none')"
     },
@@ -1269,7 +1287,7 @@
     },
     {
       "name": "barrelPatternColor",
-      "label": "Barrel spot filament",
+      "label": "Barrel spot colour",
       "type": "color",
       "default": [245, 245, 245],
       "group": "Chip edge (barrel)",
@@ -1278,7 +1296,7 @@
     },
     {
       "name": "barrelAltColor",
-      "label": "Alternate barrel filament",
+      "label": "Alternate barrel colour",
       "type": "color",
       "default": [213, 49, 61],
       "group": "Chip edge (barrel)",
@@ -1315,7 +1333,7 @@
       "min": 4,
       "max": 16,
       "step": 1,
-      "unit": "",
+      
       "group": "Chip edge (barrel)",
       "showIf": "style == 'poker' && (style == 'poker' && barrelPattern == 'legacy' && edgeStripe != 'none')"
     },
@@ -1333,7 +1351,7 @@
     },
     {
       "name": "stripeColor",
-      "label": "Edge stripe filament",
+      "label": "Edge stripe colour",
       "type": "color",
       "default": [245, 245, 245],
       "group": "Chip edge (barrel)",
@@ -1400,6 +1418,7 @@
     },
     {
       "name": "surface",
+      "description": "Inlay keeps the face flat in several colours; relief raises the artwork; engraving cuts it in.",
       "label": "Artwork finish",
       "type": "enum",
       "default": "inlay",
@@ -1425,6 +1444,7 @@
     },
     {
       "name": "artDepth",
+      "description": "How deep the inlay or engraving goes, or how high the relief stands.",
       "label": "Artwork depth",
       "type": "number",
       "default": 0.7,
