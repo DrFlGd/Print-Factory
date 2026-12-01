@@ -1545,7 +1545,6 @@
   },
   {
    "name": "fit_bore_clear",
-   "clearance": true,
    "label": "Bore clear",
    "type": "number",
    "group": "Print and fit",
@@ -1555,11 +1554,11 @@
    "max": 0.5,
    "step": 0.01,
    "unit": "mm",
+   "clearance": true,
    "description": "Added to the profile's value (PLA 0.3, PETG 0.35, ABS 0.35): added to a printed bore that slides over a bolt."
   },
   {
    "name": "fit_bolt_clear",
-   "clearance": true,
    "label": "Bolt clear",
    "type": "number",
    "group": "Print and fit",
@@ -1569,6 +1568,7 @@
    "max": 0.5,
    "step": 0.01,
    "unit": "mm",
+   "clearance": true,
    "description": "Added to the profile's value (PLA 0.4, PETG 0.4, ABS 0.45): added to a bolt's nominal diameter for a through hole."
   },
   {
@@ -1582,11 +1582,11 @@
    "max": 0.5,
    "step": 0.01,
    "unit": "mm",
+   "clearance": true,
    "description": "Added to the profile's value (PLA 0.2, PETG 0.25, ABS 0.3): added across flats of a captive nut or bolt head pocket."
   },
   {
    "name": "fit_slot_clear",
-   "clearance": true,
    "label": "Slot clear",
    "type": "number",
    "group": "Print and fit",
@@ -1596,11 +1596,11 @@
    "max": 0.5,
    "step": 0.01,
    "unit": "mm",
+   "clearance": true,
    "description": "Added to the profile's value (PLA 0.3, PETG 0.35, ABS 0.35): carriage ridge, the jaws' radial faces and the legacy coupler's peg holes."
   },
   {
    "name": "fit_key_clear",
-   "clearance": true,
    "label": "Key clear",
    "type": "number",
    "group": "Print and fit",
@@ -1610,6 +1610,7 @@
    "max": 0.5,
    "step": 0.01,
    "unit": "mm",
+   "clearance": true,
    "description": "Added to the profile's value (PLA 0.1, PETG 0.12, ABS 0.15): each side of a tile's dovetail key to its slot; the key's crush ribs take up the rest."
   },
   {
