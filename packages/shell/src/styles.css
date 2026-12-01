@@ -2209,6 +2209,7 @@ textarea {
 /* ------------------------------------------------------------------ batch, my designs, compare */
 
 .pf-batch-btn {
+  display: block;
   margin: -6px 0 14px;
 }
 
