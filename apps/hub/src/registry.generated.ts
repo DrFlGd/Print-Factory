@@ -19,19 +19,20 @@ import thumb17 from '../../../modules/keychain-carabiner/thumbnail.png';
 import thumb18 from '../../../modules/label/thumbnail.png';
 import thumb19 from '../../../modules/laser-box/thumbnail.png';
 import thumb20 from '../../../modules/laser-studio/thumbnail.png';
-import thumb21 from '../../../modules/led-lightbox/thumbnail.png';
-import thumb22 from '../../../modules/lithophane/thumbnail.png';
-import thumb23 from '../../../modules/magnet/thumbnail.png';
-import thumb24 from '../../../modules/model-base/thumbnail.png';
-import thumb25 from '../../../modules/name-keychain/thumbnail.png';
-import thumb26 from '../../../modules/pen-topper/thumbnail.png';
-import thumb27 from '../../../modules/photo-frame/thumbnail.png';
-import thumb28 from '../../../modules/plant-pot/thumbnail.png';
-import thumb29 from '../../../modules/screw-container/thumbnail.png';
-import thumb30 from '../../../modules/suncatcher/thumbnail.png';
-import thumb31 from '../../../modules/swatch/thumbnail.png';
-import thumb32 from '../../../modules/tool-insert/thumbnail.png';
-import thumb33 from '../../../modules/wax-seal/thumbnail.png';
+import thumb21 from '../../../modules/layer-art/thumbnail.png';
+import thumb22 from '../../../modules/led-lightbox/thumbnail.png';
+import thumb23 from '../../../modules/lithophane/thumbnail.png';
+import thumb24 from '../../../modules/magnet/thumbnail.png';
+import thumb25 from '../../../modules/model-base/thumbnail.png';
+import thumb26 from '../../../modules/name-keychain/thumbnail.png';
+import thumb27 from '../../../modules/pen-topper/thumbnail.png';
+import thumb28 from '../../../modules/photo-frame/thumbnail.png';
+import thumb29 from '../../../modules/plant-pot/thumbnail.png';
+import thumb30 from '../../../modules/screw-container/thumbnail.png';
+import thumb31 from '../../../modules/suncatcher/thumbnail.png';
+import thumb32 from '../../../modules/swatch/thumbnail.png';
+import thumb33 from '../../../modules/tool-insert/thumbnail.png';
+import thumb34 from '../../../modules/wax-seal/thumbnail.png';
 import preset1_0 from '../../../modules/bauble/presets/asanoha.webp';
 import preset1_1 from '../../../modules/bauble/presets/deco-onion.webp';
 import preset1_2 from '../../../modules/bauble/presets/easter-egg.webp';
@@ -317,99 +318,99 @@ import preset20_55 from '../../../modules/laser-studio/presets/tiles.webp';
 import preset20_56 from '../../../modules/laser-studio/presets/topper.webp';
 import preset20_57 from '../../../modules/laser-studio/presets/tree.webp';
 import preset20_58 from '../../../modules/laser-studio/presets/wifi-card.webp';
-import preset22_0 from '../../../modules/lithophane/presets/arch.webp';
-import preset22_1 from '../../../modules/lithophane/presets/cube.webp';
-import preset22_2 from '../../../modules/lithophane/presets/curved.webp';
-import preset22_3 from '../../../modules/lithophane/presets/cylinder.webp';
-import preset22_4 from '../../../modules/lithophane/presets/globe.webp';
-import preset22_5 from '../../../modules/lithophane/presets/heart.webp';
-import preset22_6 from '../../../modules/lithophane/presets/hexagon.webp';
-import preset22_7 from '../../../modules/lithophane/presets/keychain.webp';
-import preset22_8 from '../../../modules/lithophane/presets/light-box.webp';
-import preset22_9 from '../../../modules/lithophane/presets/negative.webp';
-import preset22_10 from '../../../modules/lithophane/presets/night-light.webp';
-import preset22_11 from '../../../modules/lithophane/presets/ornament.webp';
-import preset22_12 from '../../../modules/lithophane/presets/panel.webp';
-import preset22_13 from '../../../modules/lithophane/presets/shade.webp';
-import preset23_0 from '../../../modules/magnet/presets/embedded.webp';
-import preset23_1 from '../../../modules/magnet/presets/magnet.webp';
-import preset23_2 from '../../../modules/magnet/presets/sheet.webp';
-import preset23_3 from '../../../modules/magnet/presets/slider-mini.webp';
-import preset23_4 from '../../../modules/magnet/presets/slider-word.webp';
-import preset23_5 from '../../../modules/magnet/presets/slider.webp';
-import preset23_6 from '../../../modules/magnet/presets/text.webp';
-import preset25_0 from '../../../modules/name-keychain/presets/bag-tag.webp';
-import preset25_1 from '../../../modules/name-keychain/presets/classic.webp';
-import preset25_2 from '../../../modules/name-keychain/presets/flat-inlay.webp';
-import preset25_3 from '../../../modules/name-keychain/presets/no-ams.webp';
-import preset25_4 from '../../../modules/name-keychain/presets/script.webp';
-import preset25_5 from '../../../modules/name-keychain/presets/three-colour.webp';
-import preset26_0 from '../../../modules/pen-topper/presets/classic.webp';
-import preset26_1 from '../../../modules/pen-topper/presets/drawstring.webp';
-import preset26_2 from '../../../modules/pen-topper/presets/heart.webp';
-import preset26_3 from '../../../modules/pen-topper/presets/pencil.webp';
-import preset26_4 from '../../../modules/pen-topper/presets/straw.webp';
-import preset26_5 from '../../../modules/pen-topper/presets/stylus.webp';
-import preset26_6 from '../../../modules/pen-topper/presets/two-lines.webp';
-import preset27_0 from '../../../modules/photo-frame/presets/arch.webp';
-import preset27_1 from '../../../modules/photo-frame/presets/blobs.webp';
-import preset27_2 from '../../../modules/photo-frame/presets/block.webp';
-import preset27_3 from '../../../modules/photo-frame/presets/charm.webp';
-import preset27_4 from '../../../modules/photo-frame/presets/checks.webp';
-import preset27_5 from '../../../modules/photo-frame/presets/classic.webp';
-import preset27_6 from '../../../modules/photo-frame/presets/deco.webp';
-import preset27_7 from '../../../modules/photo-frame/presets/heart.webp';
-import preset27_8 from '../../../modules/photo-frame/presets/i-love-you.webp';
-import preset27_9 from '../../../modules/photo-frame/presets/ledge.webp';
-import preset27_10 from '../../../modules/photo-frame/presets/pebble.webp';
-import preset27_11 from '../../../modules/photo-frame/presets/plain.webp';
-import preset27_12 from '../../../modules/photo-frame/presets/post.webp';
-import preset27_13 from '../../../modules/photo-frame/presets/ric-rac.webp';
-import preset27_14 from '../../../modules/photo-frame/presets/scallop.webp';
-import preset27_15 from '../../../modules/photo-frame/presets/shadow-box.webp';
-import preset27_16 from '../../../modules/photo-frame/presets/slim.webp';
-import preset27_17 from '../../../modules/photo-frame/presets/snapshot.webp';
-import preset27_18 from '../../../modules/photo-frame/presets/soft.webp';
-import preset27_19 from '../../../modules/photo-frame/presets/song.webp';
-import preset27_20 from '../../../modules/photo-frame/presets/squiggle.webp';
-import preset27_21 from '../../../modules/photo-frame/presets/starry.webp';
-import preset27_22 from '../../../modules/photo-frame/presets/stripes.webp';
-import preset27_23 from '../../../modules/photo-frame/presets/studio.webp';
-import preset27_24 from '../../../modules/photo-frame/presets/sweetheart.webp';
-import preset27_25 from '../../../modules/photo-frame/presets/swirl.webp';
-import preset27_26 from '../../../modules/photo-frame/presets/wedding.webp';
-import preset28_0 from '../../../modules/plant-pot/presets/cover.webp';
-import preset28_1 from '../../../modules/plant-pot/presets/default.webp';
-import preset28_2 from '../../../modules/plant-pot/presets/hex-twist.webp';
-import preset28_3 from '../../../modules/plant-pot/presets/spiral.webp';
-import preset28_4 from '../../../modules/plant-pot/presets/square.webp';
-import preset28_5 from '../../../modules/plant-pot/presets/succulent.webp';
-import preset28_6 from '../../../modules/plant-pot/presets/terracotta.webp';
-import preset28_7 from '../../../modules/plant-pot/presets/tiny.webp';
-import preset28_8 from '../../../modules/plant-pot/presets/tray-only.webp';
-import preset29_0 from '../../../modules/screw-container/presets/bottle.webp';
-import preset29_1 from '../../../modules/screw-container/presets/canister.webp';
-import preset29_2 from '../../../modules/screw-container/presets/capsule.webp';
-import preset29_3 from '../../../modules/screw-container/presets/hex-jar.webp';
-import preset29_4 from '../../../modules/screw-container/presets/kitchen-jar.webp';
-import preset29_5 from '../../../modules/screw-container/presets/parts-tower.webp';
-import preset29_6 from '../../../modules/screw-container/presets/pill-stack.webp';
-import preset29_7 from '../../../modules/screw-container/presets/spice.webp';
-import preset29_8 from '../../../modules/screw-container/presets/square-tub.webp';
-import preset29_9 from '../../../modules/screw-container/presets/tea-tins.webp';
-import preset30_0 from '../../../modules/suncatcher/presets/arch.webp';
-import preset30_1 from '../../../modules/suncatcher/presets/harlequin.webp';
-import preset30_2 from '../../../modules/suncatcher/presets/paint.webp';
-import preset30_3 from '../../../modules/suncatcher/presets/picture.webp';
-import preset30_4 from '../../../modules/suncatcher/presets/resin.webp';
-import preset30_5 from '../../../modules/suncatcher/presets/rose-large.webp';
-import preset30_6 from '../../../modules/suncatcher/presets/rose.webp';
-import preset33_0 from '../../../modules/wax-seal/presets/address.webp';
-import preset33_1 from '../../../modules/wax-seal/presets/clay.webp';
-import preset33_2 from '../../../modules/wax-seal/presets/head.webp';
-import preset33_3 from '../../../modules/wax-seal/presets/monogram.webp';
-import preset33_4 from '../../../modules/wax-seal/presets/symbol.webp';
-import preset33_5 from '../../../modules/wax-seal/presets/wedding.webp';
+import preset23_0 from '../../../modules/lithophane/presets/arch.webp';
+import preset23_1 from '../../../modules/lithophane/presets/cube.webp';
+import preset23_2 from '../../../modules/lithophane/presets/curved.webp';
+import preset23_3 from '../../../modules/lithophane/presets/cylinder.webp';
+import preset23_4 from '../../../modules/lithophane/presets/globe.webp';
+import preset23_5 from '../../../modules/lithophane/presets/heart.webp';
+import preset23_6 from '../../../modules/lithophane/presets/hexagon.webp';
+import preset23_7 from '../../../modules/lithophane/presets/keychain.webp';
+import preset23_8 from '../../../modules/lithophane/presets/light-box.webp';
+import preset23_9 from '../../../modules/lithophane/presets/negative.webp';
+import preset23_10 from '../../../modules/lithophane/presets/night-light.webp';
+import preset23_11 from '../../../modules/lithophane/presets/ornament.webp';
+import preset23_12 from '../../../modules/lithophane/presets/panel.webp';
+import preset23_13 from '../../../modules/lithophane/presets/shade.webp';
+import preset24_0 from '../../../modules/magnet/presets/embedded.webp';
+import preset24_1 from '../../../modules/magnet/presets/magnet.webp';
+import preset24_2 from '../../../modules/magnet/presets/sheet.webp';
+import preset24_3 from '../../../modules/magnet/presets/slider-mini.webp';
+import preset24_4 from '../../../modules/magnet/presets/slider-word.webp';
+import preset24_5 from '../../../modules/magnet/presets/slider.webp';
+import preset24_6 from '../../../modules/magnet/presets/text.webp';
+import preset26_0 from '../../../modules/name-keychain/presets/bag-tag.webp';
+import preset26_1 from '../../../modules/name-keychain/presets/classic.webp';
+import preset26_2 from '../../../modules/name-keychain/presets/flat-inlay.webp';
+import preset26_3 from '../../../modules/name-keychain/presets/no-ams.webp';
+import preset26_4 from '../../../modules/name-keychain/presets/script.webp';
+import preset26_5 from '../../../modules/name-keychain/presets/three-colour.webp';
+import preset27_0 from '../../../modules/pen-topper/presets/classic.webp';
+import preset27_1 from '../../../modules/pen-topper/presets/drawstring.webp';
+import preset27_2 from '../../../modules/pen-topper/presets/heart.webp';
+import preset27_3 from '../../../modules/pen-topper/presets/pencil.webp';
+import preset27_4 from '../../../modules/pen-topper/presets/straw.webp';
+import preset27_5 from '../../../modules/pen-topper/presets/stylus.webp';
+import preset27_6 from '../../../modules/pen-topper/presets/two-lines.webp';
+import preset28_0 from '../../../modules/photo-frame/presets/arch.webp';
+import preset28_1 from '../../../modules/photo-frame/presets/blobs.webp';
+import preset28_2 from '../../../modules/photo-frame/presets/block.webp';
+import preset28_3 from '../../../modules/photo-frame/presets/charm.webp';
+import preset28_4 from '../../../modules/photo-frame/presets/checks.webp';
+import preset28_5 from '../../../modules/photo-frame/presets/classic.webp';
+import preset28_6 from '../../../modules/photo-frame/presets/deco.webp';
+import preset28_7 from '../../../modules/photo-frame/presets/heart.webp';
+import preset28_8 from '../../../modules/photo-frame/presets/i-love-you.webp';
+import preset28_9 from '../../../modules/photo-frame/presets/ledge.webp';
+import preset28_10 from '../../../modules/photo-frame/presets/pebble.webp';
+import preset28_11 from '../../../modules/photo-frame/presets/plain.webp';
+import preset28_12 from '../../../modules/photo-frame/presets/post.webp';
+import preset28_13 from '../../../modules/photo-frame/presets/ric-rac.webp';
+import preset28_14 from '../../../modules/photo-frame/presets/scallop.webp';
+import preset28_15 from '../../../modules/photo-frame/presets/shadow-box.webp';
+import preset28_16 from '../../../modules/photo-frame/presets/slim.webp';
+import preset28_17 from '../../../modules/photo-frame/presets/snapshot.webp';
+import preset28_18 from '../../../modules/photo-frame/presets/soft.webp';
+import preset28_19 from '../../../modules/photo-frame/presets/song.webp';
+import preset28_20 from '../../../modules/photo-frame/presets/squiggle.webp';
+import preset28_21 from '../../../modules/photo-frame/presets/starry.webp';
+import preset28_22 from '../../../modules/photo-frame/presets/stripes.webp';
+import preset28_23 from '../../../modules/photo-frame/presets/studio.webp';
+import preset28_24 from '../../../modules/photo-frame/presets/sweetheart.webp';
+import preset28_25 from '../../../modules/photo-frame/presets/swirl.webp';
+import preset28_26 from '../../../modules/photo-frame/presets/wedding.webp';
+import preset29_0 from '../../../modules/plant-pot/presets/cover.webp';
+import preset29_1 from '../../../modules/plant-pot/presets/default.webp';
+import preset29_2 from '../../../modules/plant-pot/presets/hex-twist.webp';
+import preset29_3 from '../../../modules/plant-pot/presets/spiral.webp';
+import preset29_4 from '../../../modules/plant-pot/presets/square.webp';
+import preset29_5 from '../../../modules/plant-pot/presets/succulent.webp';
+import preset29_6 from '../../../modules/plant-pot/presets/terracotta.webp';
+import preset29_7 from '../../../modules/plant-pot/presets/tiny.webp';
+import preset29_8 from '../../../modules/plant-pot/presets/tray-only.webp';
+import preset30_0 from '../../../modules/screw-container/presets/bottle.webp';
+import preset30_1 from '../../../modules/screw-container/presets/canister.webp';
+import preset30_2 from '../../../modules/screw-container/presets/capsule.webp';
+import preset30_3 from '../../../modules/screw-container/presets/hex-jar.webp';
+import preset30_4 from '../../../modules/screw-container/presets/kitchen-jar.webp';
+import preset30_5 from '../../../modules/screw-container/presets/parts-tower.webp';
+import preset30_6 from '../../../modules/screw-container/presets/pill-stack.webp';
+import preset30_7 from '../../../modules/screw-container/presets/spice.webp';
+import preset30_8 from '../../../modules/screw-container/presets/square-tub.webp';
+import preset30_9 from '../../../modules/screw-container/presets/tea-tins.webp';
+import preset31_0 from '../../../modules/suncatcher/presets/arch.webp';
+import preset31_1 from '../../../modules/suncatcher/presets/harlequin.webp';
+import preset31_2 from '../../../modules/suncatcher/presets/paint.webp';
+import preset31_3 from '../../../modules/suncatcher/presets/picture.webp';
+import preset31_4 from '../../../modules/suncatcher/presets/resin.webp';
+import preset31_5 from '../../../modules/suncatcher/presets/rose-large.webp';
+import preset31_6 from '../../../modules/suncatcher/presets/rose.webp';
+import preset34_0 from '../../../modules/wax-seal/presets/address.webp';
+import preset34_1 from '../../../modules/wax-seal/presets/clay.webp';
+import preset34_2 from '../../../modules/wax-seal/presets/head.webp';
+import preset34_3 from '../../../modules/wax-seal/presets/monogram.webp';
+import preset34_4 from '../../../modules/wax-seal/presets/symbol.webp';
+import preset34_5 from '../../../modules/wax-seal/presets/wedding.webp';
 
 export const modules: ModuleEntry[] = [
   {
@@ -535,77 +536,82 @@ export const modules: ModuleEntry[] = [
     presetThumbnails: { "artwork": preset20_0, "bag-charm": preset20_1, "baseball": preset20_2, "basketball": preset20_3, "bauble": preset20_4, "bracelets-symbol": preset20_5, "bracelets": preset20_6, "calendar": preset20_7, "card-band": preset20_8, "card-framed": preset20_9, "card-half": preset20_10, "card-tall": preset20_11, "card-tile": preset20_12, "cards": preset20_13, "cat": preset20_14, "coaster": preset20_15, "connected": preset20_16, "couple": preset20_17, "crossword": preset20_18, "football": preset20_19, "frame-hearts": preset20_20, "frame-icons": preset20_21, "hair-tie-card": preset20_22, "hair-tie-holder": preset20_23, "heart-cutout": preset20_24, "heart-puzzle": preset20_25, "heart-tag": preset20_26, "house": preset20_27, "jigsaw": preset20_28, "layered": preset20_29, "luggage": preset20_30, "monogram": preset20_31, "name-keychain": preset20_32, "name-puzzle": preset20_33, "ornament": preset20_34, "pattern-svg": preset20_35, "pattern": preset20_36, "paw": preset20_37, "pet-sign": preset20_38, "pet": preset20_39, "phone-stand": preset20_40, "pocket-stand": preset20_41, "qr-display-double": preset20_42, "qr-display": preset20_43, "qr-slot": preset20_44, "qr-stand": preset20_45, "qr-tent": preset20_46, "qr": preset20_47, "snowflake": preset20_48, "soccer": preset20_49, "song": preset20_50, "stake": preset20_51, "table-sign": preset20_52, "tic-tac-toe": preset20_53, "tie-holder": preset20_54, "tiles": preset20_55, "topper": preset20_56, "tree": preset20_57, "wifi-card": preset20_58 },
   },
   {
+    manifest: {"id":"layer-art","name":"Colour Layer Art","summary":"Photos as layered colour prints: brightness becomes height, and two to four filaments stacked from dark to light blend through each other into a picture. Separate parts for a multi-colour printer, or colour changes for any printer.","version":"1.0.0","added":"0.9.0","related":[{"id":"lithophane","name":"Lithophane","why":"photos that appear when lit from behind"}],"engine":"manifold","process":"3d-print","category":"home","tags":["photo","picture","wall art","multicolour","filament painting","heightmap","gift"],"exports":["3mf","stl","zip"],"license":"MIT","thumbnail":{"preset":"sunset","zoom":1.15},"screenshots":["sunset","mono","four"]},
+    load: () => import('../../../modules/layer-art/src/index'),
+    thumbnail: thumb21,
+  },
+  {
     manifest: {"id":"led-lightbox","name":"Image LED Lightbox","summary":"Turn a picture into a lightbox: a hollow shell with an LED ledge, and a translucent cover with the picture's colours inlaid in its face.","version":"1.0.0","backlit":true,"engine":"manifold","process":"3d-print","category":"vases-lamps","tags":["led","lightbox","image","sign","lamp","multicolour"],"exports":["3mf","stl","obj","zip"],"supersedes":["led-lightbox"],"credits":"Jerred's Image LED Lightbox, ported from Generator-Standalone.","license":"MIT","author":"DrFlGd"},
     load: () => import('../../../modules/led-lightbox/src/index'),
-    thumbnail: thumb21,
+    thumbnail: thumb22,
   },
   {
     manifest: {"id":"lithophane","name":"Lithophane","summary":"Turn a photo into a lithophane that shows when lit from behind: flat in six shapes, curved, a cylinder lamp, a lamp shade with an E14 or E27 fitting, a globe or a cube lamp, with feet, a light base or a hanging hole.","version":"1.0.0","backlit":"open","engine":"manifold","process":"3d-print","category":"vases-lamps","tags":["lithophane","photo","lamp","night light","gift","ornament","lamp shade"],"exports":["3mf","stl","zip"],"license":"MIT","gallery":{"categories":[{"id":"flat","label":"Flat"},{"id":"lamps","label":"Lamps & curved"}]}},
     load: () => import('../../../modules/lithophane/src/index'),
-    thumbnail: thumb22,
-    presetThumbnails: { "arch": preset22_0, "cube": preset22_1, "curved": preset22_2, "cylinder": preset22_3, "globe": preset22_4, "heart": preset22_5, "hexagon": preset22_6, "keychain": preset22_7, "light-box": preset22_8, "negative": preset22_9, "night-light": preset22_10, "ornament": preset22_11, "panel": preset22_12, "shade": preset22_13 },
+    thumbnail: thumb23,
+    presetThumbnails: { "arch": preset23_0, "cube": preset23_1, "curved": preset23_2, "cylinder": preset23_3, "globe": preset23_4, "heart": preset23_5, "hexagon": preset23_6, "keychain": preset23_7, "light-box": preset23_8, "negative": preset23_9, "night-light": preset23_10, "ornament": preset23_11, "panel": preset23_12, "shade": preset23_13 },
   },
   {
     manifest: {"id":"magnet","name":"Fridge Magnet & Fidget Slider","summary":"A picture or text as a fridge magnet with pockets sized for the magnets you own, or as a two-piece magnetic slider that clicks.","version":"1.0.0","engine":"manifold","process":"3d-print","category":"gifts","tags":["magnet","fridge","fidget","slider","image","multicolour"],"exports":["3mf","stl","obj","zip"],"supersedes":["magnet-generator"],"credits":"Feature set after the Vostok Labs Image to Fridge Magnet Generator; geometry written for Print Factory.","license":"MIT","thumbnail":{"preset":"text"}},
     load: () => import('../../../modules/magnet/src/index'),
-    thumbnail: thumb23,
-    presetThumbnails: { "embedded": preset23_0, "magnet": preset23_1, "sheet": preset23_2, "slider-mini": preset23_3, "slider-word": preset23_4, "slider": preset23_5, "text": preset23_6 },
+    thumbnail: thumb24,
+    presetThumbnails: { "embedded": preset24_0, "magnet": preset24_1, "sheet": preset24_2, "slider-mini": preset24_3, "slider-word": preset24_4, "slider": preset24_5, "text": preset24_6 },
   },
   {
     manifest: {"id":"model-base","name":"Display Base","summary":"A base for any model you load: round, oval, square or hexagonal plinths sized to its footprint, with a name plate, magnet holes, and a socket so the model prints apart and glues in.","version":"1.0.0","added":"0.9.0","engine":"manifold","process":"3d-print","category":"gifts","tags":["base","plinth","stand","display","miniature","figure","trophy","name plate","magnets"],"exports":["3mf","stl","zip"],"license":"MIT","thumbnail":{"preset":"plaque","zoom":1.2},"screenshots":["round","plaque","socket"]},
     load: () => import('../../../modules/model-base/src/index'),
-    thumbnail: thumb24,
+    thumbnail: thumb25,
   },
   {
     manifest: {"id":"name-keychain","name":"Name Keychain","summary":"Name keychains and tags in any of 64 fonts: one, two or three colours, raised, inlaid or engraved letters, with or without an AMS.","version":"1.0.0","engine":"manifold","process":"3d-print","category":"keychains","tags":["keychain","name","text","tag","multicolour"],"exports":["3mf","stl","obj","zip"],"supersedes":["name-keychain"],"credits":"Feature set after the Vostok Labs Name Keychain; geometry written for Print Factory.","license":"MIT"},
     load: () => import('../../../modules/name-keychain/src/index'),
-    thumbnail: thumb25,
-    presetThumbnails: { "bag-tag": preset25_0, "classic": preset25_1, "flat-inlay": preset25_2, "no-ams": preset25_3, "script": preset25_4, "three-colour": preset25_5 },
+    thumbnail: thumb26,
+    presetThumbnails: { "bag-tag": preset26_0, "classic": preset26_1, "flat-inlay": preset26_2, "no-ams": preset26_3, "script": preset26_4, "three-colour": preset26_5 },
   },
   {
     manifest: {"id":"pen-topper","name":"Pen Topper","summary":"Name toppers that push onto a pen, pencil, stylus, straw or drawstring: a socket sized to what you own, with grip ribs, in any font, with a symbol.","version":"1.0.0","engine":"manifold","process":"3d-print","category":"gifts","tags":["pen","pencil","topper","name","school","gift"],"exports":["3mf","stl","obj","zip"],"supersedes":["pen-topper"],"credits":"Feature set after the Vostok Labs Pen Topper Generator; geometry written for Print Factory.","license":"MIT"},
     load: () => import('../../../modules/pen-topper/src/index'),
-    thumbnail: thumb26,
-    presetThumbnails: { "classic": preset26_0, "drawstring": preset26_1, "heart": preset26_2, "pencil": preset26_3, "straw": preset26_4, "stylus": preset26_5, "two-lines": preset26_6 },
+    thumbnail: thumb27,
+    presetThumbnails: { "classic": preset27_0, "drawstring": preset27_1, "heart": preset27_2, "pencil": preset27_3, "straw": preset27_4, "stylus": preset27_5, "two-lines": preset27_6 },
   },
   {
     manifest: {"id":"photo-frame","name":"Photo Frame","summary":"One-piece photo frames for an instant print or a small paper photo: rectangles, arches, scallops, ric-rac and squiggles, with words, a crest, bold patterns and a stand; song plaques, social posts, and ledges, pebbles and hearts a print stands in.","version":"1.0.0","related":[{"id":"frame-kit","name":"Frame Kit","why":"larger frames printed in four mitred pieces that snap together, with mouldings, textures and inlays"}],"engine":"manifold","process":"3d-print","category":"gifts","tags":["photo","frame","picture","instax","gift","fridge magnet","multicolour"],"exports":["3mf","stl","zip"],"credits":"Feature set after the Vostok Labs Photo Frames Studio; every shape, pattern and stand written for Print Factory.","license":"MIT","thumbnail":{"zoom":1.3},"gallery":{"categories":[{"id":"classic","label":"Classic"},{"id":"patterns","label":"Shapes & patterns"},{"id":"gifts","label":"Gifts"},{"id":"holders","label":"Songs, posts & holders"}]}},
     load: () => import('../../../modules/photo-frame/src/index'),
-    thumbnail: thumb27,
-    presetThumbnails: { "arch": preset27_0, "blobs": preset27_1, "block": preset27_2, "charm": preset27_3, "checks": preset27_4, "classic": preset27_5, "deco": preset27_6, "heart": preset27_7, "i-love-you": preset27_8, "ledge": preset27_9, "pebble": preset27_10, "plain": preset27_11, "post": preset27_12, "ric-rac": preset27_13, "scallop": preset27_14, "shadow-box": preset27_15, "slim": preset27_16, "snapshot": preset27_17, "soft": preset27_18, "song": preset27_19, "squiggle": preset27_20, "starry": preset27_21, "stripes": preset27_22, "studio": preset27_23, "sweetheart": preset27_24, "swirl": preset27_25, "wedding": preset27_26 },
+    thumbnail: thumb28,
+    presetThumbnails: { "arch": preset28_0, "blobs": preset28_1, "block": preset28_2, "charm": preset28_3, "checks": preset28_4, "classic": preset28_5, "deco": preset28_6, "heart": preset28_7, "i-love-you": preset28_8, "ledge": preset28_9, "pebble": preset28_10, "plain": preset28_11, "post": preset28_12, "ric-rac": preset28_13, "scallop": preset28_14, "shadow-box": preset28_15, "slim": preset28_16, "snapshot": preset28_17, "soft": preset28_18, "song": preset28_19, "squiggle": preset28_20, "starry": preset28_21, "stripes": preset28_22, "studio": preset28_23, "sweetheart": preset28_24, "swirl": preset28_25, "wedding": preset28_26 },
   },
   {
     manifest: {"id":"plant-pot","name":"Plant Pot","summary":"Plant pots and matching drip trays: round, polygonal, fluted or scalloped, straight or twisted, with drainage holes.","version":"1.0.0","engine":"manifold","process":"3d-print","category":"home","tags":["plant","pot","planter","tray","saucer","garden","vase"],"exports":["3mf","stl","zip"],"license":"MIT"},
     load: () => import('../../../modules/plant-pot/src/index'),
-    thumbnail: thumb28,
-    presetThumbnails: { "cover": preset28_0, "default": preset28_1, "hex-twist": preset28_2, "spiral": preset28_3, "square": preset28_4, "succulent": preset28_5, "terracotta": preset28_6, "tiny": preset28_7, "tray-only": preset28_8 },
+    thumbnail: thumb29,
+    presetThumbnails: { "cover": preset29_0, "default": preset29_1, "hex-twist": preset29_2, "spiral": preset29_3, "square": preset29_4, "succulent": preset29_5, "terracotta": preset29_6, "tiny": preset29_7, "tray-only": preset29_8 },
   },
   {
     manifest: {"id":"screw-container","name":"Screw-Top Container","summary":"Jars, bottles, capsules and stacking tiers with lids that screw on: any size, round or polygonal, printed without supports.","version":"1.0.0","engine":"manifold","process":"3d-print","category":"storage","tags":["container","jar","thread","screw","lid","storage","stack"],"exports":["3mf","stl","zip"],"license":"MIT"},
     load: () => import('../../../modules/screw-container/src/index'),
-    thumbnail: thumb29,
-    presetThumbnails: { "bottle": preset29_0, "canister": preset29_1, "capsule": preset29_2, "hex-jar": preset29_3, "kitchen-jar": preset29_4, "parts-tower": preset29_5, "pill-stack": preset29_6, "spice": preset29_7, "square-tub": preset29_8, "tea-tins": preset29_9 },
+    thumbnail: thumb30,
+    presetThumbnails: { "bottle": preset30_0, "canister": preset30_1, "capsule": preset30_2, "hex-jar": preset30_3, "kitchen-jar": preset30_4, "parts-tower": preset30_5, "pill-stack": preset30_6, "spice": preset30_7, "square-tub": preset30_8, "tea-tins": preset30_9 },
   },
   {
     manifest: {"id":"suncatcher","name":"Stained-Glass Suncatcher","summary":"Suncatchers and window panels like stained glass: a picture traced into coloured panes, or a rose window or harlequin pattern, held in dark lead lines with a hanging loop, printed in translucent filament or filled with resin.","version":"1.0.0","added":"0.9.0","related":[{"id":"lithophane","name":"Lithophane","why":"photos that appear when lit from behind"}],"engine":"manifold","process":"3d-print","category":"home","tags":["suncatcher","stained glass","window","translucent","multicolour","picture","gift"],"exports":["3mf","stl","zip"],"license":"MIT","backlit":true,"thumbnail":{"preset":"rose","zoom":1.15},"screenshots":["rose","harlequin","arch","resin"]},
     load: () => import('../../../modules/suncatcher/src/index'),
-    thumbnail: thumb30,
-    presetThumbnails: { "arch": preset30_0, "harlequin": preset30_1, "paint": preset30_2, "picture": preset30_3, "resin": preset30_4, "rose-large": preset30_5, "rose": preset30_6 },
+    thumbnail: thumb31,
+    presetThumbnails: { "arch": preset31_0, "harlequin": preset31_1, "paint": preset31_2, "picture": preset31_3, "resin": preset31_4, "rose-large": preset31_5, "rose": preset31_6 },
   },
   {
     manifest: {"id":"swatch","name":"Filament Swatch","summary":"Swatch cards for every spool, with the name, temperatures and a staircase of layer thicknesses to show how it lets light through, and a fit-test card that tells you the fit offset for Settings.","version":"1.0.0","added":"0.9.0","engine":"manifold","process":"3d-print","category":"mechanical","tags":["filament","swatch","colour","sample","calibration","fit test","tolerance","workshop"],"exports":["3mf","stl","zip"],"license":"MIT","thumbnail":{"preset":"pla-red","zoom":1.2},"screenshots":["pla-red","petg","fit-test"]},
     load: () => import('../../../modules/swatch/src/index'),
-    thumbnail: thumb31,
+    thumbnail: thumb32,
   },
   {
     manifest: {"id":"tool-insert","name":"Tool Drawer Insert","summary":"Drawer inserts with a pocket for every tool, traced from a photo of the tools on a sheet of paper: finger notches, a contrasting top layer that shows what is missing, any size.","version":"1.0.0","added":"0.9.0","engine":"manifold","process":"3d-print","category":"storage","tags":["tools","drawer","insert","shadow board","organiser","workshop","photo"],"exports":["3mf","stl","zip"],"license":"MIT","thumbnail":{"preset":"pliers","zoom":1.1},"screenshots":["pliers","shadow"]},
     load: () => import('../../../modules/tool-insert/src/index'),
-    thumbnail: thumb32,
+    thumbnail: thumb33,
   },
   {
     manifest: {"id":"wax-seal","name":"Wax Seal and Stamp","summary":"Wax seals with a monogram, a symbol or words, cut in reverse so the impression reads true, on a knob or a turned handle; and rectangular stamps for ink, clay and soap.","version":"1.0.0","added":"0.9.0","engine":"manifold","process":"3d-print","category":"gifts","tags":["wax seal","stamp","monogram","seal","clay","soap","wedding","stationery"],"exports":["3mf","stl","zip"],"license":"MIT","thumbnail":{"preset":"head","zoom":1.2},"screenshots":["monogram","symbol","address"],"gallery":{"view":"top"}},
     load: () => import('../../../modules/wax-seal/src/index'),
-    thumbnail: thumb33,
-    presetThumbnails: { "address": preset33_0, "clay": preset33_1, "head": preset33_2, "monogram": preset33_3, "symbol": preset33_4, "wedding": preset33_5 },
+    thumbnail: thumb34,
+    presetThumbnails: { "address": preset34_0, "clay": preset34_1, "head": preset34_2, "monogram": preset34_3, "symbol": preset34_4, "wedding": preset34_5 },
   },
 ];

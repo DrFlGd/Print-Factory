@@ -16,7 +16,7 @@
     {
       "id": "print-factory",
       "name": "Print Factory",
-      "summary": "All 34 Print Factory generators in one app.",
+      "summary": "All 35 Print Factory generators in one app.",
       "process": "tool",
       "category": "collections",
       "icon": "apps/hub/public/favicon.svg",
@@ -1341,6 +1341,66 @@
         "modules/laser-studio/screenshots/1.jpg",
         "modules/laser-studio/screenshots/2.jpg",
         "modules/laser-studio/screenshots/3.jpg"
+      ]
+    },
+    {
+      "id": "pf-layer-art",
+      "name": "Colour Layer Art",
+      "version": "1.0.0",
+      "summary": "Photos as layered colour prints: brightness becomes height, and two to four filaments stacked from dark to light blend through each other into a picture. Separate parts for a multi-colour printer, or colour changes for any printer.",
+      "process": "3d-print",
+      "exports": [
+        "3mf",
+        "stl"
+      ],
+      "distributions": [
+        {
+          "kind": "bundle",
+          "label": "Build from source",
+          "from": {
+            "type": "repo",
+            "repo": "DrFlGd/Print-Factory"
+          },
+          "entry": "index.html#/m/layer-art",
+          "build": {
+            "output": "dist",
+            "steps": [
+              [
+                "npm",
+                "run",
+                "build"
+              ]
+            ]
+          }
+        },
+        {
+          "kind": "bundle",
+          "label": "Install release",
+          "from": {
+            "type": "release",
+            "tag": "web-*",
+            "asset": "print-factory-web-*.zip"
+          },
+          "entry": "index.html#/m/layer-art"
+        }
+      ],
+      "category": "home",
+      "tags": [
+        "photo",
+        "picture",
+        "wall art",
+        "multicolour",
+        "filament painting",
+        "heightmap",
+        "gift"
+      ],
+      "license": "MIT",
+      "icon": "modules/layer-art/thumbnail.png",
+      "screenshots": [
+        "modules/layer-art/screenshots/1.jpg",
+        "modules/layer-art/screenshots/2.jpg",
+        "modules/layer-art/screenshots/3.jpg",
+        "modules/layer-art/screenshots/4.jpg"
       ]
     },
     {

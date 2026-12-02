@@ -441,6 +441,18 @@ importers:
         specifier: workspace:*
         version: link:../../packages/export
 
+  modules/layer-art:
+    dependencies:
+      '@pf/core':
+        specifier: workspace:*
+        version: link:../../packages/core
+      '@pf/engine-manifold':
+        specifier: workspace:*
+        version: link:../../engines/manifold
+      '@pf/shell':
+        specifier: workspace:*
+        version: link:../../packages/shell
+
   modules/led-lightbox:
     dependencies:
       '@pf/core':

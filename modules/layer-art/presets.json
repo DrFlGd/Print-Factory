@@ -1,0 +1,7 @@
+[
+  {"id": "sunset", "name": "Three colours", "description": "Black, red and amber: a warm sunset", "values": {}},
+  {"id": "mono", "name": "Black and white", "description": "Two colours, like a pencil drawing", "values": {"colours": 2, "start2": 45, "color2": [245, 245, 240], "relief": 2}},
+  {"id": "four", "name": "Four colours", "description": "Black, blue, teal and white, with a frame", "values": {"colours": 4, "start2": 25, "start3": 55, "start4": 80, "color2": [30, 60, 140], "color3": [60, 170, 170], "color4": [250, 250, 245], "frame": 4, "relief": 3}},
+  {"id": "sepia", "name": "Sepia", "description": "Brown, tan and cream, soft midtones", "values": {"color1": [60, 35, 20], "color2": [170, 120, 70], "color3": [245, 230, 200], "gamma": 0.8}},
+  {"id": "negative", "name": "Light on dark", "description": "Inverted: a white base under black", "values": {"invert": true, "colours": 2, "color1": [245, 245, 240], "color2": [20, 20, 24], "start2": 40}}
+]
