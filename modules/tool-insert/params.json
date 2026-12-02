@@ -1,0 +1,249 @@
+{
+  "groups": [
+    {
+      "name": "Scale",
+      "summary": "{scaleBy}"
+    },
+    {
+      "name": "Pockets",
+      "summary": "{pocketDepth} mm deep · {clearance} mm clearance"
+    },
+    {
+      "name": "Insert",
+      "summary": "{sizeBy}"
+    },
+    {
+      "name": "Colours"
+    }
+  ],
+  "parameters": [
+    {
+      "name": "scaleBy",
+      "label": "Scale by",
+      "type": "enum",
+      "default": "photo",
+      "group": "Scale",
+      "options": [
+        {
+          "value": "photo",
+          "label": "The width of the photo"
+        },
+        {
+          "value": "tools",
+          "label": "The width of the tools"
+        }
+      ],
+      "description": "Photograph the tools from straight above on a sheet of paper, cropped to the paper's edges, and give the paper's width (297 mm for A4 on its side). Or measure across all the tools from left to right."
+    },
+    {
+      "name": "photoWidth",
+      "label": "Photo width",
+      "type": "number",
+      "default": 297,
+      "min": 20,
+      "max": 1000,
+      "step": 0.5,
+      "unit": "mm",
+      "widget": "number",
+      "group": "Scale",
+      "showIf": "scaleBy == 'photo'"
+    },
+    {
+      "name": "toolsWidth",
+      "label": "Tools measure",
+      "type": "number",
+      "default": 180,
+      "min": 10,
+      "max": 1000,
+      "step": 0.5,
+      "unit": "mm",
+      "widget": "number",
+      "group": "Scale",
+      "showIf": "scaleBy == 'tools'",
+      "description": "From the left edge of the leftmost tool to the right edge of the rightmost."
+    },
+    {
+      "name": "clearance",
+      "label": "Clearance",
+      "type": "number",
+      "default": 1,
+      "min": 0.2,
+      "max": 5,
+      "step": 0.1,
+      "unit": "mm",
+      "group": "Pockets",
+      "clearance": true,
+      "description": "Added all round each tool. Photos lose a little at the edges, so 1 mm is a good start."
+    },
+    {
+      "name": "pocketDepth",
+      "label": "Pocket depth",
+      "type": "number",
+      "default": 12,
+      "min": 2,
+      "max": 60,
+      "step": 0.5,
+      "unit": "mm",
+      "group": "Pockets",
+      "description": "About half the thickness of the thickest tool holds it well."
+    },
+    {
+      "name": "notches",
+      "label": "Finger notches",
+      "type": "boolean",
+      "default": true,
+      "group": "Pockets",
+      "description": "A round cut halfway along the top and bottom edge of each pocket, to get a finger under the tool."
+    },
+    {
+      "name": "notchSize",
+      "label": "Notch diameter",
+      "type": "number",
+      "default": 22,
+      "min": 10,
+      "max": 40,
+      "step": 1,
+      "unit": "mm",
+      "group": "Pockets",
+      "advanced": true,
+      "showIf": "notches"
+    },
+    {
+      "name": "smoothing",
+      "label": "Smoothing",
+      "type": "number",
+      "default": 1.5,
+      "min": 0,
+      "max": 6,
+      "step": 0.1,
+      "unit": "mm",
+      "group": "Pockets",
+      "advanced": true,
+      "description": "Rounds off nicks and specks from the photo; corners tighter than this are rounded."
+    },
+    {
+      "name": "minTool",
+      "label": "Ignore specks under",
+      "type": "number",
+      "default": 60,
+      "min": 0,
+      "max": 2000,
+      "step": 10,
+      "unit": "mm",
+      "group": "Pockets",
+      "advanced": true,
+      "description": "Shapes smaller than this many square millimetres are dust or shadow, not tools."
+    },
+    {
+      "name": "sizeBy",
+      "label": "Size",
+      "type": "enum",
+      "default": "fit",
+      "group": "Insert",
+      "options": [
+        {
+          "value": "fit",
+          "label": "Fit round the tools"
+        },
+        {
+          "value": "fixed",
+          "label": "Fill a drawer"
+        }
+      ]
+    },
+    {
+      "name": "margin",
+      "label": "Margin",
+      "type": "number",
+      "default": 12,
+      "min": 3,
+      "max": 50,
+      "step": 0.5,
+      "unit": "mm",
+      "group": "Insert",
+      "showIf": "sizeBy == 'fit'"
+    },
+    {
+      "name": "insertWidth",
+      "label": "Drawer width",
+      "type": "number",
+      "default": 300,
+      "min": 30,
+      "max": 1000,
+      "step": 0.5,
+      "unit": "mm",
+      "widget": "number",
+      "group": "Insert",
+      "showIf": "sizeBy == 'fixed'",
+      "description": "Inside the drawer. The insert comes out 1 mm smaller and the tools sit in the middle."
+    },
+    {
+      "name": "insertDepth",
+      "label": "Drawer depth",
+      "type": "number",
+      "default": 200,
+      "min": 30,
+      "max": 1000,
+      "step": 0.5,
+      "unit": "mm",
+      "widget": "number",
+      "group": "Insert",
+      "showIf": "sizeBy == 'fixed'"
+    },
+    {
+      "name": "floor",
+      "label": "Floor",
+      "type": "number",
+      "default": 2,
+      "min": 0.8,
+      "max": 10,
+      "step": 0.2,
+      "unit": "mm",
+      "group": "Insert",
+      "description": "Plastic under the pockets."
+    },
+    {
+      "name": "corner",
+      "label": "Corner radius",
+      "type": "number",
+      "default": 4,
+      "min": 0,
+      "max": 30,
+      "step": 0.5,
+      "unit": "mm",
+      "group": "Insert",
+      "advanced": true
+    },
+    {
+      "name": "bodyColor",
+      "label": "Insert",
+      "type": "color",
+      "default": [
+        60,
+        62,
+        68
+      ],
+      "group": "Colours"
+    },
+    {
+      "name": "topLayer",
+      "label": "Contrasting top",
+      "type": "boolean",
+      "default": false,
+      "group": "Colours",
+      "description": "The top 1.2 mm in a second colour, so an empty pocket stands out like a shadow board."
+    },
+    {
+      "name": "topColor",
+      "label": "Top",
+      "type": "color",
+      "default": [
+        235,
+        90,
+        40
+      ],
+      "group": "Colours",
+      "showIf": "topLayer"
+    }
+  ]
+}

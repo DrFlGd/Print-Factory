@@ -1,0 +1,15 @@
+{
+  "id": "tool-insert",
+  "name": "Tool Drawer Insert",
+  "summary": "Drawer inserts with a pocket for every tool, traced from a photo of the tools on a sheet of paper: finger notches, a contrasting top layer that shows what is missing, any size.",
+  "version": "1.0.0",
+  "added": "0.9.0",
+  "engine": "manifold",
+  "process": "3d-print",
+  "category": "storage",
+  "tags": ["tools", "drawer", "insert", "shadow board", "organiser", "workshop", "photo"],
+  "exports": ["3mf", "stl", "zip"],
+  "license": "MIT",
+  "thumbnail": { "preset": "pliers", "zoom": 1.1 },
+  "screenshots": ["pliers", "shadow"]
+}

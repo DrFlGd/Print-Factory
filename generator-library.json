@@ -16,7 +16,7 @@
     {
       "id": "print-factory",
       "name": "Print Factory",
-      "summary": "All 31 Print Factory generators in one app.",
+      "summary": "All 32 Print Factory generators in one app.",
       "process": "tool",
       "category": "collections",
       "icon": "apps/hub/public/favicon.svg",
@@ -1946,6 +1946,65 @@
         "modules/swatch/screenshots/2.jpg",
         "modules/swatch/screenshots/3.jpg",
         "modules/swatch/screenshots/4.jpg"
+      ]
+    },
+    {
+      "id": "pf-tool-insert",
+      "name": "Tool Drawer Insert",
+      "version": "1.0.0",
+      "summary": "Drawer inserts with a pocket for every tool, traced from a photo of the tools on a sheet of paper: finger notches, a contrasting top layer that shows what is missing, any size.",
+      "process": "3d-print",
+      "exports": [
+        "3mf",
+        "stl"
+      ],
+      "distributions": [
+        {
+          "kind": "bundle",
+          "label": "Build from source",
+          "from": {
+            "type": "repo",
+            "repo": "DrFlGd/Print-Factory"
+          },
+          "entry": "index.html#/m/tool-insert",
+          "build": {
+            "output": "dist",
+            "steps": [
+              [
+                "npm",
+                "run",
+                "build"
+              ]
+            ]
+          }
+        },
+        {
+          "kind": "bundle",
+          "label": "Install release",
+          "from": {
+            "type": "release",
+            "tag": "web-*",
+            "asset": "print-factory-web-*.zip"
+          },
+          "entry": "index.html#/m/tool-insert"
+        }
+      ],
+      "category": "storage",
+      "tags": [
+        "tools",
+        "drawer",
+        "insert",
+        "shadow board",
+        "organiser",
+        "workshop",
+        "photo"
+      ],
+      "license": "MIT",
+      "icon": "modules/tool-insert/thumbnail.png",
+      "screenshots": [
+        "modules/tool-insert/screenshots/1.jpg",
+        "modules/tool-insert/screenshots/2.jpg",
+        "modules/tool-insert/screenshots/3.jpg"
       ]
     }
   ]

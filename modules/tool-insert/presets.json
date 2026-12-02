@@ -1,0 +1,6 @@
+[
+  {"id": "pliers", "name": "Hand tools", "description": "Pockets 12 mm deep with finger notches", "values": {}},
+  {"id": "shadow", "name": "Shadow board", "description": "An orange top layer that shows which tool is out", "values": {"topLayer": true, "bodyColor": [40, 40, 44]}},
+  {"id": "drawer", "name": "Fill a drawer", "description": "The tools centred in a 300 × 200 mm insert", "values": {"sizeBy": "fixed", "bodyColor": [30, 90, 160]}},
+  {"id": "shallow", "name": "Shallow tray", "description": "6 mm pockets for flat tools, no notches", "values": {"pocketDepth": 6, "notches": false, "floor": 1.6, "bodyColor": [200, 200, 195]}}
+]
