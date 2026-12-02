@@ -3,7 +3,7 @@
   "name": "Gridfinity Bins",
   "summary": "Gridfinity bins and baseplates to any size: compartments, scoops, label shelves with engraved or inlaid names, magnet and screw holes, and baseplates sized to a drawer and split to fit the bed.",
   "version": "1.0.0",
-  "added": "0.9.0",
+  "added": "0.10.0",
   "related": [{"id": "label", "name": "Bin Label", "why": "icon and text labels for a drawer full of bins"}],
   "engine": "manifold",
   "process": "3d-print",

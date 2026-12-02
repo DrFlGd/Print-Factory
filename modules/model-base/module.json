@@ -3,7 +3,7 @@
   "name": "Display Base",
   "summary": "A base for any model you load: round, oval, square or hexagonal plinths sized to its footprint, with a name plate, magnet holes, and a socket so the model prints apart and glues in.",
   "version": "1.0.0",
-  "added": "0.9.0",
+  "added": "0.10.0",
   "engine": "manifold",
   "process": "3d-print",
   "category": "gifts",

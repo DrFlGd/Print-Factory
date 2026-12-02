@@ -3,7 +3,7 @@
   "name": "Wax Seal and Stamp",
   "summary": "Wax seals with a monogram, a symbol or words, cut in reverse so the impression reads true, on a knob or a turned handle; and rectangular stamps for ink, clay and soap.",
   "version": "1.0.0",
-  "added": "0.9.0",
+  "added": "0.10.0",
   "engine": "manifold",
   "process": "3d-print",
   "category": "gifts",
