@@ -12,6 +12,7 @@ import type { ColourOverrides } from './build';
 export function ui(api: ModuleUI): () => void {
   const offImage = imageInput(api, {
     panelTitle: 'Picture',
+    sample: { id: 'bubble-pop', emoji: 'noto-color:2764' },
     title: 'Prepare the picture',
     maxColors: 6,
     hint: 'Optional. PNG, JPG, WebP or SVG; it goes on the flat face. Set Shape to Follow the picture to cut the body round it.',

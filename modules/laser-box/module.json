@@ -25,5 +25,5 @@
   ],
   "credits": "Feature set after the Vostok Labs Laser Box; the joint model, box styles, patterns and packing written for Print Factory.",
   "license": "MIT",
-  "view": "3d"
+  "view": "2d"
 }

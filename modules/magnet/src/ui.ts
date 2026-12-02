@@ -14,6 +14,7 @@ const LEVELS = ['Flush', 'Raised 1', 'Raised 2', 'Raised 3', 'Raised 4'];
 export function ui(api: ModuleUI): () => void {
   const offImage = imageInput(api, {
     panelTitle: 'Picture',
+    sample: { id: 'magnet', emoji: 'noto-color:1f33b' },
     title: 'Prepare the picture',
     maxColors: 8,
     hint: 'PNG, JPG, WebP or SVG. Logos and flat artwork work best.',

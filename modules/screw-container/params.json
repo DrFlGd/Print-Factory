@@ -1,19 +1,19 @@
 {
  "groups": [
-  "Product",
-  "Body",
-  "Thread",
-  "Lid",
-  "Output",
-  "Colours"
- ],
+    "What to make",
+    "Body",
+    "Thread",
+    "Lid",
+    "Colours",
+    "Printing"
+  ],
  "parameters": [
   {
    "name": "product",
-   "label": "Make",
+   "label": "What to make",
    "type": "enum",
    "default": "jar",
-   "group": "Product",
+   "group": "What to make",
    "options": [
     {
      "value": "jar",
@@ -36,7 +36,7 @@
    "min": 2,
    "max": 8,
    "step": 1,
-   "group": "Product",
+   "group": "What to make",
    "showIf": "product == 'stack'"
   },
   {
@@ -366,7 +366,7 @@
    "label": "Detail",
    "type": "enum",
    "default": "standard",
-   "group": "Output",
+   "group": "Printing",
    "options": [
     {
      "value": "draft",

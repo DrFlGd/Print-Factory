@@ -263,7 +263,7 @@ export function createStage(host: HTMLElement, opts: StageOptions = {}): Stage {
   let drag: { s0: number; v0: number } | null = null;
   const label = document.createElement('div');
   label.className = 'pf-handle-label';
-  label.style.cssText = 'position:absolute;pointer-events:none;padding:2px 7px;border-radius:6px;font:600 12px/1.5 system-ui,sans-serif;background:#e0592a;color:#fff;white-space:nowrap;transform:translate(10px,-50%);display:none;z-index:2';
+  label.style.cssText = 'position:absolute;pointer-events:none;padding:2px 7px;border-radius:6px;font:600 12px/1.5 system-ui,sans-serif;background:#c94a1e;color:#fff;white-space:nowrap;transform:translate(10px,-50%);display:none;z-index:2';
   host.appendChild(label);
 
   const snap = (g: Grip, v: number) => {

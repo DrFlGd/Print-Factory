@@ -18,9 +18,9 @@
       { "value": "dual", "label": "Two positioned side holes" }
     ] },
     { "name": "holeDiameter", "label": "Cable hole", "type": "number", "default": 5, "min": 2, "max": 10, "step": 0.1, "unit": "mm", "group": "Wiring", "showIf": "wireExit != 'none'" },
-    { "name": "hole1Angle", "label": "Hole 1 angle", "type": "integer", "default": 0, "min": 0, "max": 359, "step": 1, "unit": "°", "group": "Wiring", "showIf": "wireExit == 'single' || wireExit == 'dual'", "description": "Seen from the front: 0° right, 90° top, 180° left, 270° bottom." },
+    { "name": "hole1Angle", "label": "Hole 1 angle", "type": "integer", "default": 0, "min": 0, "max": 359, "step": 1, "unit": "deg", "group": "Wiring", "showIf": "wireExit == 'single' || wireExit == 'dual'", "description": "Seen from the front: 0° right, 90° top, 180° left, 270° bottom." },
     { "name": "hole1Depth", "label": "Hole 1 from back", "type": "integer", "default": 35, "min": 0, "max": 100, "step": 1, "unit": "%", "group": "Wiring", "showIf": "wireExit == 'single' || wireExit == 'dual'" },
-    { "name": "hole2Angle", "label": "Hole 2 angle", "type": "integer", "default": 180, "min": 0, "max": 359, "step": 1, "unit": "°", "group": "Wiring", "showIf": "wireExit == 'dual'" },
+    { "name": "hole2Angle", "label": "Hole 2 angle", "type": "integer", "default": 180, "min": 0, "max": 359, "step": 1, "unit": "deg", "group": "Wiring", "showIf": "wireExit == 'dual'" },
     { "name": "hole2Depth", "label": "Hole 2 from back", "type": "integer", "default": 35, "min": 0, "max": 100, "step": 1, "unit": "%", "group": "Wiring", "showIf": "wireExit == 'dual'" },
 
     { "name": "diffuserThickness", "label": "Diffuser thickness", "type": "number", "default": 1.2, "min": 0.6, "max": 3, "step": 0.1, "unit": "mm", "group": "Diffuser", "description": "The whole cover, including its 0.4 mm colour face." },

@@ -3,6 +3,8 @@
   "name": "Frame Kit",
   "summary": "Picture frames printed in four mitred pieces that snap together at the corners: twelve moulding profiles, wood, stone and rope textures, patterns, words and your own vector art as multi-colour inlays or separate pieces, with a back plate, kickstand and mat.",
   "version": "1.0.0",
+  "added": "0.9.0",
+  "related": [{"id": "photo-frame", "name": "Photo Frame", "why": "one-piece frames for instant film and small prints, with shapes, words and stands"}],
   "engine": "manifold",
   "process": "3d-print",
   "category": "home",

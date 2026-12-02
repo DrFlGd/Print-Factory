@@ -1,12 +1,20 @@
 {
-  "groups": ["Product", "Cable", "Mount", "Winder", "Tag", "Colours"],
+  "groups": [
+    "What to make",
+    "Cable",
+    "Mount",
+    "Winder",
+    "Tag",
+    "Colours"
+  ],
   "parameters": [
     {
       "name": "product",
-      "label": "Make",
+      "description": "A holder that sticks or screws on, a clip for a desk edge, a winder for a coiled cable, or a tag to name one.",
+      "label": "What to make",
       "type": "enum",
       "default": "holder",
-      "group": "Product",
+      "group": "What to make",
       "options": [
         {
           "value": "holder",
@@ -45,6 +53,7 @@
     },
     {
       "name": "cables",
+      "description": "How many cables it holds side by side.",
       "label": "Cables",
       "type": "integer",
       "default": 3,
@@ -56,6 +65,7 @@
     },
     {
       "name": "grip",
+      "description": "Firm grips tighter; use Light for cables you lift out often.",
       "label": "Grip",
       "type": "enum",
       "default": "light",
@@ -121,6 +131,7 @@
     },
     {
       "name": "deskThickness",
+      "description": "Measure the desk or shelf edge the clip pushes onto.",
       "label": "Desk thickness",
       "type": "number",
       "default": 25,

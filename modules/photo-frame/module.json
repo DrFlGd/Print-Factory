@@ -1,8 +1,9 @@
 {
   "id": "photo-frame",
   "name": "Photo Frame",
-  "summary": "Photo frames to print for an instant print or a paper photo: rectangles, arches, scallops, ric-rac and squiggles, with words, a crest, bold patterns and a stand; song plaques, social posts, and ledges, pebbles and hearts a print stands in.",
+  "summary": "One-piece photo frames for an instant print or a small paper photo: rectangles, arches, scallops, ric-rac and squiggles, with words, a crest, bold patterns and a stand; song plaques, social posts, and ledges, pebbles and hearts a print stands in.",
   "version": "1.0.0",
+  "related": [{"id": "frame-kit", "name": "Frame Kit", "why": "larger frames printed in four mitred pieces that snap together, with mouldings, textures and inlays"}],
   "engine": "manifold",
   "process": "3d-print",
   "category": "gifts",

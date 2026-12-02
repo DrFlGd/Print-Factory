@@ -2,16 +2,56 @@
   {
     "id": "default",
     "name": "Numbered cube",
+    "description": "A D6 with six switches and flat numbered panels: the place to start.",
     "values": {}
   },
   {
     "id": "alphabet",
     "name": "Dished alphabet D12",
+    "description": "Twelve round, dished panels lettered A to L, like keycaps.",
     "values": {
       "die": "d12",
       "profile": "dished",
       "shape": "circle",
       "legend": "letters"
+    }
+  },
+  {
+    "id": "d20-faces",
+    "name": "D20 with matching faces",
+    "description": "Triangular panels that follow each face of an icosahedron, numbered 1 to 20.",
+    "values": {
+      "die": "d20",
+      "shape": "face"
+    }
+  },
+  {
+    "id": "d4-pyramid",
+    "name": "Pocket D4",
+    "description": "Four switches on a small pyramid with triangular bevelled panels.",
+    "values": {
+      "die": "d4",
+      "shape": "face",
+      "profile": "bevel"
+    }
+  },
+  {
+    "id": "recessed-d8",
+    "name": "Recessed D8",
+    "description": "Panels sit down into the body so they are harder to knock off.",
+    "values": {
+      "die": "d8",
+      "shape": "face",
+      "recessed": true
+    }
+  },
+  {
+    "id": "blank-hex",
+    "name": "Blank hexagon cube",
+    "description": "Plain hexagonal panels with no labels, for a quiet desk fidget.",
+    "values": {
+      "shape": "hexagon",
+      "legend": "blank"
     }
   }
 ]

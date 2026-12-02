@@ -1,5 +1,11 @@
 {
-  "groups": ["End A (bottom)", "End B (top)", "Body", "Output", "Colour"],
+  "groups": [
+    "End A (bottom)",
+    "End B (top)",
+    "Body",
+    "Colours",
+    "Printing"
+  ],
   "parameters": [
     {
       "name": "aType",
@@ -141,7 +147,7 @@
       "min": 0,
       "max": 3,
       "step": 0.1,
-      "unit": "\u00b0",
+      "unit": "deg",
       "group": "Body",
       "description": "Sockets and spigots taper so they wedge tighter as they go on."
     },
@@ -163,7 +169,7 @@
       "label": "Detail",
       "type": "enum",
       "default": "standard",
-      "group": "Output",
+      "group": "Printing",
       "options": [
         {
           "value": "draft",
@@ -185,7 +191,7 @@
       "label": "Colour",
       "type": "color",
       "default": [74, 144, 164],
-      "group": "Colour",
+      "group": "Colours",
       "palette": [
         [74, 144, 164],
         [38, 38, 44],

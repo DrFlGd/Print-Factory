@@ -45,6 +45,10 @@ export interface MountOptions {
   onSettings?: (token: string) => void;
   /** Pre-rendered template thumbnails by preset id (`modules/<id>/presets/*.webp`). */
   presetThumbnails?: Record<string, string>;
+  /** Pictures on choice cards, by parameter and option value (`modules/<id>/options/`). */
+  optionThumbnails?: Record<string, Record<string, string>>;
+  /** The link to another generator (the hub's `#/m/<id>`); without it, related generators aren't linked. */
+  moduleLink?: (id: string) => string;
 }
 
 export interface Mounted {
@@ -56,7 +60,7 @@ export interface Mounted {
   /** Points the preview camera (for screenshots): a view, and how much closer than the fit. */
   view(preset: ViewPreset, zoom?: number): void;
   /** A PNG data URL of the printable parts, as the template gallery shows them (for `pnpm shots`). */
-  picture(size?: number): Promise<string | null>;
+  picture(size?: number, view?: 'iso' | 'top'): Promise<string | null>;
 }
 
 /** The bed is a mid-grey build plate in both themes, so black and white parts both stand off it. */
@@ -181,6 +185,7 @@ export function mountModule(target: HTMLElement, def: ModuleDefinition, opts: Mo
     sampleText: () => (textParam ? String(values[textParam.name] ?? '') : ''),
     collapsed,
     summaries,
+    ...(opts.optionThumbnails ? { optionPictures: opts.optionThumbnails } : {}),
     onToggleGroup(group, open) {
       if (open) collapsed.delete(group);
       else collapsed.add(group);
@@ -213,6 +218,14 @@ export function mountModule(target: HTMLElement, def: ModuleDefinition, opts: Mo
   const notesBox = h('details', { class: 'pf-group pf-notes-group', open: true, hidden: true }, h('summary', null, 'How to print'), h('div', { class: 'pf-group-body' }, notesList));
   const laser = def.manifest.process === 'laser';
   const about = def.readme ? h('details', { class: 'pf-group pf-about' }, h('summary', null, 'About this generator'), h('div', { class: 'pf-prose', innerHTML: markdown(def.readme) })) : null;
+  const related = opts.moduleLink && def.manifest.related?.length
+    ? h(
+        'section',
+        { class: 'pf-group-static pf-related' },
+        h('h2', { class: 'pf-panel-title' }, 'Related generators'),
+        h('ul', null, ...def.manifest.related.map((r) => h('li', null, h('a', { href: opts.moduleLink!(r.id) }, r.name), `: ${r.why}`))),
+      )
+    : null;
   append(
     right,
     [
@@ -221,16 +234,38 @@ export function mountModule(target: HTMLElement, def: ModuleDefinition, opts: Mo
       h('section', { class: 'pf-group-static pf-export-section' }, h('h2', { class: 'pf-panel-title' }, 'Export'), exportBox, laser ? null : h('label', { class: 'pf-field-label', for: 'pf-printer' }, 'Printer'), laser ? null : bedSelect),
       notesBox,
       rightPanels,
-    about,
+      related,
+      about,
       def.manifest.credits || def.manifest.license ? h('p', { class: 'pf-credits' }, [def.manifest.credits, def.manifest.license && `Licence: ${def.manifest.license}`].filter(Boolean).join(' · ')) : null,
     ],
   );
   bedSelect.id = 'pf-printer';
 
+  const extraExports: Parameters<ModuleUI['addExport']>[0][] = [];
   function renderExports() {
     const formats = available(def, result);
     const blocked = (result?.diagnostics ?? []).some((d) => d.level === 'error') || Boolean(error);
     exportBox.replaceChildren(
+      ...extraExports.map((x) =>
+        h(
+          'button',
+          {
+            type: 'button',
+            class: 'pf-btn pf-export-btn pf-export-extra',
+            disabled: blocked || building || !result,
+            title: x.hint ?? '',
+            onclick: () => {
+              if (!result) return;
+              Promise.resolve(x.run(result)).catch((e: unknown) => toast((e as Error).message, 'error'));
+            },
+          },
+          icon('download'),
+          h('span', null, x.label),
+          x.hint ? h('small', null, x.hint) : null,
+        ),
+      ),
+    );
+    exportBox.prepend(
       ...def.manifest.exports.map((f, i) => {
         const l = formatLabel(f, result);
         return h(
@@ -742,6 +777,15 @@ export function mountModule(target: HTMLElement, def: ModuleDefinition, opts: Mo
       stage?.setBed(null);
       stage?.orbit(phase);
     },
+    addExport(x) {
+      extraExports.push(x);
+      renderExports();
+      return () => {
+        const i = extraExports.indexOf(x);
+        if (i >= 0) extraExports.splice(i, 1);
+        renderExports();
+      };
+    },
   };
 
   /* ---------------------------------------------------------------- template gallery */
@@ -814,10 +858,10 @@ export function mountModule(target: HTMLElement, def: ModuleDefinition, opts: Mo
     setValues: (v) => change(v as Partial<Record<string, ParamValue>>),
     exportFile: doExport,
     view: (preset, zoom) => stage?.fit(preset, zoom),
-    async picture(size = 240) {
+    async picture(size = 240, view) {
       const parts = result ? printable(result.parts) : [];
       if (!parts.length) return null;
-      return renderPicture(parts, { width: size, height: size, view: def.manifest.gallery?.view ?? 'iso' });
+      return renderPicture(parts, { width: size, height: size, view: view ?? def.manifest.gallery?.view ?? 'iso' });
     },
   };
 }

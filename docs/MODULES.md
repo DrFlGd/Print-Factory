@@ -43,6 +43,12 @@ change into your generator.
   a ` · ` part is dropped when its parameter is hidden). `collapsed` folds the section on a
   first visit; `"numbered": true` beside `groups` numbers the sections. For summaries
   that need code, `defineModule({ summaries(values) { … } })`.
+- A group object can be `optional: { "param": "text2", "add": "Add text" }`: the section
+  stays hidden while that parameter has its default, an "Add text" button after the run of
+  such sections shows the next one, and Remove puts the parameter back.
+- Write help (`description`) for at least a fifth of the visible settings; the house-style
+  test checks it. Help shows one line until the field is hovered or in use.
+- Units are `mm`, `deg`, `%`, `x`, `u` or `s` (the form shows `deg` as °).
 - Presets take a `category`; with 6 or more presets the shell shows a template gallery,
   tabbed by the manifest's `gallery.categories` (`gallery.view`: `iso` or `top`). Take
   its pictures with `pnpm build && pnpm shots --presets <id>`, then `pnpm gen`.
@@ -78,6 +84,17 @@ export async function build(ctx: ManifoldContext<Params>): Promise<BuildResult> 
   `ctx.draft` is true while a slider is dragged. Leave the bed check, the colour-slot
   warning and the weight and time estimate to the shell.
 
+## The manifest's extras
+
+- `added` / `updated`: the app version the module arrived in or changed a lot in. The hub
+  shows New or Updated for two minor versions.
+- `related`: `[{ "id", "name", "why" }]`, other generators to consider, linked beside
+  About this generator.
+- `optionPictures`: `[{ "param", "with"?, "view"? }]`, choice cards (`widget: cards`) that
+  show a picture of each option. `pnpm build && pnpm shots --options <id>` renders them into
+  `options/<param>/<value>.webp`, then `pnpm gen`.
+- `view: '2d'` opens the Drawing view first (laser modules).
+
 ## Extra UI
 
 A picture-based module needs one line: `imageInput` adds the Picture panel (choose or
@@ -102,6 +119,9 @@ ui(api) {
   return () => {/* teardown */};
 }
 ```
+
+`api.addExport({ label, hint, run(result) })` adds a download to the Export panel (a 1:1
+PDF template), so modules don't need a download panel of their own.
 
 `api.setInput` hands data that is not a parameter to the build (`ctx.inputs`) and keeps it
 in project files and autosave. `api.onDrop` receives files dropped on the generator.

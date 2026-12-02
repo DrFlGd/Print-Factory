@@ -11,6 +11,10 @@
 
     pnpm build && pnpm shots [module-id …]   (then pnpm gen to list them)
 
+  With --options it pictures the choice cards a manifest lists in optionPictures:
+
+    modules/<id>/options/<param>/<value>.webp   160 × 160
+
   With --presets it takes the template gallery pictures instead, one per preset:
 
     modules/<id>/presets/<preset id>.webp   240 × 240, as the gallery shows the model
@@ -153,7 +157,53 @@ async function presetPictures(id) {
   console.log(`✓ ${id}: ${todo.length} template picture${todo.length === 1 ? '' : 's'}`);
 }
 
+/** Choice card pictures: each option of the manifest's `optionPictures`, as WebP. */
+async function optionPictures(id) {
+  const dir = join(ROOT, 'modules', id);
+  const manifest = JSON.parse(readFileSync(join(dir, 'module.json'), 'utf8'));
+  const schema = JSON.parse(readFileSync(join(dir, 'params.json'), 'utf8'));
+  const defs = Object.fromEntries(schema.parameters.map((q) => [q.name, q.default]));
+  for (const spec of manifest.optionPictures ?? []) {
+    const param = schema.parameters.find((q) => q.name === spec.param);
+    if (!param?.options) throw new Error(`${id}: optionPictures names ${spec.param}, which has no options`);
+    const out = join(dir, 'options', spec.param);
+    mkdirSync(out, { recursive: true });
+    for (const f of readdirSync(out)) if (f.endsWith('.webp') && !param.options.some((o) => `${o.value}.webp` === f)) rmSync(join(out, f));
+    const todo = param.options.filter((o) => flags.has('--force') || !existsSync(join(out, `${o.value}.webp`)));
+    if (!todo.length) {
+      console.log(`✓ ${id}/${spec.param}: all pictures there`);
+      continue;
+    }
+    await page.evaluate(() => localStorage.clear());
+    await page.goto(`${base}#/m/${id}`);
+    await page.waitForSelector('.pf-app');
+    let builds = await waitBuilt(0);
+    for (const o of todo) {
+      const changed = await page.evaluate((v) => {
+        const m = window.__pf.mounted;
+        const differs = Object.entries(v).some(([k, x]) => JSON.stringify(m.state.values[k]) !== JSON.stringify(x));
+        if (differs) m.setValues(v);
+        return differs;
+      }, { ...defs, ...(spec.with ?? {}), [spec.param]: o.value });
+      if (changed) builds = await waitBuilt(builds);
+      const png = await page.evaluate((view) => window.__pf.mounted.picture(160, view), spec.view);
+      if (!png) {
+        console.log(`  ${id}/${spec.param}/${o.value}: nothing printable to picture`);
+        continue;
+      }
+      writeFileSync(join(out, `${o.value}.webp`), await scale(Buffer.from(png.slice(png.indexOf(',') + 1), 'base64'), 160, 160, 'image/webp'));
+    }
+    console.log(`✓ ${id}/${spec.param}: ${todo.length} picture${todo.length === 1 ? '' : 's'}`);
+  }
+}
+
 await page.goto(base);
+if (flags.has('--options')) {
+  for (const id of ids) await optionPictures(id);
+  await browser.close();
+  server.close();
+  process.exit(0);
+}
 if (flags.has('--presets')) {
   for (const id of ids) await presetPictures(id);
   await browser.close();

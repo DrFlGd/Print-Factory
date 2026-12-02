@@ -1,12 +1,12 @@
 [
-  { "id": "default", "name": "Three cables", "values": {} },
-  { "id": "charger-strip", "name": "Phone chargers", "values": { "cableDia": 3.5, "cables": 5, "width": 10 } },
-  { "id": "screw-on", "name": "Screw-on, mains leads", "values": { "cableDia": 8, "cables": 2, "grip": "firm", "mount": "screw", "spacing": 2 } },
-  { "id": "single", "name": "Single clip", "values": { "cables": 1, "width": 10 } },
-  { "id": "desk-edge", "name": "Desk edge", "values": { "product": "desk", "cables": 3, "width": 14 } },
-  { "id": "thin-desk", "name": "Thin desk, one cable", "values": { "product": "desk", "deskThickness": 18, "cables": 1, "cableDia": 6, "jawDepth": 24 } },
-  { "id": "earbuds", "name": "Earbud winder", "values": { "product": "winder", "cableDia": 2, "winderLength": 56, "winderWidth": 28 } },
-  { "id": "charger-winder", "name": "Charger winder", "values": { "product": "winder", "cableDia": 3.5, "winderLength": 90, "winderWidth": 44, "thickness": 3 } },
-  { "id": "tag", "name": "Cable tag", "values": { "product": "tag" } },
-  { "id": "hdmi-tag", "name": "HDMI tag", "values": { "product": "tag", "label": "HDMI", "cableDia": 7, "tagLength": 40, "bodyColor": [0, 92, 175] } }
+  { "id": "default", "name": "Three cables", "description": "A stick-on holder for three cables on a desk or wall.", "values": {} },
+  { "id": "charger-strip", "name": "Phone chargers", "description": "Five slots for phone charging cables along a desk edge or shelf.", "values": { "cableDia": 3.5, "cables": 5, "width": 10 } },
+  { "id": "screw-on", "name": "Screw-on, mains leads", "description": "Screws on and grips two thick mains leads firmly.", "values": { "cableDia": 8, "cables": 2, "grip": "firm", "mount": "screw", "spacing": 2 } },
+  { "id": "single", "name": "Single clip", "description": "One slot for one cable, to stick wherever it keeps falling.", "values": { "cables": 1, "width": 10 } },
+  { "id": "desk-edge", "name": "Desk edge", "description": "Pushes onto a desk edge and holds three cables at the back.", "values": { "product": "desk", "cables": 3, "width": 14 } },
+  { "id": "thin-desk", "name": "Thin desk, one cable", "description": "A clip for an 18 mm shelf or thin desk that holds one cable.", "values": { "product": "desk", "deskThickness": 18, "cables": 1, "cableDia": 6, "jawDepth": 24 } },
+  { "id": "earbuds", "name": "Earbud winder", "description": "A small winder to wrap earbud cables round without tangles.", "values": { "product": "winder", "cableDia": 2, "winderLength": 56, "winderWidth": 28 } },
+  { "id": "charger-winder", "name": "Charger winder", "description": "A larger winder for a coiled phone or laptop charging cable.", "values": { "product": "winder", "cableDia": 3.5, "winderLength": 90, "winderWidth": 44, "thickness": 3 } },
+  { "id": "tag", "name": "Cable tag", "description": "A tag that clips round a cable so you can tell them apart.", "values": { "product": "tag" } },
+  { "id": "hdmi-tag", "name": "HDMI tag", "description": "A blue tag reading HDMI for a 7 mm cable.", "values": { "product": "tag", "label": "HDMI", "cableDia": 7, "tagLength": 40, "bodyColor": [0, 92, 175] } }
 ]

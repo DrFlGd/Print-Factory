@@ -1,6 +1,6 @@
 {
  "groups": [
-  "Make",
+  "What to make",
   "Size",
   "Part settings",
   "Print and fit"
@@ -8,9 +8,9 @@
  "parameters": [
   {
    "name": "mode",
-   "label": "Make",
+   "label": "What to make",
    "type": "enum",
-   "group": "Make",
+   "group": "What to make",
    "default": "part",
    "widget": "cards",
    "options": [
@@ -30,7 +30,7 @@
    "name": "part",
    "label": "Part",
    "type": "enum",
-   "group": "Make",
+   "group": "What to make",
    "default": "gear",
    "showIf": "mode == 'part'",
    "options": [
@@ -340,7 +340,7 @@
    "name": "kit",
    "label": "Kit",
    "type": "enum",
-   "group": "Make",
+   "group": "What to make",
    "default": "starter",
    "showIf": "mode == 'kit'",
    "options": [
@@ -450,7 +450,7 @@
    "name": "kit_view",
    "label": "Show",
    "type": "enum",
-   "group": "Make",
+   "group": "What to make",
    "default": "print",
    "widget": "segmented",
    "description": "Print layout is every part to print. Assembled and Exploded are a picture to build from, with the hardware in grey; not every kit has one.",

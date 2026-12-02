@@ -7,11 +7,12 @@
  * `advanced` sit under "More settings". Double-clicking a label resets that field.
  */
 import type { SymbolParam, ColorParam, EnumParam, Host, NumberParam, Param, ParamSchema, ParamValue, ParamValues, RGB, StringParam, SummaryPart, VectorParam } from '@pf/core';
-import { clampNumber, coerceValue, grouped, hexToRgb, isVisible, labelOf, rgbToHex } from '@pf/core';
+import { clampNumber, coerceValue, grouped, groupSpec, hexToRgb, isVisible, labelOf, rgbToHex } from '@pf/core';
 import { h } from './dom';
 import { fontLabel, fontPreview, pickFont } from './font-picker';
 import { pickSymbol, symbolPreview } from './symbol-picker';
 import { MM_PER_IN, prefs } from './prefs';
+import { colourName } from './colour-name';
 
 export interface FormOptions {
   host: Host;
@@ -24,6 +25,8 @@ export interface FormOptions {
   onToggleGroup?: (group: string, open: boolean) => void;
   /** One-line summaries under the section headings, by group name. */
   summaries?: (values: ParamValues) => Record<string, SummaryPart[]>;
+  /** Pictures on choice cards, by parameter and option value. */
+  optionPictures?: Record<string, Record<string, string>>;
 }
 
 export interface Form {
@@ -101,7 +104,7 @@ export function createForm(schema: ParamSchema, initial: ParamValues, opts: Form
     const slider = p.widget !== 'number' && p.min !== undefined && p.max !== undefined;
     const step = p.step ?? (p.type === 'integer' ? 1 : 0.1);
     const range = slider ? h('input', { type: 'range', class: 'pf-range', min: String(p.min), max: String(p.max), step: String(step), 'aria-label': labelOf(p) }) : null;
-    const box = h('input', { type: 'number', class: 'pf-number', step: 'any', inputMode: 'decimal' });
+    const box = h('input', { type: 'number', class: 'pf-number', step: 'any', inputMode: 'decimal', 'aria-label': slider ? `${labelOf(p)}, exact value` : labelOf(p) });
     const unit = h('span', { class: 'pf-unit' });
     const toDisplay = (mm: number) => (inches(p) ? mm / MM_PER_IN : mm);
     const fromDisplay = (d: number) => (inches(p) ? d * MM_PER_IN : d);
@@ -153,6 +156,7 @@ export function createForm(schema: ParamSchema, initial: ParamValues, opts: Form
       });
       return field(p, sel, (v) => (sel.selectedIndex = Math.max(0, p.options.findIndex((o) => String(o.value) === String(v)))));
     }
+    const pictures = opts.optionPictures?.[p.name];
     const buttons = p.options.map((o) =>
       h(
         'button',
@@ -166,17 +170,35 @@ export function createForm(schema: ParamSchema, initial: ParamValues, opts: Form
             emit(p, o.value);
           },
         },
+        widget === 'cards' && pictures?.[String(o.value)] ? h('img', { class: 'pf-card-picture', src: pictures[String(o.value)]!, alt: '', loading: 'lazy' }) : null,
         h('span', null, o.label ?? String(o.value)),
         widget === 'cards' && o.description ? h('small', null, o.description) : null,
       ),
     );
-    const group = h('div', { class: widget === 'cards' ? 'pf-cards' : 'pf-segmented', role: 'radiogroup', 'aria-label': labelOf(p) }, ...buttons);
-    const set = (v: ParamValue) =>
+    const group = h('div', { class: widget === 'cards' ? `pf-cards ${pictures ? 'pf-cards-pictured' : ''}` : 'pf-segmented', role: 'radiogroup', 'aria-label': labelOf(p) }, ...buttons);
+    // One tab stop for the group; arrow keys move the choice (a radio group).
+    group.addEventListener('keydown', (e) => {
+      const i = buttons.indexOf(e.target as HTMLButtonElement);
+      const dir = e.key === 'ArrowRight' || e.key === 'ArrowDown' ? 1 : e.key === 'ArrowLeft' || e.key === 'ArrowUp' ? -1 : 0;
+      if (i < 0 || !dir) return;
+      e.preventDefault();
+      let j = i;
+      do j = (j + dir + buttons.length) % buttons.length;
+      while (buttons[j]!.hidden && j !== i);
+      buttons[j]!.focus();
+      buttons[j]!.click();
+    });
+    const set = (v: ParamValue) => {
+      let any = false;
       buttons.forEach((b, i) => {
         const on = String(p.options[i]!.value) === String(v);
+        any ||= on;
         b.classList.toggle('pf-on', on);
         b.setAttribute('aria-checked', String(on));
+        b.tabIndex = on ? 0 : -1;
       });
+      if (!any && buttons[0]) buttons[0].tabIndex = 0;
+    };
     return field(p, group, set);
   }
 
@@ -212,7 +234,7 @@ export function createForm(schema: ParamSchema, initial: ParamValues, opts: Form
       if (key === shownFor) return;
       shownFor = key;
       swatches = list.map((c) => {
-        const name = named(c) ?? `Colour ${rgbToHex(c).toUpperCase()}`;
+        const name = named(c) ?? `${colourName(c)} (${rgbToHex(c).toUpperCase()})`;
         const el = h('button', {
           type: 'button',
           class: 'pf-swatch',
@@ -355,6 +377,11 @@ export function createForm(schema: ParamSchema, initial: ParamValues, opts: Form
   }
 
   const sums = new Map<string, HTMLElement>();
+  /** Optional sections, in order, and the ones added this visit but not filled in yet. */
+  const optional: { group: string; param: Param; add: string; sec: HTMLDetailsElement }[] = [];
+  const added = new Set<string>();
+  const inUse = (o: (typeof optional)[number]) =>
+    added.has(o.group) || JSON.stringify(values[o.param.name] ?? null) !== JSON.stringify(coerceValue(o.param, undefined));
   let step = 0;
   for (const { group, params } of grouped(schema)) {
     const main = params.filter((p) => !p.advanced);
@@ -388,6 +415,52 @@ export function createForm(schema: ParamSchema, initial: ParamValues, opts: Form
     const sec = h('details', { class: 'pf-group', open: !opts.collapsed?.has(group), dataset: { group } }, h('summary', null, head), body);
     sec.addEventListener('toggle', () => opts.onToggleGroup?.(group, sec.open));
     root.append(sec);
+    const spec = groupSpec(schema, group)?.optional;
+    const key = spec && schema.parameters.find((p) => p.name === spec.param);
+    if (spec && key) {
+      const o = { group, param: key, add: spec.add, sec };
+      optional.push(o);
+      body.append(
+        h(
+          'button',
+          {
+            type: 'button',
+            class: 'pf-btn pf-btn-small pf-group-remove',
+            onclick: () => {
+              added.delete(group);
+              emit(key, coerceValue(key, undefined));
+              update(values);
+            },
+          },
+          `Remove ${group.toLowerCase()}`,
+        ),
+      );
+    }
+  }
+  // One "Add …" button after the last section of each run.
+  const adders = new Map<string, HTMLButtonElement>();
+  for (const o of optional) {
+    const run = optional.filter((x) => x.add === o.add);
+    if (run[run.length - 1] !== o) continue;
+    const btn = h(
+      'button',
+      {
+        type: 'button',
+        class: 'pf-btn pf-group-add',
+        onclick: () => {
+          const next = run.find((x) => !inUse(x));
+          if (!next) return;
+          added.add(next.group);
+          next.sec.open = true;
+          update(values);
+          next.sec.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+          next.sec.querySelector<HTMLElement>('.pf-group-body input,.pf-group-body select,.pf-group-body textarea,.pf-group-body button')?.focus({ preventScroll: true });
+        },
+      },
+      `+ ${o.add}`,
+    ) as HTMLButtonElement;
+    o.sec.after(btn);
+    adders.set(o.add, btn);
   }
 
   function update(next: ParamValues) {
@@ -404,6 +477,8 @@ export function createForm(schema: ParamSchema, initial: ParamValues, opts: Form
     root.querySelectorAll<HTMLElement>('.pf-group').forEach((g) => {
       g.hidden = ![...g.querySelectorAll<HTMLElement>('.pf-field')].some((f) => !f.hidden);
     });
+    for (const o of optional) if (!inUse(o)) o.sec.hidden = true;
+    for (const [add, btn] of adders) btn.hidden = optional.every((o) => o.add !== add || inUse(o));
     if (opts.summaries) {
       const all = opts.summaries(values);
       for (const [group, el] of sums) renderSummary(el, all[group] ?? []);

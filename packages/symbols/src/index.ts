@@ -8,6 +8,8 @@
  */
 import type { Contour } from '@pf/core';
 import { bounds, parseSvg, scale, translate } from '@pf/shapes';
+import notoUrl from '../data/noto-emoji.json?url';
+import tablerUrl from '../data/tabler-filled.json?url';
 
 export interface SymbolInfo {
   id: string;
@@ -38,11 +40,26 @@ type Module = { default?: BundledSet } | BundledSet;
  */
 const SETS: [prefix: string, load: () => Promise<Module>][] = [
   ['phosphor', () => import('../data/phosphor-hands.json')],
-  ['tabler', () => import('../data/tabler-filled.json')],
-  ['noto', () => import('../data/noto-emoji.json')],
+  // The two big sets are fetched as one JSON file that the page and the build workers share,
+  // rather than a script chunk each bundle would carry its own copy of. Tests read them directly.
+  ['tabler', () => (import.meta.env.MODE === 'test' ? import('../data/tabler-filled.json') : fetchSet(tablerUrl))],
+  ['noto', () => (import.meta.env.MODE === 'test' ? import('../data/noto-emoji.json') : fetchSet(notoUrl))],
 ];
+
+async function fetchSet(url: string): Promise<BundledSet> {
+  const r = await fetch(url);
+  if (!r.ok) throw new Error(`Could not load the symbols (${r.status}).`);
+  return (await r.json()) as BundledSet;
+}
 const loaded = new Map<string, Promise<Entry[]>>();
 const custom = new Map<string, Entry>();
+/** Pictures a module draws itself under its own id (`coin:thumb-up`), for previews only. */
+const modulePictures = new Map<string, string>();
+
+/** Gives previews a picture for a module's own symbol id. Not listed in the picker. */
+export function defineSymbolPicture(id: string, svg: string): void {
+  modulePictures.set(id, svg);
+}
 
 function loadSet(prefix: string): Promise<Entry[]> {
   let p = loaded.get(prefix);
@@ -86,6 +103,8 @@ export async function symbolSvg(id: string, inputs?: Record<string, unknown>): P
   if (typeof fromInputs === 'string') return fromInputs;
   const own = custom.get(id);
   if (own) return own.svg;
+  const drawn = modulePictures.get(id);
+  if (drawn) return drawn;
   const s = await find(id);
   const v = s?.viewBox ?? 24;
   return s ? `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${v} ${v}" fill="currentColor">${s.svg}</svg>` : null;

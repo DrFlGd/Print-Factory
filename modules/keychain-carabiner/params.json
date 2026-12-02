@@ -10,6 +10,7 @@
  "parameters": [
   {
    "name": "hookShape",
+   "description": "The outline of the clip that opens with a sprung gate.",
    "label": "Hook shape",
    "type": "enum",
    "default": "oval",
@@ -153,6 +154,7 @@
   },
   {
    "name": "attach",
+   "description": "What hangs from the hook: a swivel that turns, a fixed loop, or nothing.",
    "label": "Hangs things by",
    "type": "enum",
    "default": "swivel",
@@ -237,7 +239,7 @@
    "min": 0,
    "max": 359,
    "step": 1,
-   "unit": "°",
+   "unit": "deg",
    "group": "Hook symbol",
    "showIf": "icon != ''",
    "description": "0° right, 90° top, 180° left."
@@ -262,7 +264,7 @@
    "min": -180,
    "max": 180,
    "step": 1,
-   "unit": "°",
+   "unit": "deg",
    "group": "Hook symbol",
    "showIf": "icon != ''"
   },
@@ -281,6 +283,7 @@
   },
   {
    "name": "chainMode",
+   "description": "Open links you join by hand, or a chain printed already linked.",
    "label": "Chain",
    "type": "enum",
    "default": "open",
@@ -553,6 +556,7 @@
   },
   {
    "name": "charm",
+   "description": "A flat charm on the end of the chain, with an optional symbol.",
    "label": "Add a charm",
    "type": "boolean",
    "default": false,

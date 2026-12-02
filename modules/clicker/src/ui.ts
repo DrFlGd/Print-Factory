@@ -13,6 +13,7 @@ import type { ColourOverrides } from './build';
 export function ui(api: ModuleUI): () => void {
   const offImage = imageInput(api, {
     panelTitle: 'Picture',
+    sample: { id: 'clicker', emoji: 'noto-color:1f98a' },
     title: 'Prepare the picture',
     maxColors: 6,
     hint: 'PNG, JPG, WebP or SVG; it goes on the cap. Set Cap shape to Follow the picture to cut the cap round it.',
