@@ -16,7 +16,7 @@
     {
       "id": "print-factory",
       "name": "Print Factory",
-      "summary": "All 28 Print Factory generators in one app.",
+      "summary": "All 29 Print Factory generators in one app.",
       "process": "tool",
       "category": "collections",
       "icon": "apps/hub/public/favicon.svg",
@@ -1764,6 +1764,67 @@
         "modules/screw-container/screenshots/1.jpg",
         "modules/screw-container/screenshots/2.jpg",
         "modules/screw-container/screenshots/3.jpg"
+      ]
+    },
+    {
+      "id": "pf-swatch",
+      "name": "Filament Swatch",
+      "version": "1.0.0",
+      "summary": "Swatch cards for every spool, with the name, temperatures and a staircase of layer thicknesses to show how it lets light through, and a fit-test card that tells you the fit offset for Settings.",
+      "process": "3d-print",
+      "exports": [
+        "3mf",
+        "stl"
+      ],
+      "distributions": [
+        {
+          "kind": "bundle",
+          "label": "Build from source",
+          "from": {
+            "type": "repo",
+            "repo": "DrFlGd/Print-Factory"
+          },
+          "entry": "index.html#/m/swatch",
+          "build": {
+            "output": "dist",
+            "steps": [
+              [
+                "npm",
+                "run",
+                "build"
+              ]
+            ]
+          }
+        },
+        {
+          "kind": "bundle",
+          "label": "Install release",
+          "from": {
+            "type": "release",
+            "tag": "web-*",
+            "asset": "print-factory-web-*.zip"
+          },
+          "entry": "index.html#/m/swatch"
+        }
+      ],
+      "category": "mechanical",
+      "tags": [
+        "filament",
+        "swatch",
+        "colour",
+        "sample",
+        "calibration",
+        "fit test",
+        "tolerance",
+        "workshop"
+      ],
+      "license": "MIT",
+      "icon": "modules/swatch/thumbnail.png",
+      "screenshots": [
+        "modules/swatch/screenshots/1.jpg",
+        "modules/swatch/screenshots/2.jpg",
+        "modules/swatch/screenshots/3.jpg",
+        "modules/swatch/screenshots/4.jpg"
       ]
     }
   ]

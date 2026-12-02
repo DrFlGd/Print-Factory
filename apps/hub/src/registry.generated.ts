@@ -26,6 +26,7 @@ import thumb24 from '../../../modules/pen-topper/thumbnail.png';
 import thumb25 from '../../../modules/photo-frame/thumbnail.png';
 import thumb26 from '../../../modules/plant-pot/thumbnail.png';
 import thumb27 from '../../../modules/screw-container/thumbnail.png';
+import thumb28 from '../../../modules/swatch/thumbnail.png';
 import preset1_0 from '../../../modules/bauble/presets/asanoha.webp';
 import preset1_1 from '../../../modules/bauble/presets/deco-onion.webp';
 import preset1_2 from '../../../modules/bauble/presets/easter-egg.webp';
@@ -549,5 +550,10 @@ export const modules: ModuleEntry[] = [
     load: () => import('../../../modules/screw-container/src/index'),
     thumbnail: thumb27,
     presetThumbnails: { "bottle": preset27_0, "canister": preset27_1, "capsule": preset27_2, "hex-jar": preset27_3, "kitchen-jar": preset27_4, "parts-tower": preset27_5, "pill-stack": preset27_6, "spice": preset27_7, "square-tub": preset27_8, "tea-tins": preset27_9 },
+  },
+  {
+    manifest: {"id":"swatch","name":"Filament Swatch","summary":"Swatch cards for every spool, with the name, temperatures and a staircase of layer thicknesses to show how it lets light through, and a fit-test card that tells you the fit offset for Settings.","version":"1.0.0","added":"0.9.0","engine":"manifold","process":"3d-print","category":"mechanical","tags":["filament","swatch","colour","sample","calibration","fit test","tolerance","workshop"],"exports":["3mf","stl","zip"],"license":"MIT","thumbnail":{"preset":"pla-red","zoom":1.2},"screenshots":["pla-red","petg","fit-test"]},
+    load: () => import('../../../modules/swatch/src/index'),
+    thumbnail: thumb28,
   },
 ];
