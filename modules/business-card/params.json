@@ -1,14 +1,14 @@
 {
  "groups": [
-  "Details",
-  "Design",
-  "Logo",
-  "QR code",
-  "Card",
-  "Lettering",
-  "Pattern",
-  "NFC",
-  "Colours"
+   {"name": "Details", "summary": "{name} · {company}"},
+   {"name": "Design", "summary": "{template}"},
+   "Logo",
+   {"name": "QR code", "summary": "{qrKind}"},
+   {"name": "Card", "summary": "{size} · {thickness} mm"},
+   "Lettering",
+   "Pattern",
+   "NFC",
+   {"name": "Colours", "summary": "{cardColor} {inkColor} {accentColor}"}
  ],
  "parameters": [
   {

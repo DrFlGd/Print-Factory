@@ -3,12 +3,14 @@
   "id": "minimal-dark",
   "name": "Minimal, dark and gold",
   "description": "Name, rule and contacts; logo and code on the back.",
+  "category": "simple",
   "values": {}
  },
  {
   "id": "split-cream",
   "name": "Split on cream",
   "description": "A wave of blue holds the name.",
+  "category": "simple",
   "values": {
    "template": "split",
    "cardColor": [
@@ -32,6 +34,7 @@
   "id": "window",
   "name": "Window",
   "description": "A round window right through the card.",
+  "category": "simple",
   "values": {
    "template": "window",
    "cardColor": [
@@ -55,6 +58,7 @@
   "id": "monogram",
   "name": "Monogram",
   "description": "Initials carved through a dark skin into gold.",
+  "category": "simple",
   "values": {
    "template": "monogram",
    "logoMode": "initials"
@@ -64,6 +68,7 @@
   "id": "swoosh",
   "name": "Swoosh",
   "description": "A curve of colour from the edge.",
+  "category": "shapes",
   "values": {
    "template": "swoosh",
    "cardColor": [
@@ -87,6 +92,7 @@
   "id": "orbit",
   "name": "Orbit",
   "description": "A fine ring round the corner.",
+  "category": "shapes",
   "values": {
    "template": "orbit",
    "cardColor": [
@@ -110,6 +116,7 @@
   "id": "sash",
   "name": "Sash",
   "description": "A band corner to corner.",
+  "category": "shapes",
   "values": {
    "template": "sash",
    "cardColor": [
@@ -133,6 +140,7 @@
   "id": "dots",
   "name": "Dots",
   "description": "Discs climbing from the corner round your logo.",
+  "category": "shapes",
   "values": {
    "template": "dots",
    "cardColor": [
@@ -156,6 +164,7 @@
   "id": "split-name",
   "name": "Split name",
   "description": "Your name changes colour across the slant.",
+  "category": "simple",
   "values": {
    "template": "split-name"
   }
@@ -164,6 +173,7 @@
   "id": "band-asanoha",
   "name": "Band of asanoha",
   "description": "A strip of pattern down the side.",
+  "category": "patterns",
   "values": {
    "template": "band",
    "pattern": "asanoha"
@@ -173,6 +183,7 @@
   "id": "half-dahlia",
   "name": "Half dahlia",
   "description": "A dahlia opens from the corner.",
+  "category": "patterns",
   "values": {
    "template": "half",
    "pattern": "dahlia",
@@ -197,6 +208,7 @@
   "id": "framed-diamonds",
   "name": "Framed in diamonds",
   "description": "A pattern frame round the details.",
+  "category": "patterns",
   "values": {
    "template": "framed",
    "pattern": "diamonds"
@@ -206,6 +218,7 @@
   "id": "tall",
   "name": "Tall",
   "description": "Upright, pattern top to bottom.",
+  "category": "patterns",
   "values": {
    "template": "tall",
    "pattern": "asanoha"
@@ -215,6 +228,7 @@
   "id": "logo-tile",
   "name": "Logo tile",
   "description": "Your logo on a tile set into seigaiha waves.",
+  "category": "patterns",
   "values": {
    "template": "logo-tile",
    "pattern": "seigaiha",
@@ -239,6 +253,7 @@
   "id": "texture",
   "name": "Texture",
   "description": "A honeycomb carved into the card: you feel it.",
+  "category": "patterns",
   "values": {
    "template": "texture",
    "pattern": "hexagons",
@@ -260,6 +275,7 @@
   "id": "lattice",
   "name": "Cut lattice",
   "description": "A band of honeycomb cut right through.",
+  "category": "patterns",
   "values": {
    "template": "band",
    "pattern": "hexagons",
@@ -271,6 +287,7 @@
   "id": "corner-qr",
   "name": "Corner QR",
   "description": "The code on the front, for scanning at a glance.",
+  "category": "qr",
   "values": {
    "template": "corner-qr",
    "qrStyle": "rounded",
@@ -290,6 +307,7 @@
   "id": "nfc",
   "name": "NFC tap card",
   "description": "A 25 mm NFC sticker inside; tap it on a phone.",
+  "category": "qr",
   "values": {
    "template": "tap"
   }
@@ -298,6 +316,7 @@
   "id": "scan-back",
   "name": "Scan back",
   "description": "A big code on the back that saves your contact.",
+  "category": "qr",
   "values": {
    "template": "scan-back",
    "qrKind": "contact",
@@ -322,6 +341,7 @@
   "id": "raised-one-sided",
   "name": "Raised, one side",
   "description": "Lettering stands up; one face, one swap.",
+  "category": "simple",
   "values": {
    "twoSided": false,
    "raised": true,

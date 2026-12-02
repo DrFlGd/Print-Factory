@@ -1,20 +1,20 @@
 {
   "groups": [
-    "Picture",
-    "Profile",
-    "Corners",
-    "Texture",
-    "Pattern",
-    "Words and art",
-    "Text 1",
-    "Text 2",
-    "Text 3",
+    {"name": "Picture", "summary": "{photo} · {orientation} · glass {glazing}"},
+    {"name": "Profile", "summary": "{profile} · {width} mm wide · {depth} mm deep"},
+    {"name": "Corners", "summary": "{joint}"},
+    {"name": "Texture", "summary": "{texture}"},
+    {"name": "Pattern", "summary": "{pattern}"},
+    {"name": "Words and art", "summary": "{artStyle}"},
+    {"name": "Text 1", "summary": "{text1}"},
+    {"name": "Text 2", "summary": "{text2}", "collapsed": true},
+    {"name": "Text 3", "summary": "{text3}", "collapsed": true},
     "Graphic 1",
-    "Graphic 2",
-    "Graphic 3",
-    "Back and stand",
-    "Colours",
-    "Preview"
+    {"name": "Graphic 2", "collapsed": true},
+    {"name": "Graphic 3", "collapsed": true},
+    {"name": "Back and stand", "summary": "{stand} · {hanger}"},
+    {"name": "Colours", "summary": "{frameColor} {backColor}"},
+    {"name": "Preview", "summary": "{preview}"}
   ],
   "parameters": [
     {

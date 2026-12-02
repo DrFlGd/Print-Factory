@@ -3,6 +3,7 @@
   "id": "snapshot",
   "name": "Snapshot",
   "description": "An instant mini on a foot, a caption under it",
+  "category": "gifts",
   "values": {
    "photo": "mini",
    "caption": "Summer '26",
@@ -13,6 +14,7 @@
   "id": "arch",
   "name": "Arch",
   "description": "A round-topped frame for a 4 × 6",
+  "category": "patterns",
   "values": {
    "outline": "arch",
    "wordsAt": "none",
@@ -28,6 +30,7 @@
   "id": "block",
   "name": "Block",
   "description": "A frame standing deep in a block",
+  "category": "classic",
   "values": {
    "stand": "block",
    "wordsAt": "none",
@@ -48,6 +51,7 @@
   "id": "soft",
   "name": "Soft",
   "description": "Round corners and a base",
+  "category": "classic",
   "values": {
    "corners": "round",
    "stand": "base",
@@ -74,6 +78,7 @@
   "id": "plain",
   "name": "Plain",
   "description": "Flat and thin, no words",
+  "category": "classic",
   "values": {
    "profile": "flat",
    "border": "thin",
@@ -91,6 +96,7 @@
   "id": "classic",
   "name": "Classic",
   "description": "A bevelled frame with a two-line caption",
+  "category": "classic",
   "values": {
    "caption": "The Smiths",
    "second": "Est. 2019",
@@ -111,6 +117,7 @@
   "id": "studio",
   "name": "Studio",
   "description": "Landscape, thin and square",
+  "category": "classic",
   "values": {
    "orientation": "landscape",
    "border": "thin",
@@ -128,6 +135,7 @@
   "id": "shadow-box",
   "name": "Shadow box",
   "description": "Deep, with a mat in front of the photo",
+  "category": "classic",
   "values": {
    "profile": "deep",
    "photo": "5x7",
@@ -148,6 +156,7 @@
   "id": "scallop",
   "name": "Scallops",
   "description": "A scalloped edge",
+  "category": "patterns",
   "values": {
    "outline": "scallop",
    "wordsAt": "none",
@@ -162,6 +171,7 @@
   "id": "squiggle",
   "name": "Squiggle",
   "description": "A puffy wavy band",
+  "category": "patterns",
   "values": {
    "outline": "squiggle",
    "wordsAt": "none",
@@ -177,6 +187,7 @@
   "id": "ric-rac",
   "name": "Ric-rac",
   "description": "A zigzag edge and a band of trim",
+  "category": "patterns",
   "values": {
    "outline": "ricrac",
    "wordsAt": "none",
@@ -197,6 +208,7 @@
   "id": "checks",
   "name": "Checks",
   "description": "A checkerboard face",
+  "category": "patterns",
   "values": {
    "pattern": "checks",
    "patternSize": 16,
@@ -219,6 +231,7 @@
   "id": "swirl",
   "name": "Swirls",
   "description": "Swirls all over a thick border",
+  "category": "patterns",
   "values": {
    "pattern": "swirls",
    "border": "thick",
@@ -239,6 +252,7 @@
   "id": "blobs",
   "name": "Blobs",
   "description": "Bold blobs, playful",
+  "category": "patterns",
   "values": {
    "pattern": "blobs",
    "patternSize": 18,
@@ -261,6 +275,7 @@
   "id": "stripes",
   "name": "Stripes",
   "description": "Wavy stripes on the slant",
+  "category": "patterns",
   "values": {
    "pattern": "stripes",
    "border": "thick",
@@ -281,6 +296,7 @@
   "id": "deco",
   "name": "Deco",
   "description": "Art-deco fans and a caption",
+  "category": "patterns",
   "values": {
    "pattern": "deco",
    "patternSize": 16,
@@ -304,6 +320,7 @@
   "id": "starry",
   "name": "Starry",
   "description": "Stars round a fridge frame",
+  "category": "patterns",
   "values": {
    "pattern": "stars",
    "stand": "magnets",
@@ -326,6 +343,7 @@
   "id": "wedding",
   "name": "Wedding",
   "description": "A crest with initials and a date",
+  "category": "gifts",
   "values": {
    "crest": true,
    "initials": "A&J",
@@ -349,6 +367,7 @@
   "id": "i-love-you",
   "name": "I love you",
   "description": "Hearts and words",
+  "category": "gifts",
   "values": {
    "pattern": "hearts",
    "patternSize": 12,
@@ -373,6 +392,7 @@
   "id": "sweetheart",
   "name": "Sweetheart",
   "description": "An arch with a crest",
+  "category": "gifts",
   "values": {
    "outline": "arch",
    "crest": true,
@@ -394,6 +414,7 @@
   "id": "song",
   "name": "Song",
   "description": "Your photo over a music player",
+  "category": "holders",
   "values": {
    "product": "song",
    "photo": "isq",
@@ -414,6 +435,7 @@
   "id": "post",
   "name": "Post",
   "description": "Your photo as a social post",
+  "category": "holders",
   "values": {
    "product": "post",
    "photo": "isq",
@@ -433,6 +455,7 @@
   "id": "ledge",
   "name": "Ledge",
   "description": "A ledge a 4 × 6 stands in",
+  "category": "holders",
   "values": {
    "product": "holder",
    "holder": "ledge",
@@ -454,6 +477,7 @@
   "id": "pebble",
   "name": "Pebble",
   "description": "A rounded pebble for an instant print",
+  "category": "holders",
   "values": {
    "product": "holder",
    "holder": "pebble",
@@ -470,6 +494,7 @@
   "id": "heart",
   "name": "Heart",
   "description": "A chunky heart for an instant print",
+  "category": "holders",
   "values": {
    "product": "holder",
    "holder": "heart",
@@ -491,6 +516,7 @@
   "id": "charm",
   "name": "Key ring",
   "description": "A tiny frame for your keys",
+  "category": "gifts",
   "values": {
    "photo": "2x3",
    "stand": "keychain",
@@ -507,6 +533,7 @@
   "id": "slim",
   "name": "Slim",
   "description": "Thin for a wallet photo, with a kickstand",
+  "category": "classic",
   "values": {
    "photo": "2x3",
    "profile": "flat",

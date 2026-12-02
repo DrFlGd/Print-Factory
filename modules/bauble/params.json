@@ -1,14 +1,14 @@
 {
   "groups": [
-    "Product",
-    "Shape",
-    "Pattern",
-    "Logo or text",
-    "Neck and cap",
-    "Socket",
-    "Decoration",
-    "Advanced",
-    "Colours"
+    {"name": "Product", "summary": "{product}"},
+    {"name": "Shape", "summary": "{shape} · {diameter} mm · {mode}"},
+    {"name": "Pattern", "summary": "{theme}"},
+    {"name": "Logo or text", "summary": "{text} · {logo}"},
+    {"name": "Neck and cap", "summary": "{capStyle} cap"},
+    {"name": "Socket", "summary": "{tipDiameter} mm tip"},
+    {"name": "Decoration", "collapsed": true},
+    {"name": "Advanced", "collapsed": true, "summary": "{resolution}"},
+    {"name": "Colours", "summary": "{baubleColor} {capColor}"}
   ],
   "parameters": [
     {

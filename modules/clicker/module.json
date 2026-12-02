@@ -25,5 +25,21 @@
   ],
   "screenshots": ["letter", "owl-exploded"],
   "credits": "Feature set after the Vostok Labs Clicker Generator; body, cap and switch fit written for Print Factory from the Cherry MX dimensions.",
-  "license": "MIT"
+  "license": "MIT",
+  "gallery": {
+    "categories": [
+      {
+        "id": "pictures",
+        "label": "Pictures & letters"
+      },
+      {
+        "id": "pads",
+        "label": "Keypads"
+      },
+      {
+        "id": "models",
+        "label": "Your model"
+      }
+    ]
+  }
 }

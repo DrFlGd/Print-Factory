@@ -9,5 +9,26 @@
   "tags": ["business card", "qr", "nfc", "contact", "card", "multicolour"],
   "exports": ["3mf", "stl", "zip"],
   "credits": "Feature set after the Vostok Labs Business Card Generator; every design written for Print Factory. QR codes by qrcode-generator (Kazuhiko Arase, MIT). Icons from Tabler (MIT).",
-  "license": "MIT"
+  "license": "MIT",
+  "gallery": {
+    "view": "top",
+    "categories": [
+      {
+        "id": "simple",
+        "label": "Simple"
+      },
+      {
+        "id": "shapes",
+        "label": "Shapes"
+      },
+      {
+        "id": "patterns",
+        "label": "Patterns"
+      },
+      {
+        "id": "qr",
+        "label": "QR & NFC"
+      }
+    ]
+  }
 }

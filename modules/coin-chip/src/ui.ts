@@ -1,38 +1,22 @@
 /**
  * The coin maker's own controls on top of the generated form:
  *
- * - a template gallery with rendered thumbnails, filtered by coin type;
- * - numbered sections whose headers summarise what is in them;
  * - an artwork kit inside each face section (quick icons, picture and SVG upload);
  * - color themes in the Colors section;
  * - the Front · Back · Both · Turntable preview on the right.
  */
-import type { BuildResult, ModuleUI, ParamSchema, ParamValues, Part, PickedFile, Preset, RGB } from '@pf/core';
-import { applyPreset, diffFromDefaults } from '@pf/core';
+import type { BuildResult, ModuleUI, ParamSchema, Part, PickedFile, RGB } from '@pf/core';
+import { groupName } from '@pf/core';
 import { decodePicked, h, pickEmoji, pickSymbol, prepareImage, tracedPreview } from '@pf/shell';
 import type { PreparedImage } from '@pf/shell';
 import { symbolSvg } from '@pf/symbols';
 import params from '../params.json';
-import presetList from '../presets.json';
 import { COIN_THUMB_ID, coinThumbSvg } from './thumb-art';
 
 const schema = params as ParamSchema;
-const presets = presetList as Preset[];
 const svgPattern = /<svg[\s>]/i;
 const fileImage = /\.(png|jpe?g|webp|bmp|gif|avif|svg)$/i;
 type Face = 'a' | 'b';
-
-/** Rendered template thumbnails, kept for the session so reopening the coin maker is instant. */
-const thumbCache = new Map<string, string>();
-
-const CATEGORIES: { id: string; label: string }[] = [
-  { id: 'all', label: 'All' },
-  { id: 'poker', label: 'Poker' },
-  { id: 'challenge', label: 'Challenge' },
-  { id: 'decision', label: 'Decision' },
-  { id: 'token', label: 'Tokens' },
-];
-const categoryOf = (p: Preset) => String(p.values.style ?? 'poker');
 
 const QUICK_ICONS: [string, string][] = [
   [COIN_THUMB_ID, 'Thumbs up'], ['tabler:star', 'Star'], ['tabler:heart', 'Heart'], ['tabler:trophy', 'Trophy'],
@@ -58,25 +42,6 @@ const THEMES: Theme[] = [
 ];
 
 const css = `
-.pf-coin-cats{display:flex;flex-wrap:wrap;gap:6px}
-.pf-coin-cat{border:1px solid var(--pf-line);border-radius:999px;padding:4px 9px;font:12px var(--pf-font);background:var(--pf-panel);color:var(--pf-text);cursor:pointer}
-.pf-coin-cat:hover{border-color:var(--pf-line-strong)}
-.pf-coin-cat small{margin-left:5px;color:var(--pf-faint);font-size:10.5px}
-.pf-coin-cat.pf-on{background:var(--pf-accent-soft);border-color:var(--pf-accent)}
-.pf-coin-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
-.pf-coin-card{display:flex;flex-direction:column;align-items:center;gap:4px;padding:6px 4px 8px;border:1px solid var(--pf-line);border-radius:var(--pf-radius);background:var(--pf-panel);color:var(--pf-text);font:11px/1.25 var(--pf-font);text-align:center;cursor:pointer;min-width:0}
-.pf-coin-card:hover{border-color:var(--pf-line-strong);box-shadow:var(--pf-shadow)}
-.pf-coin-card.pf-on{border-color:var(--pf-accent);box-shadow:0 0 0 1px var(--pf-accent)}
-.pf-coin-thumb{width:100%;aspect-ratio:1;display:grid;place-items:center;border-radius:6px;background:radial-gradient(circle,var(--pf-bg) 55%,transparent 72%)}
-.pf-coin-thumb img{width:92%;height:92%;object-fit:contain}
-.pf-coin-thumb .pf-skeleton,.pf-coin-thumb-wait{width:70%;aspect-ratio:1;border-radius:50%;background:var(--pf-line);opacity:.55}
-.pf-coin-card-name{overflow:hidden;text-overflow:ellipsis;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;max-width:100%}
-.pf-coin-more{align-self:flex-start}
-.pf-coin-head{display:flex;align-items:flex-start;gap:9px;min-width:0;flex:1;padding-right:10px}
-.pf-coin-step{flex:none;display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;background:var(--pf-accent-soft);color:var(--pf-accent);font-size:11px;font-weight:700;margin-top:1px}
-.pf-coin-title{display:flex;flex-direction:column;min-width:0}
-.pf-coin-sum{font-weight:400;font-size:11.5px;color:var(--pf-muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:2px;display:flex;align-items:center;gap:4px}
-.pf-coin-sum i{display:inline-block;width:11px;height:11px;border-radius:50%;box-shadow:inset 0 0 0 1px rgb(0 0 0/20%)}
 .pf-coin-kit{display:flex;flex-direction:column;gap:8px;padding:10px;border:1px dashed var(--pf-line-strong);border-radius:var(--pf-radius)}
 .pf-coin-kit-label{font-size:12px;font-weight:600;color:var(--pf-muted)}
 .pf-coin-icons{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:4px}
@@ -99,7 +64,6 @@ const css = `
 `;
 
 const hex = (c: RGB) => '#' + c.map((x) => Math.round(x).toString(16).padStart(2, '0')).join('');
-const same = (a: unknown, b: unknown) => JSON.stringify(a) === JSON.stringify(b);
 
 export function ui(api: ModuleUI): () => void {
   const stops: (() => void)[] = [];
@@ -107,177 +71,21 @@ export function ui(api: ModuleUI): () => void {
   const kitHandlers: Partial<Record<Face, { loadImage(f: PickedFile): Promise<void>; loadSvg(s: string): boolean }>> = {};
   const kitRenderers: Partial<Record<Face, () => void>> = {};
 
-  /* ------------------------------------------------------------ templates */
-  const gallery = api.panel({ title: 'Start from a template', id: 'coin-templates' });
-  gallery.append(h('style', null, css));
-  const side = (gallery.closest('.pf-side') ?? document) as ParentNode;
-  let category = 'all';
-  let expanded = false;
-  const cats = h('div', { class: 'pf-coin-cats', role: 'tablist', 'aria-label': 'Template type' });
-  const grid = h('div', { class: 'pf-coin-grid' });
-  const more = h('button', { type: 'button', class: 'pf-btn pf-coin-more' });
-  gallery.append(
-    h('p', { class: 'pf-muted', style: 'margin:0' }, presets.length + ' ready-made designs. Pick one, then change anything below.'),
-    cats, grid, more);
-  for (const c of CATEGORIES) {
-    const count = c.id === 'all' ? presets.length : presets.filter((p) => categoryOf(p) === c.id).length;
-    const b = h('button', { type: 'button', class: 'pf-coin-cat', role: 'tab', dataset: { cat: c.id } }, c.label, h('small', null, String(count)));
-    b.addEventListener('click', () => { category = c.id; expanded = c.id !== 'all'; renderGallery(); });
-    cats.append(b);
-  }
-  more.addEventListener('click', () => { expanded = !expanded; renderGallery(); });
-
-  // Thumbnails render one at a time in the background preview engine, only for cards
-  // that are on screen.
-  const waiting: { preset: Preset; img: HTMLElement }[] = [];
-  let rendering = false;
+  // The template gallery, numbered sections and their summaries come from the shell
+  // (module.json `gallery`, params.json `numbered`, ./summaries.ts).
+  const side = (document.querySelector('.pf-left') ?? document) as ParentNode;
+  const style = h('style', null, css);
+  document.head.append(style);
   let disposed = false;
-  async function pump() {
-    if (rendering) return;
-    rendering = true;
-    while (waiting.length && !disposed) {
-      const job = waiting.shift()!;
-      if (!job.img.isConnected) continue;
-      const src = await thumbnail(job.preset).catch(() => null);
-      if (src) job.img.replaceChildren(h('img', { src, alt: '' }));
-    }
-    rendering = false;
-  }
-  async function thumbnail(p: Preset): Promise<string | null> {
-    const cached = thumbCache.get(p.id);
-    if (cached) return cached;
-    const values = applyPreset(schema, p);
-    const result = await api.preview(values);
-    if (!result || disposed) return null;
-    const parts = values.separateFaces ? result.parts.filter((x) => x.group === 'front-half') : result.parts;
-    const src = await api.picture(parts, { width: 200, height: 200, view: 'top' });
-    thumbCache.set(p.id, src);
-    return src;
-  }
-  const observer = typeof IntersectionObserver === 'function' ? new IntersectionObserver((entries) => {
-    for (const e of entries) {
-      if (!e.isIntersecting) continue;
-      observer?.unobserve(e.target);
-      const card = e.target as HTMLElement;
-      const preset = presets.find((p) => p.id === card.dataset.preset);
-      const img = card.querySelector<HTMLElement>('.pf-coin-thumb');
-      if (preset && img) waiting.push({ preset, img });
-    }
-    void pump();
-  }, { rootMargin: '120px' }) : null;
-  stops.push(() => { disposed = true; observer?.disconnect(); });
-
-  function activePreset(): string | undefined {
-    const diff = diffFromDefaults(schema, api.values());
-    for (const p of presets) {
-      const target = diffFromDefaults(schema, applyPreset(schema, p));
-      if (same(Object.keys(diff).sort(), Object.keys(target).sort()) && Object.keys(target).every((k) => same(diff[k], target[k]))) return p.id;
-    }
-    return undefined;
-  }
-
-  function renderGallery() {
-    cats.querySelectorAll<HTMLElement>('.pf-coin-cat').forEach((b) => {
-      b.classList.toggle('pf-on', b.dataset.cat === category);
-      b.setAttribute('aria-selected', String(b.dataset.cat === category));
-    });
-    const list = presets.filter((p) => category === 'all' || categoryOf(p) === category);
-    const shown = expanded ? list : list.slice(0, 9);
-    const active = activePreset();
-    observer?.disconnect();
-    waiting.length = 0;
-    grid.replaceChildren(...shown.map((p) => {
-      const cached = thumbCache.get(p.id);
-      const card = h('button', {
-        type: 'button', class: 'pf-coin-card' + (p.id === active ? ' pf-on' : ''), title: p.description ?? p.name,
-        dataset: { preset: p.id }, 'aria-pressed': String(p.id === active),
-      },
-        h('span', { class: 'pf-coin-thumb' }, cached ? h('img', { src: cached, alt: '' }) : h('span', { class: 'pf-coin-thumb-wait' })),
-        h('span', { class: 'pf-coin-card-name' }, p.name));
-      card.addEventListener('click', () => api.setMany(applyPreset(schema, p)));
-      if (!cached) {
-        if (observer) observer.observe(card);
-        else waiting.push({ preset: p, img: card.querySelector<HTMLElement>('.pf-coin-thumb')! });
-      }
-      return card;
-    }));
-    more.hidden = list.length <= 9;
-    more.textContent = expanded ? 'Show fewer' : `Show all ${list.length} templates`;
-    void pump();
-  }
-  renderGallery();
-  let lastActive = activePreset();
-  stops.push(api.onValues(() => {
-    const now = activePreset();
-    if (now === lastActive) return;
-    lastActive = now;
-    grid.querySelectorAll<HTMLElement>('.pf-coin-card').forEach((c) => {
-      c.classList.toggle('pf-on', c.dataset.preset === now);
-      c.setAttribute('aria-pressed', String(c.dataset.preset === now));
-    });
-  }));
+  stops.push(() => {
+    disposed = true;
+    style.remove();
+  });
 
   /* ------------------------------------------------------------ section headers */
   const group = (name: string) => side.querySelector<HTMLDetailsElement>(`.pf-group[data-group="${name}"]`);
   const groupBody = (name: string) => group(name)?.querySelector<HTMLElement>(':scope > .pf-group-body') ?? null;
-  const summaries = new Map<string, HTMLElement>();
-  const order = schema.groups ?? [];
-  order.forEach((name, i) => {
-    const summary = group(name)?.querySelector(':scope > summary');
-    if (!summary || summary.querySelector('.pf-coin-head')) return;
-    const sum = h('span', { class: 'pf-coin-sum' });
-    summary.replaceChildren(h('span', { class: 'pf-coin-head' },
-      h('span', { class: 'pf-coin-step', 'aria-hidden': 'true' }, String(i + 1)),
-      h('span', { class: 'pf-coin-title' }, h('span', null, name), sum)));
-    summaries.set(name, sum);
-  });
-  // First visit: fold the specialist sections so the form reads top to bottom.
-  try {
-    if (!localStorage.getItem('pf:collapsed:coin-chip')) {
-      for (const name of ['Chip edge (barrel)', 'Finish & printing']) {
-        const g = group(name);
-        if (g) g.open = false;
-      }
-    }
-  } catch { /* storage blocked: leave the sections open */ }
-
-  const faceSummary = (v: ParamValues, f: Face) => {
-    const src = String(v[f + 'Source']);
-    const text = String(v[f + 'Text'] ?? '').replace(/\s+/g, ' ').trim();
-    const icon = String(v[f + 'Symbol'] ?? '').replace(/^tabler:|^coin:/, '').replace(/-/g, ' ');
-    const main = src === 'text' ? (text ? `“${text}”` : 'No centre text')
-      : src === 'symbol' ? `Icon: ${icon || 'none'}`
-      : src === 'svg' ? (api.getInput(f + 'Svg') ? 'Your SVG' : 'SVG (choose a file)')
-      : src === 'picture' ? (api.getInput(f + 'Image') ? 'Your picture' : 'Picture (choose a file)')
-      : `${icon || 'image'} + “${text}”`;
-    const rim = [v[f + 'RimTop'], v[f + 'RimBottom']].filter((x) => String(x).trim()).length;
-    return main + (rim ? ' · rim text' : '');
-  };
-  const SHAPES: Record<string, string> = { circle: 'round', polygon: 'sided', scalloped: 'scalloped' };
-  const TYPES: Record<string, string> = { poker: 'Poker chip', challenge: 'Challenge coin', decision: 'Decision coin', token: 'Token' };
-  function renderSummaries() {
-    const v = api.values();
-    const set = (name: string, ...content: (string | Node)[]) => summaries.get(name)?.replaceChildren(...content);
-    const shape = v.shape === 'polygon' ? `${v.sides}-${SHAPES.polygon}` : SHAPES[String(v.shape)];
-    set(order[0]!, `${TYPES[String(v.style)]} · ${v.diameter} mm ${shape} · ${v.thickness} mm` +
-      (v.edgeTexture !== 'none' ? ` · ${v.edgeTexture}` : '') + (v.hole !== 'none' ? ' · hole' : ''));
-    set(order[1]!, faceSummary(v, 'a'));
-    set(order[2]!, faceSummary(v, 'b'));
-    const rim = [v.border === 'none' ? 'No border' : `${String(v.border).replace(/^./, (c) => c.toUpperCase())} border`];
-    if (Number(v.fieldRecess) > 0) rim.push(`raised rim ${v.fieldRecess} mm`);
-    if (v.fieldPattern !== 'none') rim.push(String(v.fieldPattern));
-    set(order[3]!, rim.join(' · '));
-    set(order[4]!, `${v.spotCount} edge spots · ${v.innerRingStyle === 'none' ? 'no inner ring' : v.innerRingStyle + ' ring'}` +
-      (v.rimSymbolType !== 'none' ? ` · ${v.rimSymbolType}` : ''));
-    set(order[5]!, (v.edgeInsertMode === 'through' ? 'Through inserts' : 'Face spots') + ` · ${v.barrelPattern === 'legacy' ? 'classic stripes' : v.barrelPattern + ' barrel'}`);
-    const dots = (['bodyColor', 'rimColor', 'aTextColor', 'aArtColor', 'spotColor'] as const)
-      .map((k) => v[k] as RGB).filter((c, i, all) => all.findIndex((d) => same(c, d)) === i)
-      .map((c) => h('i', { style: `background:${hex(c)}` }));
-    set(order[6]!, ...dots, v.twoTone ? ' two-tone' : '');
-    set(order[7]!, `${v.surface === 'inlay' ? 'Flush inlay' : v.surface === 'emboss' ? 'Raised' : 'Engraved'} · ${v.separateFaces ? 'two halves' : 'one piece'}`);
-  }
-  renderSummaries();
-  stops.push(api.onValues(renderSummaries));
+  const order = schema.groups?.map(groupName) ?? [];
 
   /* ------------------------------------------------------------ face artwork kits */
   for (const face of ['a', 'b'] as const) {

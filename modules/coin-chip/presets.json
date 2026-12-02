@@ -3,6 +3,7 @@
     "id": "all-in",
     "name": "Are you all in?",
     "description": "Classic poker chip with the question on the front and a thumbs-up on the reverse.",
+    "category": "poker",
     "values": {
       "edgeInsertMode": "through"
     }
@@ -11,6 +12,7 @@
     "id": "classic-six",
     "name": "Classic 6 Stripe",
     "description": "Blue and ivory six-spot casino chip, broken inner white dash ring, open custom centre.",
+    "category": "poker",
     "values": {
       "style": "poker",
       "diameter": 40,
@@ -40,6 +42,7 @@
     "id": "classic-eight",
     "name": "Classic 8 Stripe",
     "description": "Eight narrower white inserts around a red chip with a dashed medallion border.",
+    "category": "poker",
     "values": {
       "style": "poker",
       "diameter": 40,
@@ -67,6 +70,7 @@
     "id": "suit-ring",
     "name": "Suit Ring",
     "description": "Red casino style featuring clubs, diamonds, hearts and spades between the six edge spots.",
+    "category": "poker",
     "values": {
       "bodyColor": [170, 31, 39],
       "spotCount": 6,
@@ -93,6 +97,7 @@
     "id": "dice-ring",
     "name": "Dice Ring",
     "description": "Blue or red casino insert chip with repeated miniature pip dice on the outer field.",
+    "category": "poker",
     "values": {
       "bodyColor": [28, 66, 156],
       "spotCount": 6,
@@ -118,6 +123,7 @@
     "id": "blank-tournament",
     "name": "Blank Tournament",
     "description": "High-contrast black and ivory chip, six bold face spots and tidy inner segmented ring, ready for your custom logo.",
+    "category": "poker",
     "values": {
       "bodyColor": [16, 18, 23],
       "rimColor": [246, 242, 230],
@@ -145,6 +151,7 @@
     "id": "denomination-ring",
     "name": "Denomination Ring",
     "description": "Authentic green $25 chip with a white spot ring and readable denomination printed on both faces.",
+    "category": "poker",
     "values": {
       "bodyColor": [30, 132, 86],
       "spotCount": 8,
@@ -169,6 +176,7 @@
     "id": "apache-spot",
     "name": "Apache Spot",
     "description": "Multi-row staggered side mosaics, bright two-colour barrel patches and alternating face accents.",
+    "category": "poker",
     "values": {
       "bodyColor": [39, 70, 143],
       "faceBandStyle": "solid",
@@ -197,6 +205,7 @@
     "id": "minimal-clay",
     "name": "Minimal Clay Style",
     "description": "Understated classic casino chip with a quiet solid inlay ring and four simple edge markers.",
+    "category": "poker",
     "values": {
       "style": "poker",
       "diameter": 40,
@@ -226,6 +235,7 @@
     "id": "chip-1",
     "name": "$1 chip \u00b7 white",
     "description": "Home-game set: white $1 chip with blue edge spots and the value on both faces.",
+    "category": "poker",
     "values": {
       "aText": "$1",
       "aFont": "bebas-neue",
@@ -250,6 +260,7 @@
     "id": "chip-5",
     "name": "$5 chip \u00b7 red",
     "description": "Home-game set: red $5 chip with white edge spots.",
+    "category": "poker",
     "values": {
       "aText": "$5",
       "aFont": "bebas-neue",
@@ -274,6 +285,7 @@
     "id": "chip-25",
     "name": "$25 chip \u00b7 green",
     "description": "Home-game set: green $25 chip with white edge spots.",
+    "category": "poker",
     "values": {
       "aText": "$25",
       "aFont": "bebas-neue",
@@ -298,6 +310,7 @@
     "id": "chip-100",
     "name": "$100 chip \u00b7 black",
     "description": "Home-game set: black $100 chip with white edge spots.",
+    "category": "poker",
     "values": {
       "aText": "$100",
       "aFont": "bebas-neue",
@@ -322,6 +335,7 @@
     "id": "chip-500",
     "name": "$500 chip \u00b7 purple",
     "description": "Home-game set: purple $500 chip with white edge spots.",
+    "category": "poker",
     "values": {
       "aText": "$500",
       "aFont": "bebas-neue",
@@ -346,6 +360,7 @@
     "id": "chip-1000",
     "name": "$1000 chip \u00b7 orange",
     "description": "Home-game set: orange $1000 chip with black edge spots.",
+    "category": "poker",
     "values": {
       "aText": "$1000",
       "aFont": "bebas-neue",
@@ -370,6 +385,7 @@
     "id": "poker-night",
     "name": "Poker night \u00b7 custom name",
     "description": "Your name in the middle, card suits round the rim and a spade on the back.",
+    "category": "poker",
     "values": {
       "aText": "SMITH\nPOKER NIGHT",
       "aFont": "alfa-slab-one",
@@ -398,6 +414,7 @@
     "id": "tournament-hex",
     "name": "Dealer button \u00b7 hexagon",
     "description": "A hexagonal dealer marker with a centre star and a spot at each corner.",
+    "category": "poker",
     "values": {
       "shape": "polygon",
       "sides": 6,
@@ -425,6 +442,7 @@
     "id": "challenge",
     "name": "Challenge coin \u00b7 excellence",
     "description": "Navy and gold presentation coin: raised rim, reeded edge, curved rim text and a star.",
+    "category": "challenge",
     "values": {
       "style": "challenge",
       "diameter": 50,
@@ -463,6 +481,7 @@
     "id": "military-unit",
     "name": "Military unit coin",
     "description": "Unit name over the top, motto underneath, shield emblem on a sunburst; motto on the reverse.",
+    "category": "challenge",
     "values": {
       "style": "challenge",
       "diameter": 50,
@@ -500,6 +519,7 @@
     "id": "firefighter",
     "name": "Firefighter coin",
     "description": "Red coin with a flame emblem, rim lettering and a scalloped edge.",
+    "category": "challenge",
     "values": {
       "style": "challenge",
       "diameter": 50,
@@ -540,6 +560,7 @@
     "id": "police",
     "name": "Police coin",
     "description": "Silver-on-navy shield coin with \"protect and serve\" round the rim.",
+    "category": "challenge",
     "values": {
       "style": "challenge",
       "diameter": 50,
@@ -576,6 +597,7 @@
     "id": "corporate-award",
     "name": "Corporate award coin",
     "description": "Octagonal award coin with a trophy, the award name round the rim and a thank-you on the reverse.",
+    "category": "challenge",
     "values": {
       "style": "challenge",
       "diameter": 50,
@@ -614,6 +636,7 @@
     "id": "graduation",
     "name": "Graduation coin",
     "description": "Class-of coin with a book emblem and a motto on the back.",
+    "category": "challenge",
     "values": {
       "style": "challenge",
       "diameter": 50,
@@ -649,6 +672,7 @@
     "id": "summit-club",
     "name": "Hiking summit coin",
     "description": "Green mountain coin with the peak name and elevation round the rim.",
+    "category": "challenge",
     "values": {
       "style": "challenge",
       "diameter": 50,
@@ -686,6 +710,7 @@
     "id": "gaming-guild",
     "name": "Gaming guild coin",
     "description": "Hexagonal guild coin with honeycomb texture and a die emblem.",
+    "category": "challenge",
     "values": {
       "style": "challenge",
       "diameter": 50,
@@ -724,6 +749,7 @@
     "id": "nurses",
     "name": "Healthcare heroes coin",
     "description": "White and blue coin with a medical cross; thank-you on the reverse.",
+    "category": "challenge",
     "values": {
       "style": "challenge",
       "diameter": 50,
@@ -758,6 +784,7 @@
     "id": "anniversary",
     "name": "Anniversary coin",
     "description": "Scalloped keepsake with a heart, names round the rim and the years on the reverse.",
+    "category": "challenge",
     "values": {
       "style": "challenge",
       "diameter": 45,
@@ -798,6 +825,7 @@
     "id": "heads-tails",
     "name": "Heads or tails",
     "description": "Two-sided decision coin with big, legible choices.",
+    "category": "decision",
     "values": {
       "style": "decision",
       "diameter": 35,
@@ -822,6 +850,7 @@
     "id": "yes-no",
     "name": "Yes / no",
     "description": "Clear, reusable yes-or-no decision token.",
+    "category": "decision",
     "values": {
       "style": "decision",
       "diameter": 34,
@@ -838,6 +867,7 @@
     "id": "thumbs",
     "name": "Thumbs up / down",
     "description": "Two pictograms for quick votes.",
+    "category": "decision",
     "values": {
       "style": "decision",
       "border": "single",
@@ -853,6 +883,7 @@
     "id": "flip",
     "name": "Go for it / wait",
     "description": "Decision coin for indecisive moments.",
+    "category": "decision",
     "values": {
       "style": "decision",
       "diameter": 35,
@@ -867,6 +898,7 @@
     "id": "winner",
     "name": "Winner / try again",
     "description": "Party or game prize coin.",
+    "category": "token",
     "values": {
       "style": "token",
       "diameter": 38,
@@ -886,6 +918,7 @@
     "id": "dinner-decider",
     "name": "Dinner decider",
     "description": "Pizza or tacos? Flip it and stop arguing.",
+    "category": "decision",
     "values": {
       "style": "decision",
       "diameter": 38,
@@ -911,6 +944,7 @@
     "id": "truth-dare",
     "name": "Truth or dare",
     "description": "Party coin with a flame on the dare side and a sunburst texture.",
+    "category": "decision",
     "values": {
       "style": "decision",
       "diameter": 40,
@@ -935,6 +969,7 @@
     "id": "who-pays",
     "name": "Who pays?",
     "description": "Seven-sided coin to settle the bill.",
+    "category": "decision",
     "values": {
       "style": "decision",
       "shape": "polygon",
@@ -958,6 +993,7 @@
     "id": "coffee",
     "name": "Coffee token",
     "description": "A redeemable coffee voucher for events or caf\u00e9s.",
+    "category": "token",
     "values": {
       "style": "token",
       "diameter": 38,
@@ -985,6 +1021,7 @@
     "id": "drink",
     "name": "Drink ticket",
     "description": "One-drink reward token, with a gift on the back.",
+    "category": "token",
     "values": {
       "style": "token",
       "diameter": 38,
@@ -1002,6 +1039,7 @@
     "id": "arcade-token",
     "name": "Arcade token",
     "description": "One-filament brass-colour arcade token: engraved, reeded, 25 mm.",
+    "category": "token",
     "values": {
       "style": "token",
       "border": "single",
@@ -1035,6 +1073,7 @@
     "id": "transit-token",
     "name": "Transit token",
     "description": "Bronze fare token with a round centre hole and lettering round the rim.",
+    "category": "token",
     "values": {
       "style": "token",
       "border": "single",
@@ -1066,6 +1105,7 @@
     "id": "cart-token",
     "name": "Shopping cart token",
     "description": "Keyring trolley coin, 23.25 mm \u00d7 2.33 mm, to fit shopping-cart locks.",
+    "category": "token",
     "values": {
       "style": "token",
       "border": "single",
@@ -1093,6 +1133,7 @@
     "id": "cash-coin",
     "name": "Square-hole cash coin",
     "description": "Ancient-style bronze coin with a square hole, raised rim and four words round the face.",
+    "category": "token",
     "values": {
       "style": "token",
       "border": "none",
@@ -1126,6 +1167,7 @@
     "id": "pirate-doubloon",
     "name": "Pirate doubloon",
     "description": "Gold scalloped treasure coin: \"pieces of eight\" round the rim and a compass on the back.",
+    "category": "token",
     "values": {
       "style": "token",
       "border": "single",
@@ -1160,6 +1202,7 @@
     "id": "fantasy-gold",
     "name": "Board game gold crown",
     "description": "Fantasy gold coin for tabletop games: king piece, kingdom name round the rim, reeded edge.",
+    "category": "token",
     "values": {
       "style": "token",
       "border": "single",
@@ -1197,6 +1240,7 @@
     "id": "fantasy-silver",
     "name": "Board game silver moon",
     "description": "Smaller silver piece to go with the gold crown.",
+    "category": "token",
     "values": {
       "style": "token",
       "border": "single",
@@ -1231,6 +1275,7 @@
     "id": "bimetal-coin",
     "name": "Bimetal 2 coin",
     "description": "Two-tone coin printed in two filaments right through: brass ring, silver centre, reeded edge.",
+    "category": "token",
     "values": {
       "style": "token",
       "border": "none",
@@ -1267,6 +1312,7 @@
     "id": "heptagon-50",
     "name": "Heptagon 50 piece",
     "description": "Seven-sided silver coin with a big 50 and rounded corners, one filament.",
+    "category": "token",
     "values": {
       "style": "token",
       "border": "single",
@@ -1299,6 +1345,7 @@
     "id": "chore-reward",
     "name": "Chore reward token",
     "description": "Bright scalloped star token for kids, with \"great job!\" round the rim.",
+    "category": "token",
     "values": {
       "style": "token",
       "border": "none",
@@ -1330,6 +1377,7 @@
     "id": "tooth-fairy",
     "name": "Tooth fairy coin",
     "description": "Pastel keepsake with a star and a note from the tooth fairy.",
+    "category": "token",
     "values": {
       "style": "token",
       "border": "single",
@@ -1364,6 +1412,7 @@
     "id": "love-token",
     "name": "Love token",
     "description": "Pocket heart token with \"I love you\" on the reverse.",
+    "category": "token",
     "values": {
       "style": "token",
       "border": "double",
@@ -1394,6 +1443,7 @@
     "id": "party-pass",
     "name": "Party pass token",
     "description": "Keyring entry token for an event, with confetti on the back.",
+    "category": "token",
     "values": {
       "style": "token",
       "border": "single",
@@ -1428,6 +1478,7 @@
     "id": "two-halves",
     "name": "Print separately \u2014 sample coin",
     "description": "Two face-up printable halves with a locating socket and boss.",
+    "category": "poker",
     "values": {
       "separateFaces": true,
       "aSource": "text",

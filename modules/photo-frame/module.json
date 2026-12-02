@@ -10,5 +10,25 @@
   "exports": ["3mf", "stl", "zip"],
   "credits": "Feature set after the Vostok Labs Photo Frames Studio; every shape, pattern and stand written for Print Factory.",
   "license": "MIT",
-  "thumbnail": {"zoom": 1.3}
+  "thumbnail": {"zoom": 1.3},
+  "gallery": {
+    "categories": [
+      {
+        "id": "classic",
+        "label": "Classic"
+      },
+      {
+        "id": "patterns",
+        "label": "Shapes & patterns"
+      },
+      {
+        "id": "gifts",
+        "label": "Gifts"
+      },
+      {
+        "id": "holders",
+        "label": "Songs, posts & holders"
+      }
+    ]
+  }
 }

@@ -1,19 +1,19 @@
 {
  "groups": [
-  "Design",
-  "Text",
-  "Symbol",
-  "Shape",
-  "Pattern",
-  "Code",
-  "Puzzle",
-  "Stake",
-  "Calendar",
-  "Song",
-  "Stand",
-  "Frame",
-  "Keyring",
-  "Sheet"
+   {"name": "Design", "summary": "{design}"},
+   {"name": "Text", "summary": "{text}"},
+   "Symbol",
+   {"name": "Shape", "summary": "{shape}"},
+   {"name": "Pattern", "summary": "{pattern}"},
+   "Code",
+   "Puzzle",
+   "Stake",
+   "Calendar",
+   "Song",
+   "Stand",
+   "Frame",
+   "Keyring",
+   {"name": "Sheet", "summary": "{thickness} mm · {sheet}"}
  ],
  "parameters": [
   {

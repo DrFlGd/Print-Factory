@@ -20,5 +20,17 @@
     "stl",
     "zip"
   ],
-  "license": "MIT"
+  "license": "MIT",
+  "gallery": {
+    "categories": [
+      {
+        "id": "flat",
+        "label": "Flat"
+      },
+      {
+        "id": "lamps",
+        "label": "Lamps & curved"
+      }
+    ]
+  }
 }

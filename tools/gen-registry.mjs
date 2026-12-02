@@ -30,7 +30,10 @@ const manifests = ids.map((dir) => {
   if (m.id !== dir) problems.push(`modules/${dir}: id "${m.id}" must match the folder name`);
   for (const k of ['name', 'summary', 'version', 'engine', 'process', 'exports']) if (!m[k]) problems.push(`modules/${dir}: module.json has no ${k}`);
   for (const f of ['params.json', 'README.md', 'src/index.ts']) if (!existsSync(join(ROOT, 'modules', dir, f))) problems.push(`modules/${dir}: missing ${f}`);
-  return { dir, m, thumb: existsSync(join(ROOT, 'modules', dir, 'thumbnail.png')) };
+  // Template gallery pictures, made by `pnpm shots --presets`: presets/<preset id>.webp
+  const pdir = join(ROOT, 'modules', dir, 'presets');
+  const presetThumbs = existsSync(pdir) ? readdirSync(pdir).filter((f) => f.endsWith('.webp')).sort().map((f) => f.slice(0, -5)) : [];
+  return { dir, m, thumb: existsSync(join(ROOT, 'modules', dir, 'thumbnail.png')), presetThumbs };
 });
 if (problems.length) {
   console.error(problems.join('\n'));
@@ -39,12 +42,16 @@ if (problems.length) {
 
 const registry = `// Written by tools/gen-registry.mjs. Do not edit; run \`pnpm gen\`.
 import type { ModuleEntry } from '@pf/hub';
-${manifests.map(({ dir, thumb }, i) => (thumb ? `import thumb${i} from '../../../modules/${dir}/thumbnail.png';\n` : '')).join('')}
+${manifests.map(({ dir, thumb }, i) => (thumb ? `import thumb${i} from '../../../modules/${dir}/thumbnail.png';\n` : '')).join('')}${manifests
+  .map(({ dir, presetThumbs }, i) => presetThumbs.map((p, j) => `import preset${i}_${j} from '../../../modules/${dir}/presets/${p}.webp';\n`).join(''))
+  .join('')}
 export const modules: ModuleEntry[] = [
 ${manifests
   .map(
-    ({ dir, m, thumb }, i) =>
-      `  {\n    manifest: ${JSON.stringify(m)},\n    load: () => import('../../../modules/${dir}/src/index'),${thumb ? `\n    thumbnail: thumb${i},` : ''}\n  },`,
+    ({ dir, m, thumb, presetThumbs }, i) =>
+      `  {\n    manifest: ${JSON.stringify(m)},\n    load: () => import('../../../modules/${dir}/src/index'),${thumb ? `\n    thumbnail: thumb${i},` : ''}${
+        presetThumbs.length ? `\n    presetThumbnails: { ${presetThumbs.map((p, j) => `${JSON.stringify(p)}: preset${i}_${j}`).join(', ')} },` : ''
+      }\n  },`,
   )
   .join('\n')}
 ];

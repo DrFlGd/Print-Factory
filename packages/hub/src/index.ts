@@ -18,6 +18,8 @@ export interface ModuleEntry {
   load(): Promise<{ default: ModuleDefinition }>;
   /** URL of a card image. */
   thumbnail?: string;
+  /** Template gallery pictures by preset id. */
+  presetThumbnails?: Record<string, string>;
 }
 
 export interface HubOptions {
@@ -149,6 +151,7 @@ export function createHub(root: HTMLElement, opts: HubOptions): { dispose(): voi
       },
     };
     if (r.share) mountOpts.share = r.share;
+    if (entry.presetThumbnails) mountOpts.presetThumbnails = entry.presetThumbnails;
     mounted = mountModule(root, def, mountOpts);
   }
 

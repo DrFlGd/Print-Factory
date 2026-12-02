@@ -6,7 +6,7 @@
  * swatches for colours, the font picker for fonts. Groups fold; parameters marked
  * `advanced` sit under "More settings". Double-clicking a label resets that field.
  */
-import type { SymbolParam, ColorParam, EnumParam, Host, NumberParam, Param, ParamSchema, ParamValue, ParamValues, RGB, StringParam, VectorParam } from '@pf/core';
+import type { SymbolParam, ColorParam, EnumParam, Host, NumberParam, Param, ParamSchema, ParamValue, ParamValues, RGB, StringParam, SummaryPart, VectorParam } from '@pf/core';
 import { clampNumber, coerceValue, grouped, hexToRgb, isVisible, labelOf, rgbToHex } from '@pf/core';
 import { h } from './dom';
 import { fontLabel, fontPreview, pickFont } from './font-picker';
@@ -22,6 +22,8 @@ export interface FormOptions {
   /** Folded group names, remembered per module. */
   collapsed?: Set<string>;
   onToggleGroup?: (group: string, open: boolean) => void;
+  /** One-line summaries under the section headings, by group name. */
+  summaries?: (values: ParamValues) => Record<string, SummaryPart[]>;
 }
 
 export interface Form {
@@ -54,6 +56,12 @@ function inches(p: { unit?: string }): boolean {
 function unitLabel(p: { unit?: string }): string {
   if (inches(p)) return 'in';
   return p.unit === 'deg' ? '°' : (p.unit ?? '');
+}
+
+/** Words and colour dots in a section heading. */
+export function renderSummary(el: HTMLElement, parts: SummaryPart[]): void {
+  el.replaceChildren(...parts.map((x) => (typeof x === 'string' ? x : h('i', { class: 'pf-sum-swatch', style: { background: rgbToHex(x.swatch) }, title: rgbToHex(x.swatch) }))));
+  el.hidden = !parts.length;
 }
 
 export function createForm(schema: ParamSchema, initial: ParamValues, opts: FormOptions): Form {
@@ -325,6 +333,8 @@ export function createForm(schema: ParamSchema, initial: ParamValues, opts: Form
     return null;
   }
 
+  const sums = new Map<string, HTMLElement>();
+  let step = 0;
   for (const { group, params } of grouped(schema)) {
     const main = params.filter((p) => !p.advanced);
     const more = params.filter((p) => p.advanced);
@@ -346,7 +356,15 @@ export function createForm(schema: ParamSchema, initial: ParamValues, opts: Form
       root.append(body);
       continue;
     }
-    const sec = h('details', { class: 'pf-group', open: !opts.collapsed?.has(group), dataset: { group } }, h('summary', null, group), body);
+    const sum = h('span', { class: 'pf-group-sum' });
+    sums.set(group, sum);
+    const head = h(
+      'span',
+      { class: 'pf-group-head' },
+      schema.numbered ? h('span', { class: 'pf-group-step', 'aria-hidden': 'true' }, String(++step)) : null,
+      h('span', { class: 'pf-group-title' }, h('span', null, group), sum),
+    );
+    const sec = h('details', { class: 'pf-group', open: !opts.collapsed?.has(group), dataset: { group } }, h('summary', null, head), body);
     sec.addEventListener('toggle', () => opts.onToggleGroup?.(group, sec.open));
     root.append(sec);
   }
@@ -365,6 +383,10 @@ export function createForm(schema: ParamSchema, initial: ParamValues, opts: Form
     root.querySelectorAll<HTMLElement>('.pf-group').forEach((g) => {
       g.hidden = ![...g.querySelectorAll<HTMLElement>('.pf-field')].some((f) => !f.hidden);
     });
+    if (opts.summaries) {
+      const all = opts.summaries(values);
+      for (const [group, el] of sums) renderSummary(el, all[group] ?? []);
+    }
   }
   update(values);
 

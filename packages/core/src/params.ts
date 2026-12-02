@@ -101,11 +101,34 @@ export interface VectorParam extends ParamBase {
 
 export type Param = NumberParam | BooleanParam | EnumParam | StringParam | ColorParam | FontParam | SymbolParam | VectorParam;
 
+/**
+ * A form section. A plain string names it; the object form adds a one-line summary shown
+ * under the heading while folded, and whether it starts folded on a first visit.
+ */
+export type GroupSpec =
+  | string
+  | {
+      name: string;
+      /**
+       * The heading's one-line summary: `{param}` is replaced by the value (an enum's label,
+       * a colour's swatch). Parts between ` · ` are left out when a parameter they name is
+       * hidden by its `showIf` or empty.
+       */
+      summary?: string;
+      /** Folded the first time someone opens the generator. */
+      collapsed?: boolean;
+    };
+
 export interface ParamSchema {
   /** Group order. Groups not listed come after, in the order they first appear. */
-  groups?: string[];
+  groups?: GroupSpec[];
+  /** Numbers the sections 1, 2, 3… (a form that reads as steps). */
+  numbered?: boolean;
   parameters: Param[];
 }
+
+/** One piece of a section summary: words, or a colour swatch. */
+export type SummaryPart = string | { swatch: RGB };
 
 export type ParamValue = number | boolean | string | RGB | number[];
 export type ParamValues = Record<string, ParamValue>;
@@ -114,6 +137,8 @@ export interface Preset {
   id: string;
   name: string;
   description?: string;
+  /** Tab in the template gallery (an id from the manifest's `gallery.categories`). */
+  category?: string;
   /** Only the values that differ from the defaults. */
   values: Partial<ParamValues>;
 }
@@ -238,9 +263,50 @@ export function applyPreset(schema: ParamSchema, preset: Preset): ParamValues {
   return coerceValues(schema, { ...defaults(schema), ...preset.values });
 }
 
+export const groupName = (g: GroupSpec): string => (typeof g === 'string' ? g : g.name);
+
+/** The group's spec from `groups`, if it is listed in the object form. */
+export function groupSpec(schema: ParamSchema, name: string): Exclude<GroupSpec, string> | undefined {
+  for (const g of schema.groups ?? []) if (typeof g !== 'string' && g.name === name) return g;
+  return undefined;
+}
+
+/** Fills a group's summary template from the values (see `GroupSpec.summary`). */
+export function fillSummary(template: string, schema: ParamSchema, values: ParamValues): SummaryPart[] {
+  const out: SummaryPart[] = [];
+  for (const segment of template.split(' · ')) {
+    const parts: SummaryPart[] = [];
+    let ok = true;
+    let last = 0;
+    for (const m of segment.matchAll(/\{(\w+)\}/g)) {
+      const p = schema.parameters.find((x) => x.name === m[1]);
+      const v = values[m[1]!];
+      // Hidden parameters (set by a module's own panel) still count; ones a `showIf` hides do not.
+      if (!p || v === undefined || (!p.hidden && !isVisible(p, values))) {
+        ok = false;
+        break;
+      }
+      if (m.index! > last) parts.push(segment.slice(last, m.index));
+      last = m.index! + m[0].length;
+      if (p.type === 'color') parts.push({ swatch: v as RGB });
+      else if (p.type === 'enum') parts.push(p.options.find((o) => String(o.value) === String(v))?.label ?? String(v));
+      else if (p.type === 'boolean') parts.push(v ? labelOf(p) : '');
+      else if (typeof v === 'number') parts.push(String(Number(v.toFixed(2))));
+      else parts.push(String(v));
+    }
+    if (!ok) continue;
+    if (last < segment.length) parts.push(segment.slice(last));
+    const text = parts.filter((x) => typeof x === 'string').join('').trim();
+    if (!text && !parts.some((x) => typeof x !== 'string')) continue;
+    if (out.length) out.push(' · ');
+    out.push(...parts);
+  }
+  return out;
+}
+
 /** Groups in display order, each with its parameters in schema order. */
 export function grouped(schema: ParamSchema): { group: string; params: Param[] }[] {
-  const order = [...(schema.groups ?? [])];
+  const order = (schema.groups ?? []).map(groupName);
   for (const p of schema.parameters) {
     const g = p.group ?? '';
     if (!order.includes(g)) order.push(g);
@@ -277,6 +343,10 @@ export function validateSchema(schema: ParamSchema): string[] {
     if (p.type === 'enum' && !p.options.some((o) => o.value === p.default)) {
       problems.push(`${p.name}: default ${String(p.default)} is not one of its options`);
     }
+  }
+  for (const g of schema.groups ?? []) {
+    if (typeof g === 'string' || !g.summary) continue;
+    for (const m of g.summary.matchAll(/\{(\w+)\}/g)) if (!names.has(m[1]!)) problems.push(`group ${g.name}: summary reads unknown "${m[1]}"`);
   }
   for (const p of schema.parameters) {
     const c = condition(p);
