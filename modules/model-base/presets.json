@@ -1,0 +1,7 @@
+[
+  {"id": "round", "name": "Round plinth", "description": "Fits the model, chamfered edge", "values": {}},
+  {"id": "plaque", "name": "With a name", "description": "A raised name in front of the model", "values": {"text": "Champion", "shape": "oval", "edge": "stepped", "height": 9}},
+  {"id": "socket", "name": "Glue-in socket", "description": "Base and model printed apart", "values": {"place": "separate", "shape": "hexagon", "edge": "round", "baseColor": [120, 90, 60]}},
+  {"id": "wargaming", "name": "32 mm wargaming base", "description": "Set size, 4 mm tall, a magnet underneath", "values": {"sizeBy": "fixed", "width": 32, "height": 4, "edge": "chamfer", "edgeSize": 0.8, "magnets": 1, "magnetDiameter": 5, "magnetHeight": 2, "modelScale": 70}},
+  {"id": "square", "name": "Square stand", "description": "Engraved name, square edge", "values": {"shape": "square", "edge": "square", "text": "No. 7", "textStyle": "engraved", "height": 10, "baseColor": [235, 235, 230]}}
+]

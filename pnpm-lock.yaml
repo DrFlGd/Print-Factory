@@ -492,6 +492,24 @@ importers:
         specifier: workspace:*
         version: link:../../packages/text
 
+  modules/model-base:
+    dependencies:
+      '@pf/core':
+        specifier: workspace:*
+        version: link:../../packages/core
+      '@pf/engine-manifold':
+        specifier: workspace:*
+        version: link:../../engines/manifold
+      '@pf/mesh':
+        specifier: workspace:*
+        version: link:../../packages/mesh
+      '@pf/shapes':
+        specifier: workspace:*
+        version: link:../../packages/shapes
+      '@pf/text':
+        specifier: workspace:*
+        version: link:../../packages/text
+
   modules/name-keychain:
     dependencies:
       '@pf/core':

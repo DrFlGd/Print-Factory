@@ -1,0 +1,270 @@
+{
+  "groups": [
+    {"name": "Model", "summary": "{modelScale} % · {place}"},
+    {"name": "Base", "summary": "{shape} · {height} mm tall"},
+    {"name": "Name plate", "summary": "{text}", "optional": {"param": "text", "add": "Add a name"}},
+    {"name": "Underneath", "summary": "{magnets} magnets"},
+    {"name": "Colours"}
+  ],
+  "parameters": [
+    {
+      "name": "modelScale",
+      "label": "Model size",
+      "type": "number",
+      "default": 100,
+      "min": 10,
+      "max": 400,
+      "step": 1,
+      "unit": "%",
+      "group": "Model",
+      "description": "Scales the model you loaded; the base follows."
+    },
+    {
+      "name": "turn",
+      "label": "Turn",
+      "type": "number",
+      "default": 0,
+      "min": -180,
+      "max": 180,
+      "step": 5,
+      "unit": "deg",
+      "group": "Model",
+      "description": "Turns the model on the base, so its front faces the name plate."
+    },
+    {
+      "name": "place",
+      "label": "Print the model",
+      "type": "enum",
+      "default": "together",
+      "group": "Model",
+      "options": [
+        {"value": "together", "label": "Standing on the base", "description": "One print, in two colours"},
+        {"value": "separate", "label": "Apart, to glue into a socket", "description": "The base gets a shallow socket shaped like the model's foot"}
+      ]
+    },
+    {
+      "name": "socketDepth",
+      "label": "Socket depth",
+      "type": "number",
+      "default": 1.5,
+      "min": 0.6,
+      "max": 5,
+      "step": 0.1,
+      "unit": "mm",
+      "group": "Model",
+      "showIf": "place == 'separate'",
+      "description": "The model's foot is cut this far into the base."
+    },
+    {
+      "name": "socketClearance",
+      "label": "Socket clearance",
+      "type": "number",
+      "default": 0.15,
+      "min": 0,
+      "max": 1,
+      "step": 0.05,
+      "unit": "mm",
+      "group": "Model",
+      "clearance": true,
+      "advanced": true,
+      "showIf": "place == 'separate'"
+    },
+    {
+      "name": "shape",
+      "label": "Shape",
+      "type": "enum",
+      "default": "circle",
+      "widget": "segmented",
+      "group": "Base",
+      "options": [
+        {"value": "circle", "label": "Round"},
+        {"value": "oval", "label": "Oval"},
+        {"value": "square", "label": "Square"},
+        {"value": "hexagon", "label": "Hexagon"}
+      ]
+    },
+    {
+      "name": "sizeBy",
+      "label": "Size",
+      "type": "enum",
+      "default": "auto",
+      "group": "Base",
+      "options": [
+        {"value": "auto", "label": "Fit the model"},
+        {"value": "fixed", "label": "Set the size"}
+      ],
+      "description": "Wargaming bases come in set sizes: 25, 32, 40 and 50 mm round."
+    },
+    {
+      "name": "margin",
+      "label": "Margin",
+      "type": "number",
+      "default": 5,
+      "min": 0,
+      "max": 40,
+      "step": 0.5,
+      "unit": "mm",
+      "group": "Base",
+      "showIf": "sizeBy == 'auto'",
+      "description": "Room round the model's footprint."
+    },
+    {
+      "name": "width",
+      "label": "Width",
+      "type": "number",
+      "default": 50,
+      "min": 15,
+      "max": 250,
+      "step": 0.5,
+      "unit": "mm",
+      "group": "Base",
+      "showIf": "sizeBy == 'fixed'",
+      "description": "Across the flats for a hexagon."
+    },
+    {
+      "name": "depth",
+      "label": "Depth",
+      "type": "number",
+      "default": 35,
+      "min": 15,
+      "max": 250,
+      "step": 0.5,
+      "unit": "mm",
+      "group": "Base",
+      "showIf": "sizeBy == 'fixed' && (shape == 'oval' || shape == 'square')",
+      "description": "Front to back. Make it equal to the width for a true square."
+    },
+    {
+      "name": "height",
+      "label": "Height",
+      "type": "number",
+      "default": 6,
+      "min": 2,
+      "max": 40,
+      "step": 0.5,
+      "unit": "mm",
+      "group": "Base"
+    },
+    {
+      "name": "edge",
+      "label": "Top edge",
+      "type": "enum",
+      "default": "chamfer",
+      "widget": "segmented",
+      "group": "Base",
+      "options": [
+        {"value": "square", "label": "Square"},
+        {"value": "chamfer", "label": "Chamfered"},
+        {"value": "round", "label": "Rounded"},
+        {"value": "stepped", "label": "Stepped"}
+      ]
+    },
+    {
+      "name": "edgeSize",
+      "label": "Edge size",
+      "type": "number",
+      "default": 1.5,
+      "min": 0.4,
+      "max": 10,
+      "step": 0.1,
+      "unit": "mm",
+      "group": "Base",
+      "showIf": "edge != 'square'"
+    },
+    {
+      "name": "text",
+      "label": "Name",
+      "type": "string",
+      "default": "",
+      "maxLength": 60,
+      "group": "Name plate",
+      "description": "On the top, in front of the model; the base grows to make room."
+    },
+    {
+      "name": "font",
+      "label": "Font",
+      "type": "font",
+      "default": "montserrat-700",
+      "group": "Name plate"
+    },
+    {
+      "name": "textSize",
+      "label": "Letter height",
+      "type": "number",
+      "default": 5,
+      "min": 2.5,
+      "max": 20,
+      "step": 0.5,
+      "unit": "mm",
+      "group": "Name plate"
+    },
+    {
+      "name": "textStyle",
+      "label": "Letters are",
+      "type": "enum",
+      "default": "raised",
+      "widget": "segmented",
+      "group": "Name plate",
+      "options": [
+        {"value": "raised", "label": "Raised"},
+        {"value": "engraved", "label": "Engraved"}
+      ]
+    },
+    {
+      "name": "magnets",
+      "label": "Magnet holes",
+      "type": "integer",
+      "default": 0,
+      "min": 0,
+      "max": 4,
+      "group": "Underneath",
+      "description": "For a steel shelf or a carry case: one in the middle, or two to four round it."
+    },
+    {
+      "name": "magnetDiameter",
+      "label": "Magnet diameter",
+      "type": "number",
+      "default": 6,
+      "min": 2,
+      "max": 20,
+      "step": 0.5,
+      "unit": "mm",
+      "group": "Underneath",
+      "showIf": "magnets > 0"
+    },
+    {
+      "name": "magnetHeight",
+      "label": "Magnet thickness",
+      "type": "number",
+      "default": 2,
+      "min": 1,
+      "max": 6,
+      "step": 0.5,
+      "unit": "mm",
+      "group": "Underneath",
+      "showIf": "magnets > 0"
+    },
+    {
+      "name": "baseColor",
+      "label": "Base",
+      "type": "color",
+      "default": [36, 36, 40],
+      "group": "Colours"
+    },
+    {
+      "name": "modelColor",
+      "label": "Model",
+      "type": "color",
+      "default": [200, 170, 90],
+      "group": "Colours"
+    },
+    {
+      "name": "textColor",
+      "label": "Name",
+      "type": "color",
+      "default": [220, 190, 110],
+      "group": "Colours",
+      "showIf": "text != '' && textStyle == 'raised'"
+    }
+  ]
+}

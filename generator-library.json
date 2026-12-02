@@ -16,7 +16,7 @@
     {
       "id": "print-factory",
       "name": "Print Factory",
-      "summary": "All 32 Print Factory generators in one app.",
+      "summary": "All 33 Print Factory generators in one app.",
       "process": "tool",
       "category": "collections",
       "icon": "apps/hub/public/favicon.svg",
@@ -1524,6 +1524,68 @@
         "modules/magnet/screenshots/1.jpg",
         "modules/magnet/screenshots/2.jpg",
         "modules/magnet/screenshots/3.jpg"
+      ]
+    },
+    {
+      "id": "pf-model-base",
+      "name": "Display Base",
+      "version": "1.0.0",
+      "summary": "A base for any model you load: round, oval, square or hexagonal plinths sized to its footprint, with a name plate, magnet holes, and a socket so the model prints apart and glues in.",
+      "process": "3d-print",
+      "exports": [
+        "3mf",
+        "stl"
+      ],
+      "distributions": [
+        {
+          "kind": "bundle",
+          "label": "Build from source",
+          "from": {
+            "type": "repo",
+            "repo": "DrFlGd/Print-Factory"
+          },
+          "entry": "index.html#/m/model-base",
+          "build": {
+            "output": "dist",
+            "steps": [
+              [
+                "npm",
+                "run",
+                "build"
+              ]
+            ]
+          }
+        },
+        {
+          "kind": "bundle",
+          "label": "Install release",
+          "from": {
+            "type": "release",
+            "tag": "web-*",
+            "asset": "print-factory-web-*.zip"
+          },
+          "entry": "index.html#/m/model-base"
+        }
+      ],
+      "category": "gifts",
+      "tags": [
+        "base",
+        "plinth",
+        "stand",
+        "display",
+        "miniature",
+        "figure",
+        "trophy",
+        "name plate",
+        "magnets"
+      ],
+      "license": "MIT",
+      "icon": "modules/model-base/thumbnail.png",
+      "screenshots": [
+        "modules/model-base/screenshots/1.jpg",
+        "modules/model-base/screenshots/2.jpg",
+        "modules/model-base/screenshots/3.jpg",
+        "modules/model-base/screenshots/4.jpg"
       ]
     },
     {
