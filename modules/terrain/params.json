@@ -1,0 +1,282 @@
+{
+  "groups": [
+    {"name": "What to make", "summary": "{product}"},
+    {"name": "Map", "summary": "{plate} · {size} mm"},
+    {"name": "Profile", "summary": "{length} × {profileHeight} mm"},
+    {"name": "Terrain", "summary": "{size} mm · {reliefHeight} mm of relief"},
+    {"name": "Words", "summary": "{title}"},
+    {"name": "Colours"}
+  ],
+  "parameters": [
+    {
+      "name": "product",
+      "label": "What to make",
+      "type": "enum",
+      "default": "map",
+      "widget": "cards",
+      "group": "What to make",
+      "options": [
+        {"value": "map", "label": "Route map", "description": "The route raised on a plate, from a GPX file"},
+        {"value": "profile", "label": "Elevation profile", "description": "The climb and fall of the route as a standing plaque"},
+        {"value": "terrain", "label": "Terrain", "description": "Hills and valleys from a heightmap picture"}
+      ]
+    },
+    {
+      "name": "plate",
+      "label": "Plate",
+      "type": "enum",
+      "default": "rounded",
+      "widget": "segmented",
+      "group": "Map",
+      "showIf": "product == 'map'",
+      "options": [
+        {"value": "rounded", "label": "Rectangle"},
+        {"value": "circle", "label": "Round"},
+        {"value": "none", "label": "Route only"}
+      ],
+      "description": "Route only leaves the line itself, for a keyring or an ornament."
+    },
+    {
+      "name": "size",
+      "label": "Size",
+      "type": "number",
+      "default": 120,
+      "min": 40,
+      "max": 300,
+      "step": 1,
+      "unit": "mm",
+      "group": "Map",
+      "showIf": "product != 'profile'",
+      "description": "The longer side."
+    },
+    {
+      "name": "lineWidth",
+      "label": "Line width",
+      "type": "number",
+      "default": 2.4,
+      "min": 0.8,
+      "max": 8,
+      "step": 0.1,
+      "unit": "mm",
+      "group": "Map",
+      "showIf": "product == 'map'"
+    },
+    {
+      "name": "lineHeight",
+      "label": "Line height",
+      "type": "number",
+      "default": 1.2,
+      "min": 0.4,
+      "max": 6,
+      "step": 0.1,
+      "unit": "mm",
+      "group": "Map",
+      "showIf": "product == 'map'"
+    },
+    {
+      "name": "climb",
+      "label": "Climb with the hills",
+      "type": "number",
+      "default": 0,
+      "min": 0,
+      "max": 30,
+      "step": 0.5,
+      "unit": "mm",
+      "group": "Map",
+      "showIf": "product == 'map'",
+      "description": "Raises the line with the elevation, by up to this much at the highest point. 0 keeps it flat."
+    },
+    {
+      "name": "markers",
+      "label": "Start and finish",
+      "type": "boolean",
+      "default": true,
+      "group": "Map",
+      "showIf": "product == 'map'",
+      "description": "A dot at the start and a ring at the finish."
+    },
+    {
+      "name": "length",
+      "label": "Length",
+      "type": "number",
+      "default": 160,
+      "min": 60,
+      "max": 300,
+      "step": 1,
+      "unit": "mm",
+      "group": "Profile",
+      "showIf": "product == 'profile'"
+    },
+    {
+      "name": "profileHeight",
+      "label": "Height of the climb",
+      "type": "number",
+      "default": 35,
+      "min": 5,
+      "max": 120,
+      "step": 1,
+      "unit": "mm",
+      "group": "Profile",
+      "showIf": "product == 'profile'",
+      "description": "From the lowest point to the highest; the words sit in a band underneath."
+    },
+    {
+      "name": "thickness",
+      "label": "Thickness",
+      "type": "number",
+      "default": 5,
+      "min": 2,
+      "max": 15,
+      "step": 0.5,
+      "unit": "mm",
+      "group": "Profile",
+      "showIf": "product == 'profile'"
+    },
+    {
+      "name": "stand",
+      "label": "Stand",
+      "type": "boolean",
+      "default": true,
+      "group": "Profile",
+      "showIf": "product == 'profile'",
+      "description": "A slotted foot to stand the plaque on a shelf, printed beside it."
+    },
+    {
+      "name": "reliefHeight",
+      "label": "Relief",
+      "type": "number",
+      "default": 18,
+      "min": 2,
+      "max": 80,
+      "step": 0.5,
+      "unit": "mm",
+      "group": "Terrain",
+      "showIf": "product == 'terrain'",
+      "description": "From the lowest point to the highest. Exaggerate it: real hills look flat at map scale."
+    },
+    {
+      "name": "terrainBase",
+      "label": "Base",
+      "type": "number",
+      "default": 3,
+      "min": 1,
+      "max": 20,
+      "step": 0.5,
+      "unit": "mm",
+      "group": "Terrain",
+      "showIf": "product == 'terrain'"
+    },
+    {
+      "name": "bands",
+      "label": "Colour by height",
+      "type": "boolean",
+      "default": true,
+      "group": "Terrain",
+      "showIf": "product == 'terrain'",
+      "description": "Lowlands, hills and peaks as three parts in three colours."
+    },
+    {
+      "name": "hills",
+      "label": "Hills start at",
+      "type": "number",
+      "default": 35,
+      "min": 1,
+      "max": 99,
+      "step": 1,
+      "unit": "%",
+      "group": "Terrain",
+      "showIf": "product == 'terrain' && bands"
+    },
+    {
+      "name": "peaks",
+      "label": "Peaks start at",
+      "type": "number",
+      "default": 75,
+      "min": 1,
+      "max": 99,
+      "step": 1,
+      "unit": "%",
+      "group": "Terrain",
+      "showIf": "product == 'terrain' && bands"
+    },
+    {
+      "name": "title",
+      "label": "Title",
+      "type": "string",
+      "default": "Lakeland loop",
+      "maxLength": 60,
+      "group": "Words",
+      "showIf": "product != 'terrain'"
+    },
+    {
+      "name": "stats",
+      "label": "Distance and climb",
+      "type": "boolean",
+      "default": true,
+      "group": "Words",
+      "showIf": "product != 'terrain'",
+      "description": "Adds the route's length and total ascent from the GPX file."
+    },
+    {
+      "name": "units",
+      "label": "Distance in",
+      "type": "enum",
+      "default": "km",
+      "widget": "segmented",
+      "group": "Words",
+      "showIf": "product != 'terrain' && stats",
+      "options": [
+        {"value": "km", "label": "Kilometres"},
+        {"value": "mi", "label": "Miles"}
+      ]
+    },
+    {
+      "name": "font",
+      "label": "Font",
+      "type": "font",
+      "default": "montserrat-700",
+      "group": "Words",
+      "showIf": "product != 'terrain'"
+    },
+    {
+      "name": "plateColor",
+      "label": "Plate",
+      "type": "color",
+      "default": [235, 235, 228],
+      "group": "Colours",
+      "showIf": "product != 'terrain'"
+    },
+    {
+      "name": "routeColor",
+      "label": "Route and words",
+      "type": "color",
+      "default": [220, 70, 40],
+      "group": "Colours",
+      "showIf": "product != 'terrain'"
+    },
+    {
+      "name": "lowColor",
+      "label": "Lowlands",
+      "type": "color",
+      "default": [70, 130, 70],
+      "group": "Colours",
+      "showIf": "product == 'terrain'"
+    },
+    {
+      "name": "hillColor",
+      "label": "Hills",
+      "type": "color",
+      "default": [150, 120, 80],
+      "group": "Colours",
+      "showIf": "product == 'terrain' && bands"
+    },
+    {
+      "name": "peakColor",
+      "label": "Peaks",
+      "type": "color",
+      "default": [245, 245, 245],
+      "group": "Colours",
+      "showIf": "product == 'terrain' && bands"
+    }
+  ]
+}

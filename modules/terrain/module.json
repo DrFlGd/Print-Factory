@@ -1,0 +1,15 @@
+{
+  "id": "terrain",
+  "name": "Route and Terrain",
+  "summary": "Your run, ride or hike from a GPX file as a raised route on a map plate or an elevation-profile plaque with its distance and climb, and terrain models from a heightmap with colour bands by height.",
+  "version": "1.0.0",
+  "added": "0.10.0",
+  "engine": "manifold",
+  "process": "3d-print",
+  "category": "gifts",
+  "tags": ["gpx", "route", "map", "running", "cycling", "hiking", "elevation", "terrain", "heightmap", "medal"],
+  "exports": ["3mf", "stl", "zip"],
+  "license": "MIT",
+  "thumbnail": { "preset": "climbing", "zoom": 1.3 },
+  "screenshots": ["map", "profile", "terrain"]
+}

@@ -31,8 +31,9 @@ import thumb29 from '../../../modules/plant-pot/thumbnail.png';
 import thumb30 from '../../../modules/screw-container/thumbnail.png';
 import thumb31 from '../../../modules/suncatcher/thumbnail.png';
 import thumb32 from '../../../modules/swatch/thumbnail.png';
-import thumb33 from '../../../modules/tool-insert/thumbnail.png';
-import thumb34 from '../../../modules/wax-seal/thumbnail.png';
+import thumb33 from '../../../modules/terrain/thumbnail.png';
+import thumb34 from '../../../modules/tool-insert/thumbnail.png';
+import thumb35 from '../../../modules/wax-seal/thumbnail.png';
 import preset1_0 from '../../../modules/bauble/presets/asanoha.webp';
 import preset1_1 from '../../../modules/bauble/presets/deco-onion.webp';
 import preset1_2 from '../../../modules/bauble/presets/easter-egg.webp';
@@ -405,12 +406,19 @@ import preset31_3 from '../../../modules/suncatcher/presets/picture.webp';
 import preset31_4 from '../../../modules/suncatcher/presets/resin.webp';
 import preset31_5 from '../../../modules/suncatcher/presets/rose-large.webp';
 import preset31_6 from '../../../modules/suncatcher/presets/rose.webp';
-import preset34_0 from '../../../modules/wax-seal/presets/address.webp';
-import preset34_1 from '../../../modules/wax-seal/presets/clay.webp';
-import preset34_2 from '../../../modules/wax-seal/presets/head.webp';
-import preset34_3 from '../../../modules/wax-seal/presets/monogram.webp';
-import preset34_4 from '../../../modules/wax-seal/presets/symbol.webp';
-import preset34_5 from '../../../modules/wax-seal/presets/wedding.webp';
+import preset33_0 from '../../../modules/terrain/presets/climbing.webp';
+import preset33_1 from '../../../modules/terrain/presets/map.webp';
+import preset33_2 from '../../../modules/terrain/presets/miles.webp';
+import preset33_3 from '../../../modules/terrain/presets/outline.webp';
+import preset33_4 from '../../../modules/terrain/presets/profile.webp';
+import preset33_5 from '../../../modules/terrain/presets/terrain-plain.webp';
+import preset33_6 from '../../../modules/terrain/presets/terrain.webp';
+import preset35_0 from '../../../modules/wax-seal/presets/address.webp';
+import preset35_1 from '../../../modules/wax-seal/presets/clay.webp';
+import preset35_2 from '../../../modules/wax-seal/presets/head.webp';
+import preset35_3 from '../../../modules/wax-seal/presets/monogram.webp';
+import preset35_4 from '../../../modules/wax-seal/presets/symbol.webp';
+import preset35_5 from '../../../modules/wax-seal/presets/wedding.webp';
 
 export const modules: ModuleEntry[] = [
   {
@@ -425,7 +433,7 @@ export const modules: ModuleEntry[] = [
     presetThumbnails: { "asanoha": preset1_0, "deco-onion": preset1_1, "easter-egg": preset1_2, "flat-ghost": preset1_3, "flat-gingerbread": preset1_4, "flat-shamrock": preset1_5, "flat-snowflake": preset1_6, "flat-stocking": preset1_7, "gothic-bell": preset1_8, "halves-asanoha": preset1_9, "lace-kagome": preset1_10, "lace-snowflakes": preset1_11, "lit-onion": preset1_12, "nordic-lantern": preset1_13, "pumpkins": preset1_14, "seigaiha-egg": preset1_15, "snowflakes": preset1_16, "topper-north": preset1_17, "topper-snowflake": preset1_18, "topper-star": preset1_19, "tree-logo": preset1_20 },
   },
   {
-    manifest: {"id":"braille","name":"Braille Sign","summary":"Tactile signs with raised capitals and braille dots to standard sizes, an optional pictogram, and braille-only labels for jars, switches and appliances.","version":"1.0.0","added":"0.9.0","related":[{"id":"house-number","name":"House Number","why":"large outdoor signs and numbers"}],"engine":"manifold","process":"3d-print","category":"signs-text","tags":["braille","sign","tactile","accessibility","label","door sign","multicolour"],"exports":["3mf","stl","zip"],"license":"MIT","thumbnail":{"preset":"toilets","zoom":1.15},"screenshots":["meeting-room","toilets","jar-label"]},
+    manifest: {"id":"braille","name":"Braille Sign","summary":"Tactile signs with raised capitals and braille dots to standard sizes, an optional pictogram, and braille-only labels for jars, switches and appliances.","version":"1.0.0","added":"0.10.0","related":[{"id":"house-number","name":"House Number","why":"large outdoor signs and numbers"}],"engine":"manifold","process":"3d-print","category":"signs-text","tags":["braille","sign","tactile","accessibility","label","door sign","multicolour"],"exports":["3mf","stl","zip"],"license":"MIT","thumbnail":{"preset":"toilets","zoom":1.15},"screenshots":["meeting-room","toilets","jar-label"]},
     load: () => import('../../../modules/braille/src/index'),
     thumbnail: thumb2,
     presetThumbnails: { "jar-label": preset2_0, "meeting-room": preset2_1, "room-number": preset2_2, "switch": preset2_3, "toilets": preset2_4, "women": preset2_5 },
@@ -488,7 +496,7 @@ export const modules: ModuleEntry[] = [
     presetThumbnails: { "b4x4": preset12_0, "coupon": preset12_1, "crank40": preset12_2, "g20": preset12_3, "g40": preset12_4, "g60-20": preset12_5, "k": preset12_6, "kit-crank": preset12_7, "kit-escapement": preset12_8, "kit-geneva": preset12_9, "kit-motor": preset12_10, "kit-planetary": preset12_11, "kit-starter": preset12_12 },
   },
   {
-    manifest: {"id":"gridfinity","name":"Gridfinity Bins","summary":"Gridfinity bins and baseplates to any size: compartments, scoops, label shelves with engraved or inlaid names, magnet and screw holes, and baseplates sized to a drawer and split to fit the bed.","version":"1.0.0","added":"0.9.0","related":[{"id":"label","name":"Bin Label","why":"icon and text labels for a drawer full of bins"}],"engine":"manifold","process":"3d-print","category":"storage","tags":["gridfinity","bin","baseplate","organiser","drawer","storage","magnets","workshop"],"exports":["3mf","stl","zip"],"credits":"Gridfinity is Zack Freedman's open modular storage system (MIT). Bins and baseplates follow its published dimensions; written for Print Factory.","license":"MIT","thumbnail":{"preset":"divided","zoom":1.1},"screenshots":["divided","labelled","deep","baseplate-magnets"]},
+    manifest: {"id":"gridfinity","name":"Gridfinity Bins","summary":"Gridfinity bins and baseplates to any size: compartments, scoops, label shelves with engraved or inlaid names, magnet and screw holes, and baseplates sized to a drawer and split to fit the bed.","version":"1.0.0","added":"0.10.0","related":[{"id":"label","name":"Bin Label","why":"icon and text labels for a drawer full of bins"}],"engine":"manifold","process":"3d-print","category":"storage","tags":["gridfinity","bin","baseplate","organiser","drawer","storage","magnets","workshop"],"exports":["3mf","stl","zip"],"credits":"Gridfinity is Zack Freedman's open modular storage system (MIT). Bins and baseplates follow its published dimensions; written for Print Factory.","license":"MIT","thumbnail":{"preset":"divided","zoom":1.1},"screenshots":["divided","labelled","deep","baseplate-magnets"]},
     load: () => import('../../../modules/gridfinity/src/index'),
     thumbnail: thumb13,
     presetThumbnails: { "baseplate-magnets": preset13_0, "baseplate": preset13_1, "deep": preset13_2, "divided": preset13_3, "drawer": preset13_4, "labelled": preset13_5, "small": preset13_6, "tray": preset13_7 },
@@ -536,7 +544,7 @@ export const modules: ModuleEntry[] = [
     presetThumbnails: { "artwork": preset20_0, "bag-charm": preset20_1, "baseball": preset20_2, "basketball": preset20_3, "bauble": preset20_4, "bracelets-symbol": preset20_5, "bracelets": preset20_6, "calendar": preset20_7, "card-band": preset20_8, "card-framed": preset20_9, "card-half": preset20_10, "card-tall": preset20_11, "card-tile": preset20_12, "cards": preset20_13, "cat": preset20_14, "coaster": preset20_15, "connected": preset20_16, "couple": preset20_17, "crossword": preset20_18, "football": preset20_19, "frame-hearts": preset20_20, "frame-icons": preset20_21, "hair-tie-card": preset20_22, "hair-tie-holder": preset20_23, "heart-cutout": preset20_24, "heart-puzzle": preset20_25, "heart-tag": preset20_26, "house": preset20_27, "jigsaw": preset20_28, "layered": preset20_29, "luggage": preset20_30, "monogram": preset20_31, "name-keychain": preset20_32, "name-puzzle": preset20_33, "ornament": preset20_34, "pattern-svg": preset20_35, "pattern": preset20_36, "paw": preset20_37, "pet-sign": preset20_38, "pet": preset20_39, "phone-stand": preset20_40, "pocket-stand": preset20_41, "qr-display-double": preset20_42, "qr-display": preset20_43, "qr-slot": preset20_44, "qr-stand": preset20_45, "qr-tent": preset20_46, "qr": preset20_47, "snowflake": preset20_48, "soccer": preset20_49, "song": preset20_50, "stake": preset20_51, "table-sign": preset20_52, "tic-tac-toe": preset20_53, "tie-holder": preset20_54, "tiles": preset20_55, "topper": preset20_56, "tree": preset20_57, "wifi-card": preset20_58 },
   },
   {
-    manifest: {"id":"layer-art","name":"Colour Layer Art","summary":"Photos as layered colour prints: brightness becomes height, and two to four filaments stacked from dark to light blend through each other into a picture. Separate parts for a multi-colour printer, or colour changes for any printer.","version":"1.0.0","added":"0.9.0","related":[{"id":"lithophane","name":"Lithophane","why":"photos that appear when lit from behind"}],"engine":"manifold","process":"3d-print","category":"home","tags":["photo","picture","wall art","multicolour","filament painting","heightmap","gift"],"exports":["3mf","stl","zip"],"license":"MIT","thumbnail":{"preset":"sunset","zoom":1.15},"screenshots":["sunset","mono","four"]},
+    manifest: {"id":"layer-art","name":"Colour Layer Art","summary":"Photos as layered colour prints: brightness becomes height, and two to four filaments stacked from dark to light blend through each other into a picture. Separate parts for a multi-colour printer, or colour changes for any printer.","version":"1.0.0","added":"0.10.0","related":[{"id":"lithophane","name":"Lithophane","why":"photos that appear when lit from behind"}],"engine":"manifold","process":"3d-print","category":"home","tags":["photo","picture","wall art","multicolour","filament painting","heightmap","gift"],"exports":["3mf","stl","zip"],"license":"MIT","thumbnail":{"preset":"sunset","zoom":1.15},"screenshots":["sunset","mono","four"]},
     load: () => import('../../../modules/layer-art/src/index'),
     thumbnail: thumb21,
   },
@@ -558,7 +566,7 @@ export const modules: ModuleEntry[] = [
     presetThumbnails: { "embedded": preset24_0, "magnet": preset24_1, "sheet": preset24_2, "slider-mini": preset24_3, "slider-word": preset24_4, "slider": preset24_5, "text": preset24_6 },
   },
   {
-    manifest: {"id":"model-base","name":"Display Base","summary":"A base for any model you load: round, oval, square or hexagonal plinths sized to its footprint, with a name plate, magnet holes, and a socket so the model prints apart and glues in.","version":"1.0.0","added":"0.9.0","engine":"manifold","process":"3d-print","category":"gifts","tags":["base","plinth","stand","display","miniature","figure","trophy","name plate","magnets"],"exports":["3mf","stl","zip"],"license":"MIT","thumbnail":{"preset":"plaque","zoom":1.2},"screenshots":["round","plaque","socket"]},
+    manifest: {"id":"model-base","name":"Display Base","summary":"A base for any model you load: round, oval, square or hexagonal plinths sized to its footprint, with a name plate, magnet holes, and a socket so the model prints apart and glues in.","version":"1.0.0","added":"0.10.0","engine":"manifold","process":"3d-print","category":"gifts","tags":["base","plinth","stand","display","miniature","figure","trophy","name plate","magnets"],"exports":["3mf","stl","zip"],"license":"MIT","thumbnail":{"preset":"plaque","zoom":1.2},"screenshots":["round","plaque","socket"]},
     load: () => import('../../../modules/model-base/src/index'),
     thumbnail: thumb25,
   },
@@ -593,25 +601,31 @@ export const modules: ModuleEntry[] = [
     presetThumbnails: { "bottle": preset30_0, "canister": preset30_1, "capsule": preset30_2, "hex-jar": preset30_3, "kitchen-jar": preset30_4, "parts-tower": preset30_5, "pill-stack": preset30_6, "spice": preset30_7, "square-tub": preset30_8, "tea-tins": preset30_9 },
   },
   {
-    manifest: {"id":"suncatcher","name":"Stained-Glass Suncatcher","summary":"Suncatchers and window panels like stained glass: a picture traced into coloured panes, or a rose window or harlequin pattern, held in dark lead lines with a hanging loop, printed in translucent filament or filled with resin.","version":"1.0.0","added":"0.9.0","related":[{"id":"lithophane","name":"Lithophane","why":"photos that appear when lit from behind"}],"engine":"manifold","process":"3d-print","category":"home","tags":["suncatcher","stained glass","window","translucent","multicolour","picture","gift"],"exports":["3mf","stl","zip"],"license":"MIT","backlit":true,"thumbnail":{"preset":"rose","zoom":1.15},"screenshots":["rose","harlequin","arch","resin"]},
+    manifest: {"id":"suncatcher","name":"Stained-Glass Suncatcher","summary":"Suncatchers and window panels like stained glass: a picture traced into coloured panes, or a rose window or harlequin pattern, held in dark lead lines with a hanging loop, printed in translucent filament or filled with resin.","version":"1.0.0","added":"0.10.0","related":[{"id":"lithophane","name":"Lithophane","why":"photos that appear when lit from behind"}],"engine":"manifold","process":"3d-print","category":"home","tags":["suncatcher","stained glass","window","translucent","multicolour","picture","gift"],"exports":["3mf","stl","zip"],"license":"MIT","backlit":true,"thumbnail":{"preset":"rose","zoom":1.15},"screenshots":["rose","harlequin","arch","resin"]},
     load: () => import('../../../modules/suncatcher/src/index'),
     thumbnail: thumb31,
     presetThumbnails: { "arch": preset31_0, "harlequin": preset31_1, "paint": preset31_2, "picture": preset31_3, "resin": preset31_4, "rose-large": preset31_5, "rose": preset31_6 },
   },
   {
-    manifest: {"id":"swatch","name":"Filament Swatch","summary":"Swatch cards for every spool, with the name, temperatures and a staircase of layer thicknesses to show how it lets light through, and a fit-test card that tells you the fit offset for Settings.","version":"1.0.0","added":"0.9.0","engine":"manifold","process":"3d-print","category":"mechanical","tags":["filament","swatch","colour","sample","calibration","fit test","tolerance","workshop"],"exports":["3mf","stl","zip"],"license":"MIT","thumbnail":{"preset":"pla-red","zoom":1.2},"screenshots":["pla-red","petg","fit-test"]},
+    manifest: {"id":"swatch","name":"Filament Swatch","summary":"Swatch cards for every spool, with the name, temperatures and a staircase of layer thicknesses to show how it lets light through, and a fit-test card that tells you the fit offset for Settings.","version":"1.0.0","added":"0.10.0","engine":"manifold","process":"3d-print","category":"mechanical","tags":["filament","swatch","colour","sample","calibration","fit test","tolerance","workshop"],"exports":["3mf","stl","zip"],"license":"MIT","thumbnail":{"preset":"pla-red","zoom":1.2},"screenshots":["pla-red","petg","fit-test"]},
     load: () => import('../../../modules/swatch/src/index'),
     thumbnail: thumb32,
   },
   {
-    manifest: {"id":"tool-insert","name":"Tool Drawer Insert","summary":"Drawer inserts with a pocket for every tool, traced from a photo of the tools on a sheet of paper: finger notches, a contrasting top layer that shows what is missing, any size.","version":"1.0.0","added":"0.9.0","engine":"manifold","process":"3d-print","category":"storage","tags":["tools","drawer","insert","shadow board","organiser","workshop","photo"],"exports":["3mf","stl","zip"],"license":"MIT","thumbnail":{"preset":"pliers","zoom":1.1},"screenshots":["pliers","shadow"]},
-    load: () => import('../../../modules/tool-insert/src/index'),
+    manifest: {"id":"terrain","name":"Route and Terrain","summary":"Your run, ride or hike from a GPX file as a raised route on a map plate or an elevation-profile plaque with its distance and climb, and terrain models from a heightmap with colour bands by height.","version":"1.0.0","added":"0.10.0","engine":"manifold","process":"3d-print","category":"gifts","tags":["gpx","route","map","running","cycling","hiking","elevation","terrain","heightmap","medal"],"exports":["3mf","stl","zip"],"license":"MIT","thumbnail":{"preset":"climbing","zoom":1.3},"screenshots":["map","profile","terrain"]},
+    load: () => import('../../../modules/terrain/src/index'),
     thumbnail: thumb33,
+    presetThumbnails: { "climbing": preset33_0, "map": preset33_1, "miles": preset33_2, "outline": preset33_3, "profile": preset33_4, "terrain-plain": preset33_5, "terrain": preset33_6 },
   },
   {
-    manifest: {"id":"wax-seal","name":"Wax Seal and Stamp","summary":"Wax seals with a monogram, a symbol or words, cut in reverse so the impression reads true, on a knob or a turned handle; and rectangular stamps for ink, clay and soap.","version":"1.0.0","added":"0.9.0","engine":"manifold","process":"3d-print","category":"gifts","tags":["wax seal","stamp","monogram","seal","clay","soap","wedding","stationery"],"exports":["3mf","stl","zip"],"license":"MIT","thumbnail":{"preset":"head","zoom":1.2},"screenshots":["monogram","symbol","address"],"gallery":{"view":"top"}},
-    load: () => import('../../../modules/wax-seal/src/index'),
+    manifest: {"id":"tool-insert","name":"Tool Drawer Insert","summary":"Drawer inserts with a pocket for every tool, traced from a photo of the tools on a sheet of paper: finger notches, a contrasting top layer that shows what is missing, any size.","version":"1.0.0","added":"0.10.0","engine":"manifold","process":"3d-print","category":"storage","tags":["tools","drawer","insert","shadow board","organiser","workshop","photo"],"exports":["3mf","stl","zip"],"license":"MIT","thumbnail":{"preset":"pliers","zoom":1.1},"screenshots":["pliers","shadow"]},
+    load: () => import('../../../modules/tool-insert/src/index'),
     thumbnail: thumb34,
-    presetThumbnails: { "address": preset34_0, "clay": preset34_1, "head": preset34_2, "monogram": preset34_3, "symbol": preset34_4, "wedding": preset34_5 },
+  },
+  {
+    manifest: {"id":"wax-seal","name":"Wax Seal and Stamp","summary":"Wax seals with a monogram, a symbol or words, cut in reverse so the impression reads true, on a knob or a turned handle; and rectangular stamps for ink, clay and soap.","version":"1.0.0","added":"0.10.0","engine":"manifold","process":"3d-print","category":"gifts","tags":["wax seal","stamp","monogram","seal","clay","soap","wedding","stationery"],"exports":["3mf","stl","zip"],"license":"MIT","thumbnail":{"preset":"head","zoom":1.2},"screenshots":["monogram","symbol","address"],"gallery":{"view":"top"}},
+    load: () => import('../../../modules/wax-seal/src/index'),
+    thumbnail: thumb35,
+    presetThumbnails: { "address": preset35_0, "clay": preset35_1, "head": preset35_2, "monogram": preset35_3, "symbol": preset35_4, "wedding": preset35_5 },
   },
 ];

@@ -1,0 +1,9 @@
+[
+  {"id": "map", "name": "Route map", "description": "The route raised on a plate with its name, distance and climb", "values": {}},
+  {"id": "climbing", "name": "Climbing route", "description": "The line rises and falls with the hills", "values": {"climb": 12, "plate": "circle", "plateColor": [40, 44, 52], "routeColor": [250, 190, 40]}},
+  {"id": "outline", "name": "Route only", "description": "Just the line, for a keyring or an ornament", "values": {"plate": "none", "size": 70, "lineWidth": 3, "lineHeight": 3, "markers": false}},
+  {"id": "profile", "name": "Elevation profile", "description": "A standing plaque of the climb", "values": {"product": "profile", "plateColor": [40, 44, 52], "routeColor": [250, 190, 40]}},
+  {"id": "miles", "name": "Profile in miles", "description": "Distance in miles and climb in feet", "values": {"product": "profile", "units": "mi", "title": "Hill reps", "profileHeight": 25}},
+  {"id": "terrain", "name": "Terrain", "description": "Hills in three colours by height", "values": {"product": "terrain"}},
+  {"id": "terrain-plain", "name": "Terrain in one colour", "description": "A relief to paint or to print in one filament", "values": {"product": "terrain", "bands": false, "lowColor": [200, 200, 195], "reliefHeight": 25}}
+]

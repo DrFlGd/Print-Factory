@@ -16,7 +16,7 @@
     {
       "id": "print-factory",
       "name": "Print Factory",
-      "summary": "All 35 Print Factory generators in one app.",
+      "summary": "All 36 Print Factory generators in one app.",
       "process": "tool",
       "category": "collections",
       "icon": "apps/hub/public/favicon.svg",
@@ -2068,6 +2068,69 @@
         "modules/swatch/screenshots/2.jpg",
         "modules/swatch/screenshots/3.jpg",
         "modules/swatch/screenshots/4.jpg"
+      ]
+    },
+    {
+      "id": "pf-terrain",
+      "name": "Route and Terrain",
+      "version": "1.0.0",
+      "summary": "Your run, ride or hike from a GPX file as a raised route on a map plate or an elevation-profile plaque with its distance and climb, and terrain models from a heightmap with colour bands by height.",
+      "process": "3d-print",
+      "exports": [
+        "3mf",
+        "stl"
+      ],
+      "distributions": [
+        {
+          "kind": "bundle",
+          "label": "Build from source",
+          "from": {
+            "type": "repo",
+            "repo": "DrFlGd/Print-Factory"
+          },
+          "entry": "index.html#/m/terrain",
+          "build": {
+            "output": "dist",
+            "steps": [
+              [
+                "npm",
+                "run",
+                "build"
+              ]
+            ]
+          }
+        },
+        {
+          "kind": "bundle",
+          "label": "Install release",
+          "from": {
+            "type": "release",
+            "tag": "web-*",
+            "asset": "print-factory-web-*.zip"
+          },
+          "entry": "index.html#/m/terrain"
+        }
+      ],
+      "category": "gifts",
+      "tags": [
+        "gpx",
+        "route",
+        "map",
+        "running",
+        "cycling",
+        "hiking",
+        "elevation",
+        "terrain",
+        "heightmap",
+        "medal"
+      ],
+      "license": "MIT",
+      "icon": "modules/terrain/thumbnail.png",
+      "screenshots": [
+        "modules/terrain/screenshots/1.jpg",
+        "modules/terrain/screenshots/2.jpg",
+        "modules/terrain/screenshots/3.jpg",
+        "modules/terrain/screenshots/4.jpg"
       ]
     },
     {
