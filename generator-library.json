@@ -16,7 +16,7 @@
     {
       "id": "print-factory",
       "name": "Print Factory",
-      "summary": "All 30 Print Factory generators in one app.",
+      "summary": "All 31 Print Factory generators in one app.",
       "process": "tool",
       "category": "collections",
       "icon": "apps/hub/public/favicon.svg",
@@ -1824,6 +1824,67 @@
         "modules/screw-container/screenshots/1.jpg",
         "modules/screw-container/screenshots/2.jpg",
         "modules/screw-container/screenshots/3.jpg"
+      ]
+    },
+    {
+      "id": "pf-suncatcher",
+      "name": "Stained-Glass Suncatcher",
+      "version": "1.0.0",
+      "summary": "Suncatchers and window panels like stained glass: a picture traced into coloured panes, or a rose window or harlequin pattern, held in dark lead lines with a hanging loop, printed in translucent filament or filled with resin.",
+      "process": "3d-print",
+      "exports": [
+        "3mf",
+        "stl"
+      ],
+      "distributions": [
+        {
+          "kind": "bundle",
+          "label": "Build from source",
+          "from": {
+            "type": "repo",
+            "repo": "DrFlGd/Print-Factory"
+          },
+          "entry": "index.html#/m/suncatcher",
+          "build": {
+            "output": "dist",
+            "steps": [
+              [
+                "npm",
+                "run",
+                "build"
+              ]
+            ]
+          }
+        },
+        {
+          "kind": "bundle",
+          "label": "Install release",
+          "from": {
+            "type": "release",
+            "tag": "web-*",
+            "asset": "print-factory-web-*.zip"
+          },
+          "entry": "index.html#/m/suncatcher"
+        }
+      ],
+      "category": "home",
+      "tags": [
+        "suncatcher",
+        "stained glass",
+        "window",
+        "translucent",
+        "multicolour",
+        "picture",
+        "gift"
+      ],
+      "license": "MIT",
+      "icon": "modules/suncatcher/thumbnail.png",
+      "screenshots": [
+        "modules/suncatcher/screenshots/1.jpg",
+        "modules/suncatcher/screenshots/2.jpg",
+        "modules/suncatcher/screenshots/3.jpg",
+        "modules/suncatcher/screenshots/4.jpg",
+        "modules/suncatcher/screenshots/5.jpg"
       ]
     },
     {

@@ -1,0 +1,308 @@
+{
+  "groups": [
+    {
+      "name": "Design",
+      "summary": "{source}"
+    },
+    {
+      "name": "Shape",
+      "summary": "{size} mm · {outline}"
+    },
+    {
+      "name": "Lead lines",
+      "summary": "{came} mm wide"
+    },
+    {
+      "name": "Glass",
+      "summary": "{glass}"
+    },
+    {
+      "name": "Colours"
+    }
+  ],
+  "parameters": [
+    {
+      "name": "source",
+      "label": "Design",
+      "type": "enum",
+      "default": "rose",
+      "widget": "cards",
+      "group": "Design",
+      "options": [
+        {
+          "value": "rose",
+          "label": "Rose window",
+          "description": "Rings of petals round a centre"
+        },
+        {
+          "value": "harlequin",
+          "label": "Harlequin",
+          "description": "Diamonds in four colours"
+        },
+        {
+          "value": "picture",
+          "label": "Picture",
+          "description": "Your picture, one pane per colour"
+        }
+      ]
+    },
+    {
+      "name": "rings",
+      "label": "Rings",
+      "type": "integer",
+      "default": 3,
+      "min": 1,
+      "max": 6,
+      "group": "Design",
+      "showIf": "source == 'rose'"
+    },
+    {
+      "name": "petals",
+      "label": "Petals",
+      "type": "integer",
+      "default": 8,
+      "min": 3,
+      "max": 24,
+      "group": "Design",
+      "showIf": "source == 'rose'",
+      "description": "Panes in the inner ring; the outer rings double them when panes grow wide."
+    },
+    {
+      "name": "diamonds",
+      "label": "Diamonds across",
+      "type": "integer",
+      "default": 5,
+      "min": 2,
+      "max": 12,
+      "group": "Design",
+      "showIf": "source == 'harlequin'"
+    },
+    {
+      "name": "outline",
+      "label": "Outline",
+      "type": "enum",
+      "default": "circle",
+      "group": "Shape",
+      "options": [
+        {
+          "value": "circle",
+          "label": "Circle"
+        },
+        {
+          "value": "arch",
+          "label": "Arched window"
+        },
+        {
+          "value": "rectangle",
+          "label": "Rectangle"
+        },
+        {
+          "value": "picture",
+          "label": "The picture's own outline"
+        }
+      ],
+      "description": "The picture's own outline follows its shape once the background is removed."
+    },
+    {
+      "name": "size",
+      "label": "Size",
+      "type": "number",
+      "default": 100,
+      "min": 40,
+      "max": 250,
+      "step": 1,
+      "unit": "mm",
+      "group": "Shape",
+      "description": "The longer side."
+    },
+    {
+      "name": "aspect",
+      "label": "Height to width",
+      "type": "number",
+      "default": 1.4,
+      "min": 0.5,
+      "max": 2.5,
+      "step": 0.05,
+      "unit": "x",
+      "group": "Shape",
+      "showIf": "outline == 'arch' || outline == 'rectangle'"
+    },
+    {
+      "name": "loop",
+      "label": "Hanging loop",
+      "type": "boolean",
+      "default": true,
+      "group": "Shape"
+    },
+    {
+      "name": "came",
+      "label": "Line width",
+      "type": "number",
+      "default": 1.4,
+      "min": 0.8,
+      "max": 3,
+      "step": 0.1,
+      "unit": "mm",
+      "group": "Lead lines",
+      "description": "The dark lines between panes, like the lead came in stained glass."
+    },
+    {
+      "name": "border",
+      "label": "Border",
+      "type": "number",
+      "default": 2.5,
+      "min": 1,
+      "max": 8,
+      "step": 0.1,
+      "unit": "mm",
+      "group": "Lead lines"
+    },
+    {
+      "name": "cameHeight",
+      "label": "Line height",
+      "type": "number",
+      "default": 2,
+      "min": 1,
+      "max": 5,
+      "step": 0.1,
+      "unit": "mm",
+      "group": "Lead lines",
+      "description": "Taller lines make a stiffer panel."
+    },
+    {
+      "name": "minPane",
+      "label": "Smallest pane",
+      "type": "number",
+      "default": 4,
+      "min": 0,
+      "max": 40,
+      "step": 1,
+      "unit": "mm",
+      "group": "Lead lines",
+      "advanced": true,
+      "description": "Panes smaller than this, in square millimetres, are filled with lead instead."
+    },
+    {
+      "name": "glass",
+      "label": "Panes",
+      "type": "enum",
+      "default": "printed",
+      "group": "Glass",
+      "options": [
+        {
+          "value": "printed",
+          "label": "Printed in colour",
+          "description": "Each colour a translucent filament; needs a multi-colour printer"
+        },
+        {
+          "value": "floor",
+          "label": "Clear floor to paint",
+          "description": "Lines on a thin clear floor; colour it with glass paint"
+        },
+        {
+          "value": "open",
+          "label": "Open, to fill with resin",
+          "description": "Lines only: lay it on tape and fill each pane with tinted resin"
+        }
+      ]
+    },
+    {
+      "name": "glassThickness",
+      "label": "Pane thickness",
+      "type": "number",
+      "default": 0.6,
+      "min": 0.3,
+      "max": 2,
+      "step": 0.05,
+      "unit": "mm",
+      "group": "Glass",
+      "showIf": "glass != 'open'",
+      "description": "Two or three layers. Thinner panes glow brighter."
+    },
+    {
+      "name": "cameColor",
+      "label": "Lead lines",
+      "type": "color",
+      "default": [
+        34,
+        34,
+        38
+      ],
+      "group": "Colours"
+    },
+    {
+      "name": "glass1",
+      "label": "Glass 1",
+      "type": "color",
+      "default": [
+        200,
+        30,
+        60
+      ],
+      "group": "Colours",
+      "showIf": "source != 'picture' && glass == 'printed'"
+    },
+    {
+      "name": "glass2",
+      "label": "Glass 2",
+      "type": "color",
+      "default": [
+        30,
+        90,
+        200
+      ],
+      "group": "Colours",
+      "showIf": "source != 'picture' && glass == 'printed'"
+    },
+    {
+      "name": "glass3",
+      "label": "Glass 3",
+      "type": "color",
+      "default": [
+        250,
+        190,
+        30
+      ],
+      "group": "Colours",
+      "showIf": "source != 'picture' && glass == 'printed'",
+      "description": "The centre of a rose window."
+    },
+    {
+      "name": "glass4",
+      "label": "Glass 4",
+      "type": "color",
+      "default": [
+        40,
+        160,
+        90
+      ],
+      "group": "Colours",
+      "showIf": "source == 'harlequin' && glass == 'printed'"
+    },
+    {
+      "name": "background",
+      "label": "Background glass",
+      "type": "color",
+      "default": [
+        215,
+        230,
+        240
+      ],
+      "group": "Colours",
+      "showIf": "source == 'picture' && outline != 'picture' && glass == 'printed'",
+      "description": "Fills the outline round the picture."
+    },
+    {
+      "name": "clearColor",
+      "label": "Clear floor",
+      "type": "color",
+      "default": [
+        230,
+        238,
+        242
+      ],
+      "group": "Colours",
+      "showIf": "glass == 'floor'"
+    }
+  ]
+}
