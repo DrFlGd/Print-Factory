@@ -1,0 +1,16 @@
+{
+  "id": "braille",
+  "name": "Braille Sign",
+  "summary": "Tactile signs with raised capitals and braille dots to standard sizes, an optional pictogram, and braille-only labels for jars, switches and appliances.",
+  "version": "1.0.0",
+  "added": "0.9.0",
+  "related": [{"id": "house-number", "name": "House Number", "why": "large outdoor signs and numbers"}],
+  "engine": "manifold",
+  "process": "3d-print",
+  "category": "signs-text",
+  "tags": ["braille", "sign", "tactile", "accessibility", "label", "door sign", "multicolour"],
+  "exports": ["3mf", "stl", "zip"],
+  "license": "MIT",
+  "thumbnail": { "preset": "toilets", "zoom": 1.15 },
+  "screenshots": ["meeting-room", "toilets", "jar-label"]
+}
