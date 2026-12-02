@@ -842,7 +842,15 @@
         "magnets",
         "workshop"
       ],
-      "license": "MIT"
+      "license": "MIT",
+      "icon": "modules/gridfinity/thumbnail.png",
+      "screenshots": [
+        "modules/gridfinity/screenshots/1.jpg",
+        "modules/gridfinity/screenshots/2.jpg",
+        "modules/gridfinity/screenshots/3.jpg",
+        "modules/gridfinity/screenshots/4.jpg",
+        "modules/gridfinity/screenshots/5.jpg"
+      ]
     },
     {
       "id": "pf-hose-adapter",

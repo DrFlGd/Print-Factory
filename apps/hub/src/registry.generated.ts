@@ -10,6 +10,7 @@ import thumb6 from '../../../modules/coin-chip/thumbnail.png';
 import thumb9 from '../../../modules/foldbox/thumbnail.png';
 import thumb10 from '../../../modules/frame-kit/thumbnail.png';
 import thumb11 from '../../../modules/gearbox/thumbnail.png';
+import thumb12 from '../../../modules/gridfinity/thumbnail.png';
 import thumb13 from '../../../modules/hose-adapter/thumbnail.png';
 import thumb14 from '../../../modules/house-number/thumbnail.png';
 import thumb15 from '../../../modules/keycap/thumbnail.png';
@@ -192,6 +193,14 @@ import preset11_9 from '../../../modules/gearbox/presets/kit-geneva.webp';
 import preset11_10 from '../../../modules/gearbox/presets/kit-motor.webp';
 import preset11_11 from '../../../modules/gearbox/presets/kit-planetary.webp';
 import preset11_12 from '../../../modules/gearbox/presets/kit-starter.webp';
+import preset12_0 from '../../../modules/gridfinity/presets/baseplate-magnets.webp';
+import preset12_1 from '../../../modules/gridfinity/presets/baseplate.webp';
+import preset12_2 from '../../../modules/gridfinity/presets/deep.webp';
+import preset12_3 from '../../../modules/gridfinity/presets/divided.webp';
+import preset12_4 from '../../../modules/gridfinity/presets/drawer.webp';
+import preset12_5 from '../../../modules/gridfinity/presets/labelled.webp';
+import preset12_6 from '../../../modules/gridfinity/presets/small.webp';
+import preset12_7 from '../../../modules/gridfinity/presets/tray.webp';
 import preset13_0 from '../../../modules/hose-adapter/presets/aquarium.webp';
 import preset13_1 from '../../../modules/hose-adapter/presets/barb-reducer.webp';
 import preset13_2 from '../../../modules/hose-adapter/presets/default.webp';
@@ -449,6 +458,8 @@ export const modules: ModuleEntry[] = [
   {
     manifest: {"id":"gridfinity","name":"Gridfinity Bins","summary":"Gridfinity bins and baseplates to any size: compartments, scoops, label shelves with engraved or inlaid names, magnet and screw holes, and baseplates sized to a drawer and split to fit the bed.","version":"1.0.0","added":"0.9.0","related":[{"id":"label","name":"Bin Label","why":"icon and text labels for a drawer full of bins"}],"engine":"manifold","process":"3d-print","category":"storage","tags":["gridfinity","bin","baseplate","organiser","drawer","storage","magnets","workshop"],"exports":["3mf","stl","zip"],"credits":"Gridfinity is Zack Freedman's open modular storage system (MIT). Bins and baseplates follow its published dimensions; written for Print Factory.","license":"MIT","thumbnail":{"preset":"divided","zoom":1.1},"screenshots":["divided","labelled","deep","baseplate-magnets"]},
     load: () => import('../../../modules/gridfinity/src/index'),
+    thumbnail: thumb12,
+    presetThumbnails: { "baseplate-magnets": preset12_0, "baseplate": preset12_1, "deep": preset12_2, "divided": preset12_3, "drawer": preset12_4, "labelled": preset12_5, "small": preset12_6, "tray": preset12_7 },
   },
   {
     manifest: {"id":"hose-adapter","name":"Hose Adapter","summary":"Adapters between hoses, pipes and ports of any two sizes: vacuum and dust-port reducers, hose barbs, pipe joiners.","version":"1.0.0","engine":"manifold","process":"3d-print","category":"mechanical","tags":["hose","adapter","vacuum","dust","reducer","barb","pipe","coupler"],"exports":["3mf","stl","zip"],"license":"MIT","thumbnail":{"zoom":1}},
