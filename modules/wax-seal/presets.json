@@ -1,0 +1,8 @@
+[
+  {"id": "monogram", "name": "Monogram seal", "description": "Two initials in a ring, on a turned handle", "values": {}},
+  {"id": "symbol", "name": "Heart seal", "description": "A symbol in a ring of dots", "values": {"design": "symbol", "border": "dots", "faceColor": [190, 60, 60]}},
+  {"id": "wedding", "name": "Wedding seal", "description": "Three initials, 30 mm, two rings, in script", "values": {"letters": "A&B", "font": "dancing-script", "diameter": 30, "border": "double", "faceColor": [215, 190, 120]}},
+  {"id": "head", "name": "Seal head", "description": "A face to fit a 6 mm dowel or a bought handle", "values": {"handle": "none", "letters": "M"}},
+  {"id": "address", "name": "Ink stamp", "description": "Three lines of words, raised for an ink pad", "values": {"product": "stamp", "design": "words", "words": "Jo Bloggs\n12 High Street\nAnytown", "font": "montserrat-700", "relief": "raised", "depth": 1.5, "handle": "knob", "width": 56, "height": 26, "bodyColor": [40, 40, 44], "faceColor": [230, 230, 225]}},
+  {"id": "clay", "name": "Clay stamp", "description": "A maker's mark to press into clay or soap", "values": {"product": "stamp", "design": "words", "words": "Handmade", "font": "pacifico", "relief": "raised", "width": 40, "height": 20, "handle": "knob", "border": "ring"}}
+]

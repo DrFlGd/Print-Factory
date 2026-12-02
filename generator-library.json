@@ -16,7 +16,7 @@
     {
       "id": "print-factory",
       "name": "Print Factory",
-      "summary": "All 33 Print Factory generators in one app.",
+      "summary": "All 34 Print Factory generators in one app.",
       "process": "tool",
       "category": "collections",
       "icon": "apps/hub/public/favicon.svg",
@@ -2067,6 +2067,67 @@
         "modules/tool-insert/screenshots/1.jpg",
         "modules/tool-insert/screenshots/2.jpg",
         "modules/tool-insert/screenshots/3.jpg"
+      ]
+    },
+    {
+      "id": "pf-wax-seal",
+      "name": "Wax Seal and Stamp",
+      "version": "1.0.0",
+      "summary": "Wax seals with a monogram, a symbol or words, cut in reverse so the impression reads true, on a knob or a turned handle; and rectangular stamps for ink, clay and soap.",
+      "process": "3d-print",
+      "exports": [
+        "3mf",
+        "stl"
+      ],
+      "distributions": [
+        {
+          "kind": "bundle",
+          "label": "Build from source",
+          "from": {
+            "type": "repo",
+            "repo": "DrFlGd/Print-Factory"
+          },
+          "entry": "index.html#/m/wax-seal",
+          "build": {
+            "output": "dist",
+            "steps": [
+              [
+                "npm",
+                "run",
+                "build"
+              ]
+            ]
+          }
+        },
+        {
+          "kind": "bundle",
+          "label": "Install release",
+          "from": {
+            "type": "release",
+            "tag": "web-*",
+            "asset": "print-factory-web-*.zip"
+          },
+          "entry": "index.html#/m/wax-seal"
+        }
+      ],
+      "category": "gifts",
+      "tags": [
+        "wax seal",
+        "stamp",
+        "monogram",
+        "seal",
+        "clay",
+        "soap",
+        "wedding",
+        "stationery"
+      ],
+      "license": "MIT",
+      "icon": "modules/wax-seal/thumbnail.png",
+      "screenshots": [
+        "modules/wax-seal/screenshots/1.jpg",
+        "modules/wax-seal/screenshots/2.jpg",
+        "modules/wax-seal/screenshots/3.jpg",
+        "modules/wax-seal/screenshots/4.jpg"
       ]
     }
   ]

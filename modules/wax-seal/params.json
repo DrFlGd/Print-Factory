@@ -1,0 +1,187 @@
+{
+  "groups": [
+    {"name": "What to make", "summary": "{product}"},
+    {"name": "Design", "summary": "{design}"},
+    {"name": "Face", "summary": "{diameter} mm · {relief}"},
+    {"name": "Handle", "summary": "{handle}"},
+    {"name": "Colours"}
+  ],
+  "parameters": [
+    {
+      "name": "product",
+      "label": "What to make",
+      "type": "enum",
+      "default": "seal",
+      "widget": "cards",
+      "group": "What to make",
+      "options": [
+        {"value": "seal", "label": "Wax seal", "description": "A round face for sealing wax"},
+        {"value": "stamp", "label": "Stamp", "description": "A rectangular face for ink pads, clay or soap"}
+      ]
+    },
+    {
+      "name": "design",
+      "label": "Design",
+      "type": "enum",
+      "default": "monogram",
+      "widget": "segmented",
+      "group": "Design",
+      "options": [
+        {"value": "monogram", "label": "Monogram"},
+        {"value": "symbol", "label": "Symbol"},
+        {"value": "words", "label": "Words"}
+      ]
+    },
+    {
+      "name": "letters",
+      "label": "Letters",
+      "type": "string",
+      "default": "JH",
+      "maxLength": 3,
+      "group": "Design",
+      "showIf": "design == 'monogram'",
+      "description": "One to three initials."
+    },
+    {
+      "name": "words",
+      "label": "Words",
+      "type": "string",
+      "default": "With love\n2026",
+      "multiline": true,
+      "maxLength": 120,
+      "group": "Design",
+      "showIf": "design == 'words'",
+      "description": "Up to four lines."
+    },
+    {
+      "name": "symbol",
+      "label": "Symbol",
+      "type": "symbol",
+      "default": "tabler:heart",
+      "group": "Design",
+      "showIf": "design == 'symbol'"
+    },
+    {
+      "name": "font",
+      "label": "Font",
+      "type": "font",
+      "default": "cinzel",
+      "group": "Design",
+      "showIf": "design != 'symbol'"
+    },
+    {
+      "name": "border",
+      "label": "Border",
+      "type": "enum",
+      "default": "ring",
+      "group": "Design",
+      "options": [
+        {"value": "none", "label": "None"},
+        {"value": "ring", "label": "A ring"},
+        {"value": "double", "label": "Two rings"},
+        {"value": "dots", "label": "A ring of dots"}
+      ]
+    },
+    {
+      "name": "diameter",
+      "label": "Diameter",
+      "type": "number",
+      "default": 25,
+      "min": 12,
+      "max": 60,
+      "step": 0.5,
+      "unit": "mm",
+      "group": "Face",
+      "showIf": "product == 'seal'",
+      "description": "25 mm is the usual wax seal; 30 mm for a bold monogram."
+    },
+    {
+      "name": "width",
+      "label": "Width",
+      "type": "number",
+      "default": 50,
+      "min": 15,
+      "max": 120,
+      "step": 0.5,
+      "unit": "mm",
+      "group": "Face",
+      "showIf": "product == 'stamp'"
+    },
+    {
+      "name": "height",
+      "label": "Height",
+      "type": "number",
+      "default": 25,
+      "min": 10,
+      "max": 80,
+      "step": 0.5,
+      "unit": "mm",
+      "group": "Face",
+      "showIf": "product == 'stamp'"
+    },
+    {
+      "name": "relief",
+      "label": "Design is",
+      "type": "enum",
+      "default": "cut",
+      "group": "Face",
+      "options": [
+        {"value": "cut", "label": "Cut in", "description": "Stands up in the wax or clay"},
+        {"value": "raised", "label": "Raised", "description": "Prints in ink; sinks into wax"}
+      ],
+      "description": "Wax seals are usually cut in, so the design stands up in the wax. Ink stamps need it raised."
+    },
+    {
+      "name": "depth",
+      "label": "Relief depth",
+      "type": "number",
+      "default": 1.2,
+      "min": 0.4,
+      "max": 3,
+      "step": 0.1,
+      "unit": "mm",
+      "group": "Face"
+    },
+    {
+      "name": "handle",
+      "label": "Handle",
+      "type": "enum",
+      "default": "turned",
+      "widget": "segmented",
+      "group": "Handle",
+      "options": [
+        {"value": "turned", "label": "Turned"},
+        {"value": "knob", "label": "Knob"},
+        {"value": "none", "label": "Head only"}
+      ],
+      "description": "Head only has a hole underneath for a 6 mm dowel or a shop-bought handle."
+    },
+    {
+      "name": "handleLength",
+      "label": "Handle length",
+      "type": "number",
+      "default": 70,
+      "min": 20,
+      "max": 120,
+      "step": 1,
+      "unit": "mm",
+      "group": "Handle",
+      "showIf": "handle != 'none'"
+    },
+    {
+      "name": "bodyColor",
+      "label": "Handle",
+      "type": "color",
+      "default": [120, 70, 40],
+      "group": "Colours"
+    },
+    {
+      "name": "faceColor",
+      "label": "Face",
+      "type": "color",
+      "default": [200, 160, 70],
+      "group": "Colours",
+      "description": "The face prints as its own part, so a handle in wood fill and a brass-coloured face is one print on a multi-colour printer."
+    }
+  ]
+}
