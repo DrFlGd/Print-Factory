@@ -29,11 +29,12 @@ import thumb27 from '../../../modules/pen-topper/thumbnail.png';
 import thumb28 from '../../../modules/photo-frame/thumbnail.png';
 import thumb29 from '../../../modules/plant-pot/thumbnail.png';
 import thumb30 from '../../../modules/screw-container/thumbnail.png';
-import thumb31 from '../../../modules/suncatcher/thumbnail.png';
-import thumb32 from '../../../modules/swatch/thumbnail.png';
-import thumb33 from '../../../modules/terrain/thumbnail.png';
-import thumb34 from '../../../modules/tool-insert/thumbnail.png';
-import thumb35 from '../../../modules/wax-seal/thumbnail.png';
+import thumb31 from '../../../modules/snap-dice/thumbnail.png';
+import thumb32 from '../../../modules/suncatcher/thumbnail.png';
+import thumb33 from '../../../modules/swatch/thumbnail.png';
+import thumb34 from '../../../modules/terrain/thumbnail.png';
+import thumb35 from '../../../modules/tool-insert/thumbnail.png';
+import thumb36 from '../../../modules/wax-seal/thumbnail.png';
 import preset1_0 from '../../../modules/bauble/presets/asanoha.webp';
 import preset1_1 from '../../../modules/bauble/presets/deco-onion.webp';
 import preset1_2 from '../../../modules/bauble/presets/easter-egg.webp';
@@ -399,26 +400,38 @@ import preset30_6 from '../../../modules/screw-container/presets/pill-stack.webp
 import preset30_7 from '../../../modules/screw-container/presets/spice.webp';
 import preset30_8 from '../../../modules/screw-container/presets/square-tub.webp';
 import preset30_9 from '../../../modules/screw-container/presets/tea-tins.webp';
-import preset31_0 from '../../../modules/suncatcher/presets/arch.webp';
-import preset31_1 from '../../../modules/suncatcher/presets/harlequin.webp';
-import preset31_2 from '../../../modules/suncatcher/presets/paint.webp';
-import preset31_3 from '../../../modules/suncatcher/presets/picture.webp';
-import preset31_4 from '../../../modules/suncatcher/presets/resin.webp';
-import preset31_5 from '../../../modules/suncatcher/presets/rose-large.webp';
-import preset31_6 from '../../../modules/suncatcher/presets/rose.webp';
-import preset33_0 from '../../../modules/terrain/presets/climbing.webp';
-import preset33_1 from '../../../modules/terrain/presets/map.webp';
-import preset33_2 from '../../../modules/terrain/presets/miles.webp';
-import preset33_3 from '../../../modules/terrain/presets/outline.webp';
-import preset33_4 from '../../../modules/terrain/presets/profile.webp';
-import preset33_5 from '../../../modules/terrain/presets/terrain-plain.webp';
-import preset33_6 from '../../../modules/terrain/presets/terrain.webp';
-import preset35_0 from '../../../modules/wax-seal/presets/address.webp';
-import preset35_1 from '../../../modules/wax-seal/presets/clay.webp';
-import preset35_2 from '../../../modules/wax-seal/presets/head.webp';
-import preset35_3 from '../../../modules/wax-seal/presets/monogram.webp';
-import preset35_4 from '../../../modules/wax-seal/presets/symbol.webp';
-import preset35_5 from '../../../modules/wax-seal/presets/wedding.webp';
+import preset31_0 from '../../../modules/snap-dice/presets/board-game.webp';
+import preset31_1 from '../../../modules/snap-dice/presets/casino.webp';
+import preset31_2 from '../../../modules/snap-dice/presets/chores.webp';
+import preset31_3 from '../../../modules/snap-dice/presets/classic-black.webp';
+import preset31_4 from '../../../modules/snap-dice/presets/comic.webp';
+import preset31_5 from '../../../modules/snap-dice/presets/decision.webp';
+import preset31_6 from '../../../modules/snap-dice/presets/dinner.webp';
+import preset31_7 from '../../../modules/snap-dice/presets/engraved.webp';
+import preset31_8 from '../../../modules/snap-dice/presets/hearts.webp';
+import preset31_9 from '../../../modules/snap-dice/presets/numbers-mono.webp';
+import preset31_10 from '../../../modules/snap-dice/presets/rainbow.webp';
+import preset31_11 from '../../../modules/snap-dice/presets/stars.webp';
+import preset32_0 from '../../../modules/suncatcher/presets/arch.webp';
+import preset32_1 from '../../../modules/suncatcher/presets/harlequin.webp';
+import preset32_2 from '../../../modules/suncatcher/presets/paint.webp';
+import preset32_3 from '../../../modules/suncatcher/presets/picture.webp';
+import preset32_4 from '../../../modules/suncatcher/presets/resin.webp';
+import preset32_5 from '../../../modules/suncatcher/presets/rose-large.webp';
+import preset32_6 from '../../../modules/suncatcher/presets/rose.webp';
+import preset34_0 from '../../../modules/terrain/presets/climbing.webp';
+import preset34_1 from '../../../modules/terrain/presets/map.webp';
+import preset34_2 from '../../../modules/terrain/presets/miles.webp';
+import preset34_3 from '../../../modules/terrain/presets/outline.webp';
+import preset34_4 from '../../../modules/terrain/presets/profile.webp';
+import preset34_5 from '../../../modules/terrain/presets/terrain-plain.webp';
+import preset34_6 from '../../../modules/terrain/presets/terrain.webp';
+import preset36_0 from '../../../modules/wax-seal/presets/address.webp';
+import preset36_1 from '../../../modules/wax-seal/presets/clay.webp';
+import preset36_2 from '../../../modules/wax-seal/presets/head.webp';
+import preset36_3 from '../../../modules/wax-seal/presets/monogram.webp';
+import preset36_4 from '../../../modules/wax-seal/presets/symbol.webp';
+import preset36_5 from '../../../modules/wax-seal/presets/wedding.webp';
 
 export const modules: ModuleEntry[] = [
   {
@@ -601,31 +614,37 @@ export const modules: ModuleEntry[] = [
     presetThumbnails: { "bottle": preset30_0, "canister": preset30_1, "capsule": preset30_2, "hex-jar": preset30_3, "kitchen-jar": preset30_4, "parts-tower": preset30_5, "pill-stack": preset30_6, "spice": preset30_7, "square-tub": preset30_8, "tea-tins": preset30_9 },
   },
   {
+    manifest: {"id":"snap-dice","name":"Snap-Together Dice","summary":"A six-sided die printed as six identical faces that snap together with angled pins: pips, numbers or your own words, in a different colour on every face, with every face printed flat on the bed.","version":"1.0.0","added":"0.11.0","related":[{"id":"dice-fidget","name":"Dice Fidget","why":"polyhedral dice with a keyboard switch under every face"}],"engine":"manifold","process":"3d-print","category":"puzzles-games","tags":["dice","die","d6","board games","snap fit","multicolour","inlay","pips","numbers","party","gift"],"exports":["3mf","stl","zip"],"license":"MIT","thumbnail":{"preset":"rainbow","zoom":1.3},"screenshots":["rainbow","comic","classic-black","chores"],"gallery":{"parts":"preview","categories":[{"id":"pips","label":"Pips"},{"id":"numbers","label":"Numbers"},{"id":"words","label":"Words"}]}},
+    load: () => import('../../../modules/snap-dice/src/index'),
+    thumbnail: thumb31,
+    presetThumbnails: { "board-game": preset31_0, "casino": preset31_1, "chores": preset31_2, "classic-black": preset31_3, "comic": preset31_4, "decision": preset31_5, "dinner": preset31_6, "engraved": preset31_7, "hearts": preset31_8, "numbers-mono": preset31_9, "rainbow": preset31_10, "stars": preset31_11 },
+  },
+  {
     manifest: {"id":"suncatcher","name":"Stained-Glass Suncatcher","summary":"Suncatchers and window panels like stained glass: a picture traced into coloured panes, or a rose window or harlequin pattern, held in dark lead lines with a hanging loop, printed in translucent filament or filled with resin.","version":"1.0.0","added":"0.10.0","related":[{"id":"lithophane","name":"Lithophane","why":"photos that appear when lit from behind"}],"engine":"manifold","process":"3d-print","category":"home","tags":["suncatcher","stained glass","window","translucent","multicolour","picture","gift"],"exports":["3mf","stl","zip"],"license":"MIT","backlit":true,"thumbnail":{"preset":"rose","zoom":1.15},"screenshots":["rose","harlequin","arch","resin"]},
     load: () => import('../../../modules/suncatcher/src/index'),
-    thumbnail: thumb31,
-    presetThumbnails: { "arch": preset31_0, "harlequin": preset31_1, "paint": preset31_2, "picture": preset31_3, "resin": preset31_4, "rose-large": preset31_5, "rose": preset31_6 },
+    thumbnail: thumb32,
+    presetThumbnails: { "arch": preset32_0, "harlequin": preset32_1, "paint": preset32_2, "picture": preset32_3, "resin": preset32_4, "rose-large": preset32_5, "rose": preset32_6 },
   },
   {
     manifest: {"id":"swatch","name":"Filament Swatch","summary":"Swatch cards for every spool, with the name, temperatures and a staircase of layer thicknesses to show how it lets light through, and a fit-test card that tells you the fit offset for Settings.","version":"1.0.0","added":"0.10.0","engine":"manifold","process":"3d-print","category":"mechanical","tags":["filament","swatch","colour","sample","calibration","fit test","tolerance","workshop"],"exports":["3mf","stl","zip"],"license":"MIT","thumbnail":{"preset":"pla-red","zoom":1.2},"screenshots":["pla-red","petg","fit-test"]},
     load: () => import('../../../modules/swatch/src/index'),
-    thumbnail: thumb32,
+    thumbnail: thumb33,
   },
   {
     manifest: {"id":"terrain","name":"Route and Terrain","summary":"Your run, ride or hike from a GPX file as a raised route on a map plate or an elevation-profile plaque with its distance and climb, and terrain models from a heightmap with colour bands by height.","version":"1.0.0","added":"0.10.0","engine":"manifold","process":"3d-print","category":"gifts","tags":["gpx","route","map","running","cycling","hiking","elevation","terrain","heightmap","medal"],"exports":["3mf","stl","zip"],"license":"MIT","thumbnail":{"preset":"climbing","zoom":1.3},"screenshots":["map","profile","terrain"]},
     load: () => import('../../../modules/terrain/src/index'),
-    thumbnail: thumb33,
-    presetThumbnails: { "climbing": preset33_0, "map": preset33_1, "miles": preset33_2, "outline": preset33_3, "profile": preset33_4, "terrain-plain": preset33_5, "terrain": preset33_6 },
+    thumbnail: thumb34,
+    presetThumbnails: { "climbing": preset34_0, "map": preset34_1, "miles": preset34_2, "outline": preset34_3, "profile": preset34_4, "terrain-plain": preset34_5, "terrain": preset34_6 },
   },
   {
     manifest: {"id":"tool-insert","name":"Tool Drawer Insert","summary":"Drawer inserts with a pocket for every tool, traced from a photo of the tools on a sheet of paper: finger notches, a contrasting top layer that shows what is missing, any size.","version":"1.0.0","added":"0.10.0","engine":"manifold","process":"3d-print","category":"storage","tags":["tools","drawer","insert","shadow board","organiser","workshop","photo"],"exports":["3mf","stl","zip"],"license":"MIT","thumbnail":{"preset":"pliers","zoom":1.1},"screenshots":["pliers","shadow"]},
     load: () => import('../../../modules/tool-insert/src/index'),
-    thumbnail: thumb34,
+    thumbnail: thumb35,
   },
   {
     manifest: {"id":"wax-seal","name":"Wax Seal and Stamp","summary":"Wax seals with a monogram, a symbol or words, cut in reverse so the impression reads true, on a knob or a turned handle; and rectangular stamps for ink, clay and soap.","version":"1.0.0","added":"0.10.0","engine":"manifold","process":"3d-print","category":"gifts","tags":["wax seal","stamp","monogram","seal","clay","soap","wedding","stationery"],"exports":["3mf","stl","zip"],"license":"MIT","thumbnail":{"preset":"head","zoom":1.2},"screenshots":["monogram","symbol","address"],"gallery":{"view":"top"}},
     load: () => import('../../../modules/wax-seal/src/index'),
-    thumbnail: thumb35,
-    presetThumbnails: { "address": preset35_0, "clay": preset35_1, "head": preset35_2, "monogram": preset35_3, "symbol": preset35_4, "wedding": preset35_5 },
+    thumbnail: thumb36,
+    presetThumbnails: { "address": preset36_0, "clay": preset36_1, "head": preset36_2, "monogram": preset36_3, "symbol": preset36_4, "wedding": preset36_5 },
   },
 ];

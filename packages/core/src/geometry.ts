@@ -165,6 +165,15 @@ export function printable(parts: readonly Part[]): Part[] {
   return parts.filter((p) => (p.role ?? 'print') === 'print');
 }
 
+/**
+ * The parts a picture of the model shows: the printable ones, or with `preview` the
+ * preview parts when there are any (a kit's assembled model), drawn solid.
+ */
+export function pictured(parts: readonly Part[], show: 'print' | 'preview' = 'print'): Part[] {
+  const shown = show === 'preview' ? parts.filter((p) => p.role === 'preview') : [];
+  return shown.length ? shown.map((p) => ({ ...p, role: 'print' as const })) : printable(parts);
+}
+
 /** "62 × 30 × 3.8 mm" */
 export function formatSize(size: readonly number[]): string {
   return `${size.map((n) => fmt(n)).join(' × ')} mm`;

@@ -1,0 +1,331 @@
+{
+  "numbered": true,
+  "groups": [
+    {
+      "name": "Die",
+      "summary": "{size} mm"
+    },
+    {
+      "name": "Faces",
+      "summary": "{style}"
+    },
+    {
+      "name": "Background",
+      "summary": "{disc}"
+    },
+    {
+      "name": "Colours"
+    },
+    {
+      "name": "Fit",
+      "summary": "pins {pinFit} mm",
+      "collapsed": true
+    },
+    {
+      "name": "Preview",
+      "summary": "{preview}",
+      "collapsed": true
+    }
+  ],
+  "parameters": [
+    {
+      "name": "size",
+      "label": "Size",
+      "type": "number",
+      "default": 25,
+      "min": 16,
+      "max": 50,
+      "step": 0.5,
+      "unit": "mm",
+      "group": "Die",
+      "description": "Edge to edge. 16 mm is a standard board-game die; 25 mm is easy to read across a table."
+    },
+    {
+      "name": "edges",
+      "label": "Edges",
+      "type": "enum",
+      "default": "round",
+      "widget": "segmented",
+      "group": "Die",
+      "options": [
+        {"value": "crisp", "label": "Crisp"},
+        {"value": "round", "label": "Rounded"},
+        {"value": "pebble", "label": "Pebble"}
+      ],
+      "description": "Rounder edges roll further and feel softer in the hand."
+    },
+    {
+      "name": "style",
+      "label": "Faces show",
+      "type": "enum",
+      "default": "pips",
+      "widget": "cards",
+      "group": "Faces",
+      "options": [
+        {"value": "pips", "label": "Pips", "description": "The usual dots, one to six"},
+        {"value": "numbers", "label": "Numbers", "description": "1 to 6 in a font of your choice"},
+        {"value": "custom", "label": "Words", "description": "Your own word or symbol on each face"}
+      ]
+    },
+    {
+      "name": "pipShape",
+      "label": "Pip shape",
+      "type": "enum",
+      "default": "round",
+      "widget": "segmented",
+      "group": "Faces",
+      "showIf": "style == 'pips'",
+      "options": [
+        {"value": "round", "label": "Round"},
+        {"value": "square", "label": "Square"},
+        {"value": "diamond", "label": "Diamond"},
+        {"value": "heart", "label": "Heart"},
+        {"value": "star", "label": "Star"}
+      ]
+    },
+    {
+      "name": "pipSize",
+      "label": "Pip size",
+      "type": "number",
+      "default": 15,
+      "min": 6,
+      "max": 24,
+      "step": 0.5,
+      "unit": "%",
+      "group": "Faces",
+      "showIf": "style == 'pips'",
+      "description": "Each pip's width as a share of the die's edge."
+    },
+    {
+      "name": "labels",
+      "label": "Words",
+      "type": "string",
+      "default": "YES\nNO\nMAYBE\nASK\nAGAIN\nNOW",
+      "multiline": true,
+      "maxLength": 120,
+      "group": "Faces",
+      "showIf": "style == 'custom'",
+      "description": "One line per face, in the order 1 to 6 (opposite faces are 1 and 6, 2 and 5, 3 and 4). A blank line leaves that face plain."
+    },
+    {
+      "name": "font",
+      "label": "Font",
+      "type": "font",
+      "default": "luckiest-guy",
+      "group": "Faces",
+      "showIf": "style != 'pips'"
+    },
+    {
+      "name": "textSize",
+      "label": "Text size",
+      "type": "number",
+      "default": 62,
+      "min": 20,
+      "max": 100,
+      "step": 1,
+      "unit": "%",
+      "group": "Faces",
+      "showIf": "style != 'pips'",
+      "description": "Numbers: the height of a digit as a share of the face. Words shrink further if they would not fit."
+    },
+    {
+      "name": "underline",
+      "label": "Bar under 6 and 9",
+      "type": "boolean",
+      "default": true,
+      "group": "Faces",
+      "showIf": "style != 'pips'",
+      "description": "So a 6 can't be read as a 9."
+    },
+    {
+      "name": "outline",
+      "label": "Outline the text",
+      "type": "boolean",
+      "default": false,
+      "group": "Faces",
+      "showIf": "style != 'pips' && finish == 'inlay'",
+      "description": "A comic-book outline round each letter, in its own colour."
+    },
+    {
+      "name": "disc",
+      "label": "Background",
+      "type": "enum",
+      "default": "circle",
+      "widget": "segmented",
+      "group": "Background",
+      "options": [
+        {"value": "circle", "label": "Disc"},
+        {"value": "square", "label": "Square"},
+        {"value": "none", "label": "None"}
+      ],
+      "description": "A coloured disc or rounded square laid into each face, framed by the die's own colour."
+    },
+    {
+      "name": "discSize",
+      "label": "Background size",
+      "type": "number",
+      "default": 94,
+      "min": 50,
+      "max": 100,
+      "step": 1,
+      "unit": "%",
+      "group": "Background",
+      "showIf": "disc != 'none'",
+      "description": "Share of the flat part of the face."
+    },
+    {
+      "name": "finish",
+      "label": "Pips and text",
+      "type": "enum",
+      "default": "inlay",
+      "widget": "segmented",
+      "group": "Background",
+      "options": [
+        {"value": "inlay", "label": "Inlaid colour"},
+        {"value": "engraved", "label": "Engraved"}
+      ],
+      "description": "Inlaid: flush, in their own colour, for multi-colour printers. Engraved: cut into the face, to fill with paint."
+    },
+    {
+      "name": "depth",
+      "label": "Depth",
+      "type": "number",
+      "default": 0.6,
+      "min": 0.2,
+      "max": 2,
+      "step": 0.1,
+      "unit": "mm",
+      "group": "Background",
+      "advanced": true,
+      "description": "How deep the colours go, or the engraving is cut. 0.6 mm is three 0.2 mm layers."
+    },
+    {
+      "name": "colourMode",
+      "label": "Face colours",
+      "type": "enum",
+      "default": "one",
+      "widget": "segmented",
+      "group": "Colours",
+      "showIf": "disc != 'none'",
+      "options": [
+        {"value": "each", "label": "One per face"},
+        {"value": "one", "label": "All the same"}
+      ]
+    },
+    {
+      "name": "bodyColor",
+      "label": "Die",
+      "type": "color",
+      "default": [242, 240, 234],
+      "group": "Colours",
+      "palette": [[242, 240, 234], [30, 30, 34], [120, 124, 130], [200, 40, 50]]
+    },
+    {
+      "name": "faceColor",
+      "label": "Faces",
+      "type": "color",
+      "default": [200, 40, 50],
+      "group": "Colours",
+      "showIf": "disc != 'none' && colourMode == 'one'"
+    },
+    {
+      "name": "face1Color",
+      "label": "Face 1",
+      "type": "color",
+      "default": [228, 70, 150],
+      "group": "Colours",
+      "showIf": "disc != 'none' && colourMode == 'each'"
+    },
+    {
+      "name": "face2Color",
+      "label": "Face 2",
+      "type": "color",
+      "default": [40, 130, 210],
+      "group": "Colours",
+      "showIf": "disc != 'none' && colourMode == 'each'"
+    },
+    {
+      "name": "face3Color",
+      "label": "Face 3",
+      "type": "color",
+      "default": [242, 140, 40],
+      "group": "Colours",
+      "showIf": "disc != 'none' && colourMode == 'each'"
+    },
+    {
+      "name": "face4Color",
+      "label": "Face 4",
+      "type": "color",
+      "default": [215, 60, 50],
+      "group": "Colours",
+      "showIf": "disc != 'none' && colourMode == 'each'"
+    },
+    {
+      "name": "face5Color",
+      "label": "Face 5",
+      "type": "color",
+      "default": [60, 170, 90],
+      "group": "Colours",
+      "showIf": "disc != 'none' && colourMode == 'each'"
+    },
+    {
+      "name": "face6Color",
+      "label": "Face 6",
+      "type": "color",
+      "default": [245, 205, 40],
+      "group": "Colours",
+      "showIf": "disc != 'none' && colourMode == 'each'"
+    },
+    {
+      "name": "inkColor",
+      "label": "Pips and text",
+      "type": "color",
+      "default": [245, 245, 240],
+      "group": "Colours",
+      "showIf": "finish == 'inlay'"
+    },
+    {
+      "name": "outlineColor",
+      "label": "Outline",
+      "type": "color",
+      "default": [28, 28, 32],
+      "group": "Colours",
+      "showIf": "style != 'pips' && finish == 'inlay' && outline"
+    },
+    {
+      "name": "pinFit",
+      "label": "Pin clearance",
+      "type": "number",
+      "default": 0.12,
+      "min": 0,
+      "max": 0.5,
+      "step": 0.02,
+      "unit": "mm",
+      "clearance": true,
+      "group": "Fit",
+      "description": "Gap round each pin in its hole. Raise it if the faces are hard to close; lower it if the die comes apart."
+    },
+    {
+      "name": "snap",
+      "label": "Click beads",
+      "type": "boolean",
+      "default": true,
+      "group": "Fit",
+      "description": "A bead on each pin clicks into a groove half-way in and again when the die closes."
+    },
+    {
+      "name": "preview",
+      "label": "Beside the print layout",
+      "type": "enum",
+      "default": "assembled",
+      "widget": "segmented",
+      "group": "Preview",
+      "options": [
+        {"value": "assembled", "label": "Assembled"},
+        {"value": "exploded", "label": "Exploded"},
+        {"value": "none", "label": "Nothing"}
+      ],
+      "description": "Shown only: the export holds the six faces."
+    }
+  ]
+}

@@ -7,7 +7,7 @@
  * engine when its card scrolls into view, and kept for the session.
  */
 import type { BuildResult, ModuleDefinition, ParamValues, Part, Preset } from '@pf/core';
-import { applyPreset, diffFromDefaults, printable } from '@pf/core';
+import { applyPreset, diffFromDefaults, pictured } from '@pf/core';
 import { h } from './dom';
 
 export interface GalleryOptions {
@@ -106,7 +106,7 @@ export function createGallery(opts: GalleryOptions): Gallery {
     if (cached) return cached;
     const r = await opts.preview(applyPreset(schema, p));
     if (!r || disposed) return null;
-    const parts = printable(r.parts);
+    const parts = pictured(r.parts, def.manifest.gallery?.parts);
     if (!parts.length) return null;
     const src = await opts.picture(parts, { width: 200, height: 200, view });
     rendered.set(key, src);

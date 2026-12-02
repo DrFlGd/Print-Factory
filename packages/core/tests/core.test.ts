@@ -10,6 +10,7 @@ import {
   hexToRgb,
   identifiers,
   isVisible,
+  pictured,
   labelOf,
   partBounds,
   boundsSize,
@@ -138,5 +139,15 @@ describe('geometry helpers', () => {
     expect(
       validateManifest({ id: 'Bad Id', name: '', summary: 's', version: '1', engine: 'manifold', process: 'laser', exports: [] }),
     ).toHaveLength(4);
+  });
+});
+
+describe('pictured', () => {
+  const part = (name: string, role?: 'preview') => ({ name, positions: new Float32Array(), indices: new Uint32Array(), color: [0, 0, 0] as [number, number, number], ...(role ? { role } : {}) });
+  it('shows the print layout, or the preview drawn solid when asked', () => {
+    const parts = [part('Piece'), part('Assembled', 'preview')];
+    expect(pictured(parts).map((p) => p.name)).toEqual(['Piece']);
+    expect(pictured(parts, 'preview').map((p) => [p.name, p.role])).toEqual([['Assembled', 'print']]);
+    expect(pictured([part('Piece')], 'preview').map((p) => p.name)).toEqual(['Piece']);
   });
 });
