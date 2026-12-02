@@ -246,7 +246,7 @@ describe('Coins & Poker Chips', () => {
   it('drills holes through every part and makes a two-tone center', async () => {
     for (const hole of ['round', 'square', 'keyring'] as const) {
       const r = await run({ style: 'token', hole, holeSize: 6, twoTone: true, twoToneColor: [1, 2, 3] });
-      expect(r.parts.find(p => p.name === 'Center core')?.color).toEqual([1, 2, 3]);
+      expect(r.parts.find(p => p.name === 'Centre core')?.color).toEqual([1, 2, 3]);
       expect(r.diagnostics?.filter(d => d.level === 'error')).toEqual([]);
       expect(r.drawing?.layers[0]?.contours.length).toBeGreaterThan(1);
     }

@@ -30,6 +30,10 @@ export interface Form {
   update(values: ParamValues): void;
   /** Re-renders unit labels after the units preference changes. */
   refreshUnits(): void;
+  /** Outlines the fields a warning or error is about (an empty list clears them). */
+  mark(names: string[]): void;
+  /** Opens the field's group, scrolls it into view and focuses it. */
+  reveal(name: string): void;
 }
 
 interface Control {
@@ -64,7 +68,10 @@ export function createForm(schema: ParamSchema, initial: ParamValues, opts: Form
 
   function field(p: Param, control: HTMLElement, set: (v: ParamValue) => void, inline = false): Control {
     const id = `pf-${p.name}`;
-    const label = h('label', { class: 'pf-field-label', for: id, title: p.description ? `${p.description}\nDouble-click to reset.` : 'Double-click to reset.' }, labelOf(p));
+    // A field named like its group ("Shape" under "Shape") keeps its label for screen
+    // readers only, so the heading is not shown twice.
+    const echo = !inline && (p.group ?? '').trim().toLowerCase() === labelOf(p).trim().toLowerCase();
+    const label = h('label', { class: `pf-field-label ${echo ? 'pf-sr-only' : ''}`, for: id, title: p.description ? `${p.description}\nDouble-click to reset.` : 'Double-click to reset.' }, labelOf(p));
     label.addEventListener('dblclick', () => {
       set(p.default as ParamValue);
       emit(p, p.default as ParamValue);
@@ -361,5 +368,18 @@ export function createForm(schema: ParamSchema, initial: ParamValues, opts: Form
   }
   update(values);
 
-  return { element: root, update, refreshUnits: () => update(values) };
+  function mark(names: string[]) {
+    const set = new Set(names);
+    for (const c of controls) c.row.classList.toggle('pf-field-flagged', set.has(c.param.name));
+  }
+
+  function reveal(name: string) {
+    const c = controls.find((x) => x.param.name === name);
+    if (!c || c.row.hidden) return;
+    for (let el = c.row.parentElement; el && el !== root; el = el.parentElement) if (el instanceof HTMLDetailsElement) el.open = true;
+    c.row.scrollIntoView({ block: 'center', behavior: 'smooth' });
+    c.row.querySelector<HTMLElement>('input,select,textarea,button')?.focus({ preventScroll: true });
+  }
+
+  return { element: root, update, refreshUnits: () => update(values), mark, reveal };
 }

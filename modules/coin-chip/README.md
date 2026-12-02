@@ -1,7 +1,7 @@
 # Coins & Poker Chips
 
-Design **two-sided, multicolor** poker chips, challenge coins, decision coins and tokens, and
-print them as one multicolor 3MF or as two face-up halves.
+Design **two-sided, multicolour** poker chips, challenge coins, decision coins and tokens, and
+print them as one multicolour 3MF or as two face-up halves.
 
 ## Start from a template
 
@@ -32,40 +32,40 @@ what is set inside it, so a folded section still tells you what it holds.
    (5–16 sides, rounded corners) or **scalloped** outline, the size and thickness, the edge
    profile, and an **edge texture**: **reeded** ridges like a quarter, finger-grip
    **notches**, or a **groove** round the middle of the edge. Add a **hole**: round or
-   square through the center (transit and cash coins) or a keyring hole near the edge.
-2. **Front face** and 3. **Back face.** Each face has its own center artwork: text, an
+   square through the centre (transit and cash coins) or a keyring hole near the edge.
+2. **Front face** and 3. **Back face.** Each face has its own centre artwork: text, an
    icon, your SVG, a traced picture, or text with an icon. The **artwork kit** under the
    choice has 24 one-click icons (including a row of hands), the full library of about 2,900
-   icons and one-color emoji, **Color emoji…** (Google's Noto emoji in 2D color or as 3D
-   renders, with skin tones, printed in up to five filament colors), and picture or SVG
+   icons and one-colour emoji, **Colour emoji…** (Google's Noto emoji in 2D colour or as 3D
+   renders, with skin tones, printed in up to five filament colours), and picture or SVG
    upload (or drop a file anywhere on the app). **Rim text · top** and **Rim text · bottom** bend
    lettering round the edge, both reading upright, as on minted and challenge coins.
 4. **Rim, border & texture.** Border style and width, a **raised rim** that sinks the
-   center of both faces like a minted coin, the rim lettering's font, height, inset,
+   centre of both faces like a minted coin, the rim lettering's font, height, inset,
    divider (dot, star or diamond) and frame lines, and a **background texture** for the
    field: sunburst rays, concentric rings, dots, honeycomb, diamonds, waves, stars,
-   scales or hemp leaf. Textures are engraved in the body color or inlaid in a color of
+   scales or hemp leaf. Textures are engraved in the body colour or inlaid in a colour of
    their own, on both faces or one.
-5. **Casino chip details** (poker chips). Center medallion, outer face band, edge spots
-   (count, size, corners, alternating colors), inner ring (solid or dashes) and repeated
+5. **Casino chip details** (poker chips). Centre medallion, outer face band, edge spots
+   (count, size, corners, alternating colours), inner ring (solid or dashes) and repeated
    rim symbols (suits, single suits, dice pips or stars).
 6. **Chip edge (barrel)** (poker chips). **Continuous inserts** run each edge spot through
    the whole chip, front, barrel and back, as one solid. Older designs that use separate
    face and barrel spots show a one-click button to link them. Barrel patterns: classic
    blocks, staggered Apache mosaic, alternating patches, two rows or denomination marks.
-7. **Colors.** Ten one-click **color themes** (navy & gold, black & silver, casino red,
-   felt green, antique bronze, pirate gold and more), the body and border colors, and a
-   **two-tone (bimetal) center** printed in a second filament all the way through.
-8. **Finish & printing.** Flush multicolor inlay, raised relief or engraved; artwork
+7. **Colours.** Ten one-click **colour themes** (navy & gold, black & silver, casino red,
+   felt green, antique bronze, pirate gold and more), the body and border colours, and a
+   **two-tone (bimetal) centre** printed in a second filament all the way through.
+8. **Finish & printing.** Flush multicolour inlay, raised relief or engraved; artwork
    depth; two separately printable halves; clearances.
 
 The right-hand **Preview both faces** panel shows the front and back side by side, turns
 the 3D view to either face, or spins the coin to show its edge. None of this changes the
 exported model.
 
-## Finish and color
+## Finish and colour
 
-**Flush multicolor inlay** (recommended) carves each colored detail into the core and
+**Flush multicolour inlay** (recommended) carves each coloured detail into the core and
 returns it as its own body that fills its pocket exactly. The **3MF** holds real
 separate filaments, so an AMS/MMU prints a whole two-sided coin in one go. **Raised
 relief** stands the art proud of both faces; **engraved** uses one filament.
@@ -75,7 +75,7 @@ relief all follow the recessed field, and details that cross the rim follow both
 
 **Separately printable halves** makes two face-up discs (each half the thickness) and an
 alignment ring that fits grooves in their backs. Print both artwork-up, fit the ring and
-glue them back to back. Every feature, edge textures, rim text, holes and two-tone centers
+glue them back to back. Every feature, edge textures, rim text, holes and two-tone centres
 included, works on both halves.
 
 ## Printing tips
@@ -91,5 +91,5 @@ included, works on both halves.
   tactile edge you can feel in a pocket.
 - Shopping-cart locks take 23.25 mm × 2.33 mm tokens: start from that template.
 - Save a project file to keep uploaded pictures and SVGs; share links carry settings only.
-- In Bambu Studio open the **.3mf** (not an STL from the zip) and map each detected color
+- In Bambu Studio open the **.3mf** (not an STL from the zip) and map each detected colour
   to a loaded filament in the import dialog. Check the sliced preview before printing.

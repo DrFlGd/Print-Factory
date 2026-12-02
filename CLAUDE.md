@@ -7,6 +7,10 @@
 - Units are millimetres everywhere. 3D is Z up with the bed at z = 0. 2D contours are flat
   `[x0, y0, x1, y1, …]`, Y up, outer boundaries counter-clockwise, holes clockwise.
 - Colours are `[r, g, b]` with 0–255 channels.
+- House style for anything people read (labels, help, groups, presets, READMEs, notes,
+  summaries, part names): British spelling, one way everywhere: colour, centre, grey,
+  organiser, millimetre, catalogue. Code names keep their spelling (`color` parameters,
+  `align: 'center'`). `tools/tests/house-style.test.ts` checks it.
 - A module is `modules/<id>/`: module.json, params.json, presets.json, README.md,
   src/index.ts, src/worker.ts, src/build.ts. `tools/tests/modules.test.ts` builds every
   module with its defaults and presets, so a broken preset fails CI.

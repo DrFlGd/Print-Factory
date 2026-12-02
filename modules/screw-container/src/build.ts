@@ -125,7 +125,7 @@ function kit(ctx: Ctx, notes: Diagnostic[]): Kit | null {
     }
   }
   if (Rr - w < 3) {
-    notes.push({ level: 'error', message: 'The mouth would be under 6 mm across: make the container wider, the walls thinner or the thread finer.' });
+    notes.push({ level: 'error', message: 'The mouth would be under 6 mm across: make the container wider, the walls thinner or the thread finer.', param: ['diameter', 'wall', 'pitch'] });
     return null;
   }
   const [row, edge] = STEP[p.detail];
@@ -296,7 +296,7 @@ async function jar(k: Kit): Promise<{ parts: Part[]; summary: string }> {
   const nt = H;
   const narrow = t.Rl < k.Ri - 0.01;
   if (Hb < p.floor + 4) {
-    notes.push({ level: 'error', message: `The jar is too short for a ${neckH} mm thread: make it taller or the thread shorter.` });
+    notes.push({ level: 'error', message: `The jar is too short for a ${neckH} mm thread: make it taller or the thread shorter.`, param: ['height', 'threadHeight'] });
     return { parts: [], summary: '' };
   }
 
@@ -306,7 +306,7 @@ async function jar(k: Kit): Promise<{ parts: Part[]; summary: string }> {
     const zCol = Hb - 1.5;
     const zs = zCol - Math.max(0, k.Rc - t.Rl);
     if (zs < p.floor + 2) {
-      notes.push({ level: 'error', message: 'The shoulder down to the neck does not fit: make the jar taller or the neck wider.' });
+      notes.push({ level: 'error', message: 'The shoulder down to the neck does not fit: make the jar taller or the neck wider.', param: ['height', 'neckDiameter'] });
       return { parts: [], summary: '' };
     }
     body = ctx
@@ -323,7 +323,7 @@ async function jar(k: Kit): Promise<{ parts: Part[]; summary: string }> {
   // The inside.
   const cav = cavity(k, p.floor, Hb - 0.5, t.Rr - w, nt + 1, true);
   if (!cav) {
-    notes.push({ level: 'error', message: 'The inside cannot narrow to the mouth at 45° in this height: make the jar taller, rounder or the mouth wider.' });
+    notes.push({ level: 'error', message: 'The inside cannot narrow to the mouth at 45° in this height: make the jar taller, rounder or the mouth wider.', param: ['height', 'mouth'] });
     return { parts: [], summary: '' };
   }
   body = body.subtract(cav.solid);
@@ -411,7 +411,7 @@ async function stack(k: Kit): Promise<{ parts: Part[]; summary: string }> {
       };
     }
     if (!cav || zRim - zb < flare + 2) {
-      notes.push({ level: 'error', message: `Each tier needs more height for this shape and a ${rimH} mm thread: make the tiers taller.` });
+      notes.push({ level: 'error', message: `Each tier needs more height for this shape and a ${rimH} mm thread: make the tiers taller.`, param: ['height', 'tiers'] });
       return { parts: [], summary: '' };
     }
     let tier = outer.subtract(cav.solid).subtract(threadedBore(k, zRim - 0.5, zt + 1, zt, zRim, zt + 1)).subtract(countersink(zt));

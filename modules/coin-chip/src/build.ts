@@ -14,7 +14,7 @@ export type { Params } from './types';
 const disc = (ctx: Ctx, r: number) => ctx.cs([circle(Math.max(.1, r), 128)]);
 const ring = (ctx: Ctx, r: number, width: number) => disc(ctx, r).subtract(disc(ctx, r - Math.max(.1, width)));
 const rgb = (c: RGB): string => c.join(',');
-const filaments = (n: number) => n === 1 ? 'one filament' : n + ' filament colors';
+const filaments = (n: number) => n === 1 ? 'one filament' : n + ' filament colours';
 
 interface ColorSolid { solid: Manifold; color: RGB; name: string; group: string }
 
@@ -169,7 +169,7 @@ function finish(ctx: Ctx, p: Params, body: Manifold, colorParts: ColorSolid[], h
     const inner = body.intersect(center);
     body = body.subtract(center);
     solids.push({ solid: body, color: p.bodyColor, name: label, group });
-    solids.push({ solid: inner, color: p.twoToneColor, name: label === 'Coin core' ? 'Center core' : label + ' center', group });
+    solids.push({ solid: inner, color: p.twoToneColor, name: label === 'Coin core' ? 'Centre core' : label + ' centre', group });
   } else solids.push({ solid: body, color: p.bodyColor, name: label, group });
   const all = [...solids, ...colorParts];
   // Raised artwork under a one-piece coin dips below z = 0: lift the whole group together.
@@ -315,14 +315,14 @@ export async function build(ctx: Ctx): Promise<BuildResult> {
   const p = effectiveParams(ctx.params);
   const notes: Diagnostic[] = [];
   if (p.diameter < 30 && p.style === 'poker') notes.push({ level: 'warning', message: 'This poker chip is smaller than a typical playable chip; consider a diameter of 39–40 mm.' });
-  if (p.thickness < p.artDepth * 2 + .6) notes.push({ level: 'warning', message: 'Artwork pockets are deep relative to body thickness; reduce artwork depth for a durable center.' });
-  if (p.fieldRecess > 0 && p.fieldRecess > p.thickness * .22) notes.push({ level: 'info', message: 'The raised rim was limited to ' + (p.thickness * .22).toFixed(1) + ' mm so the center stays strong.' });
+  if (p.thickness < p.artDepth * 2 + .6) notes.push({ level: 'warning', message: 'Artwork pockets are deep relative to body thickness; reduce artwork depth for a durable centre.' });
+  if (p.fieldRecess > 0 && p.fieldRecess > p.thickness * .22) notes.push({ level: 'info', message: 'The raised rim was limited to ' + (p.thickness * .22).toFixed(1) + ' mm so the centre stays strong.' });
   if (p.shape !== 'circle' && (p.spotCount > 0 || p.barrelPattern !== 'none'))
     notes.push({ level: 'info', message: 'Casino spots and barrel patterns are laid out on a circle; on polygon and scalloped coins they are trimmed to the edge.' });
-  if (p.surface === 'engrave') notes.push({ level: 'info', message: 'Engraved mode uses only the body filament; accent color settings do not affect the engraved areas.' });
+  if (p.surface === 'engrave') notes.push({ level: 'info', message: 'Engraved mode uses only the body filament; accent colour settings do not affect the engraved areas.' });
   if (p.surface !== 'engrave') notes.push({ level: 'info', message: p.separateFaces
-    ? 'Export 3MF to keep the colors (STL has none) and map each color to a filament in your slicer.'
-    : 'Export 3MF to keep the colors (STL has none). The back face prints against the bed, so use an AMS/MMU, or switch on two printable halves under Finish & printing.' });
+    ? 'Export 3MF to keep the colours (STL has none) and map each colour to a filament in your slicer.'
+    : 'Export 3MF to keep the colours (STL has none). The back face prints against the bed, so use an AMS/MMU, or switch on two printable halves under Finish & printing.' });
   const parts = p.separateFaces ? await faceUpHalves(ctx, p, notes) : await onePiece(ctx, p, notes);
   const outline = ctx.contours(coinOutline(ctx, p));
   const hole = ctx.contours(holeSection(ctx, p));
@@ -334,7 +334,7 @@ export async function build(ctx: Ctx): Promise<BuildResult> {
   return {
     parts, drawing, diagnostics,
     summary: p.diameter + ' mm ' + SHAPE_NAMES[p.shape](p) + ' ' + p.style + (p.separateFaces ? ' · two separately printable halves' : ' · double-sided') +
-      ' · ' + (p.surface === 'inlay' ? 'multicolor inlay' : p.surface === 'emboss' ? 'raised' : 'engraved') +
+      ' · ' + (p.surface === 'inlay' ? 'multicolour inlay' : p.surface === 'emboss' ? 'raised' : 'engraved') +
       ' · ' + filaments(new Set(parts.map(x => rgb(x.color))).size),
   };
 }

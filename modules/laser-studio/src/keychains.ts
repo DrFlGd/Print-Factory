@@ -253,7 +253,7 @@ export function monthGrid(y: number, m: number, weekStart: 'sun' | 'mon'): numbe
 async function dateKeychain(ctx: Ctx, p: P): Promise<DesignOut> {
   const notes: Diagnostic[] = [];
   const date = parseDate(p.calDate);
-  if (!date) return { pieces: [], notes: [{ level: 'error', message: 'Type the date as year-month-day, for example 2025-06-14.' }] };
+  if (!date) return { pieces: [], notes: [{ level: 'error', message: 'Type the date as year-month-day, for example 2025-06-14.', param: 'calDate' }] };
   const W = p.tagWidth;
   const m = Math.max(2.5, W * 0.07);
   const cell = (W - 2 * m) / 7;

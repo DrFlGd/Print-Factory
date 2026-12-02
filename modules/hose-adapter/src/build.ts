@@ -151,7 +151,7 @@ export async function build(ctx: Ctx): Promise<BuildResult> {
   const pts = [...outer, ...inner];
   const minWall = Math.min(first(A.outer)[1] - first(A.inner)[1], first(B.outer)[1] - first(B.inner)[1]);
   if (minWall < 0.8) {
-    notes.push({ level: 'error', message: 'The wall is too thin at an end: make the wall thicker or that end bigger.' });
+    notes.push({ level: 'error', message: 'The wall is too thin at an end: make the wall thicker or that end bigger.', param: ['wall', 'aDia', 'bDia'] });
     return { parts: [], diagnostics: notes, summary: '' };
   }
   const flat: number[] = [];

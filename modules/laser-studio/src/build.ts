@@ -84,7 +84,7 @@ export async function build(mctx: ManifoldContext<Params>): Promise<BuildResult>
   );
   for (const id of pack.unplaced) {
     const b = rectSize(boxes[Number(id)]!);
-    notes.push({ level: 'error', message: `${shaped[Number(id)]!.q.name} (${b.width.toFixed(0)} × ${b.height.toFixed(0)} mm) is larger than the sheet. Choose a bigger sheet or make it smaller.` });
+    notes.push({ level: 'error', message: `${shaped[Number(id)]!.q.name} (${b.width.toFixed(0)} × ${b.height.toFixed(0)} mm) is larger than the sheet. Choose a bigger sheet or make it smaller.`, param: 'sheet' });
   }
   const sheets: DrawingSheet[] = Array.from({ length: pack.sheets }, (_, k) => ({ name: `Sheet ${k + 1}`, x: k * (SW + 20), y: 0, width: SW, height: SH }));
   const cut: Contour[] = [];

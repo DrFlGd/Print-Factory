@@ -250,7 +250,7 @@ export async function build(ctx: ManifoldContext<Params>): Promise<BuildResult> 
   const pb = plate.bounds();
   const strip = ctx.cs([rect(Math.max(1, s.bore * 0.6), pb.max[1] - pb.min[1] + 2)]).translate([p.socketOffset, (pb.min[1] + pb.max[1]) / 2]);
   const hit = plate.intersect(strip);
-  if (hit.isEmpty()) return { parts: [], diagnostics: [...warnings, { level: 'error', message: 'The socket offset puts the pen beside the name, not under it. Bring the offset closer to 0.' }] };
+  if (hit.isEmpty()) return { parts: [], diagnostics: [...warnings, { level: 'error', message: 'The socket offset puts the pen beside the name, not under it. Bring the offset closer to 0.', param: 'socketOffset' }] };
   const hb = hit.bounds();
   const edge = hb.min[1];
   const far = hb.max[1];

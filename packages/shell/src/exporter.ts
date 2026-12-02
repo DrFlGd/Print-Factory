@@ -12,13 +12,36 @@ export interface ExportFile {
 }
 
 export const FORMAT_LABELS: Record<ExportFormat, { label: string; hint: string }> = {
-  '3mf': { label: '3MF · multicolor', hint: 'Keeps color bodies for slicers. When importing, map each color to a filament; STL cannot keep colors.' },
+  '3mf': { label: '3MF', hint: 'For slicers: keeps the print plate and every colour as its own body' },
   stl: { label: 'STL', hint: 'One mesh, no colours' },
   obj: { label: 'OBJ', hint: 'Mesh with colours (OBJ + MTL in a zip)' },
   svg: { label: 'SVG', hint: 'Vector drawing in mm, one group per layer' },
   dxf: { label: 'DXF', hint: 'Vector drawing in mm for CAD and laser software' },
   zip: { label: 'Everything', hint: 'All formats and the project file in one zip' },
 };
+
+/** Filament colours among the printable parts. */
+export function colourCount(result: BuildResult | null): number {
+  if (!result) return 0;
+  return new Set(printable(result.parts).map((p) => p.color.join(','))).size;
+}
+
+/** A button's label and hint, worded for what this build actually holds. */
+export function formatLabel(f: ExportFormat, result: BuildResult | null): { label: string; hint: string } {
+  const n = colourCount(result);
+  if (f === '3mf' && n > 1) return { label: `3MF · ${n} colours`, hint: 'Keeps each colour as its own body. In the slicer, give each colour a filament.' };
+  if (f === '3mf') return { label: '3MF', hint: 'For slicers: mesh in mm with the print plate' };
+  if (f === 'stl' && n > 1) return { label: 'STL', hint: 'One mesh; the colours are lost' };
+  if (f === 'stl') return { label: 'STL', hint: 'One mesh, for any slicer' };
+  return FORMAT_LABELS[f];
+}
+
+/** The build's print and assembly notes as a plain-text README for the zip. */
+export function notesText(def: ModuleDefinition, result: BuildResult): string {
+  const notes = (result.diagnostics ?? []).filter((d) => d.level === 'info').map((d) => `- ${d.message}`);
+  if (!notes.length) return '';
+  return [`${def.manifest.name}`, '', 'How to print', '', ...notes, ''].join('\n');
+}
 
 export function slug(s: string): string {
   return (
@@ -97,6 +120,8 @@ export async function exportFiles(format: ExportFormat, ctx: ExportContext): Pro
       const parts = printable(result.parts);
       if (parts.length > 1 && def.manifest.exports.includes('stl')) for (const p of parts) files[`parts/${slug(p.name)}.stl`] = buildSTL([p], p.name);
       files[`${base}.project.json`] = JSON.stringify(makeProject(def, ctx.values, ctx.inputs), null, 2);
+      const readme = notesText(def, result);
+      if (readme) files['README.txt'] = readme;
       return { name: `${base}.zip`, data: buildZip(files), mime: MIME.zip! };
     }
   }

@@ -8,7 +8,7 @@
   "category": "mechanical",
   "tags": ["gears", "gear board", "mechanism", "pegboard", "bearings", "kit", "educational"],
   "exports": ["3mf", "stl", "obj", "zip"],
-  "credits": "GearBox by DrFlGd: its OpenSCAD library, part table and kit catalog, ported directly. Gears by BOSL2 (BSD-2-Clause). Rendered by OpenSCAD (GPL-2.0-or-later), loaded as a separate program.",
+  "credits": "GearBox by DrFlGd: its OpenSCAD library, part table and kit catalogue, ported directly. Gears by BOSL2 (BSD-2-Clause). Rendered by OpenSCAD (GPL-2.0-or-later), loaded as a separate program.",
   "license": "MIT",
   "author": "DrFlGd"
 }

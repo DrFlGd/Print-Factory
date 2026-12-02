@@ -65,7 +65,7 @@ export function imageInput(api: ModuleUI, opts: ImageInputOptions = {}): () => v
   const preview = h('div', { class: 'pf-image-preview pf-checker' });
   const caption = h('p', { class: 'pf-muted pf-image-caption' });
   const choose = h('button', { type: 'button', class: 'pf-btn pf-btn-primary', onclick: () => void pick() }, icon('upload', 16), 'Choose image…');
-  const emoji = h('button', { type: 'button', class: 'pf-btn', title: 'Google Noto emoji in 2D color or 3D', onclick: () => void chooseEmoji() }, 'Emoji…');
+  const emoji = h('button', { type: 'button', class: 'pf-btn', title: 'Google Noto emoji in 2D colour or 3D', onclick: () => void chooseEmoji() }, 'Emoji…');
   const adjust = h('button', { type: 'button', class: 'pf-btn', onclick: () => void open() }, 'Adjust…');
   const remove = h('button', {
     type: 'button',

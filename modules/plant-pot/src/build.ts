@@ -157,11 +157,11 @@ function potOf(ctx: Ctx, notes: Diagnostic[]): Pot | null {
 
   const minR = Math.min(Rb, Rt) - depthAt(p, Math.min(Rb, Rt));
   if (p.floor >= H - 5) {
-    notes.push({ level: 'error', message: 'The floor is nearly as tall as the pot: make the pot taller.' });
+    notes.push({ level: 'error', message: 'The floor is nearly as tall as the pot: make the pot taller.', param: ['height', 'floor'] });
     return null;
   }
   if (minR - w < 8) {
-    notes.push({ level: 'error', message: 'The walls meet in the middle: make the pot wider or the walls thinner.' });
+    notes.push({ level: 'error', message: 'The walls meet in the middle: make the pot wider or the walls thinner.', param: ['bottomDiameter', 'wall'] });
     return null;
   }
   // Taper and twist both lean the walls; past 45° they print badly.

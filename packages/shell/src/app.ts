@@ -20,7 +20,7 @@ import type { DrawingView, Stage, ViewPreset } from '@pf/viewer';
 import { createDrawingView, createStage, renderPicture } from '@pf/viewer';
 import { append, h, icon, iconButton } from './dom';
 import { createEngine } from './engine';
-import { available, baseName, exportFiles, FORMAT_LABELS } from './exporter';
+import { available, baseName, exportFiles, formatLabel } from './exporter';
 import { createForm } from './form';
 import { browserHost, readFile } from './host';
 import { markdown } from './markdown';
@@ -106,7 +106,20 @@ export function mountModule(target: HTMLElement, def: ModuleDefinition, opts: Mo
     { class: 'pf-top' },
     opts.onHome ? iconButton('back', 'All generators', () => opts.onHome!(), { class: 'pf-home' }) : null,
     h('div', { class: 'pf-title' }, h('h1', null, def.manifest.name), h('span', { class: 'pf-version' }, `v${def.manifest.version}`)),
-    h('div', { class: 'pf-top-actions' }, presetsBtn, h('span', { class: 'pf-sep' }), undoBtn, redoBtn, h('span', { class: 'pf-sep' }), iconButton('open', 'Open project (Ctrl+O)', () => void openProject()), iconButton('save', 'Save project (Ctrl+S)', () => void saveProject()), iconButton('share', 'Copy share link', () => void share()), settingsBtn),
+    h(
+      'div',
+      { class: 'pf-top-actions' },
+      presetsBtn,
+      h('span', { class: 'pf-sep' }),
+      undoBtn,
+      redoBtn,
+      h('span', { class: 'pf-sep' }),
+      // On phones these two move into the settings menu, to leave room for the name.
+      iconButton('open', 'Open project (Ctrl+O)', () => void openProject(), { class: 'pf-wide-only' }),
+      iconButton('save', 'Save project (Ctrl+S)', () => void saveProject(), { class: 'pf-wide-only' }),
+      iconButton('share', 'Copy share link', () => void share()),
+      settingsBtn,
+    ),
   );
 
   const left = h('aside', { class: 'pf-side pf-left', 'aria-label': 'Settings' });
@@ -134,7 +147,9 @@ export function mountModule(target: HTMLElement, def: ModuleDefinition, opts: Mo
     ),
   );
   const stageSection = h('section', { class: 'pf-stage', 'aria-label': 'Preview' }, stageHost, tools, h('div', { class: 'pf-status' }, busy, summary), diagList);
-  const app = h('div', { class: 'pf-app', dataset: { module: id } }, top, h('main', { class: 'pf-main' }, left, stageSection, right));
+  // Phones: the main export stays in reach at the bottom of the screen.
+  const mobileBar = h('div', { class: 'pf-mobile-bar' });
+  const app = h('div', { class: 'pf-app', dataset: { module: id } }, top, h('main', { class: 'pf-main' }, left, stageSection, right), mobileBar);
   target.replaceChildren(app);
 
   /* ---------------------------------------------------------------- form */
@@ -170,36 +185,55 @@ export function mountModule(target: HTMLElement, def: ModuleDefinition, opts: Mo
     if (result) show(result, false);
   });
   const rightPanels = h('div', { class: 'pf-panels' });
+  // Print and assembly notes (info diagnostics) live here rather than over the model.
+  const notesList = h('ul', { class: 'pf-notes' });
+  const notesBox = h('details', { class: 'pf-group pf-notes-group', open: true, hidden: true }, h('summary', null, 'How to print'), h('div', { class: 'pf-group-body' }, notesList));
+  const laser = def.manifest.process === 'laser';
   const about = def.readme ? h('details', { class: 'pf-group pf-about' }, h('summary', null, 'About this generator'), h('div', { class: 'pf-prose', innerHTML: markdown(def.readme) })) : null;
   append(
     right,
-    [h('section', { class: 'pf-group-static' }, h('h2', { class: 'pf-panel-title' }, 'Export'), exportBox, h('label', { class: 'pf-field-label' }, def.manifest.process === 'laser' ? 'Sheet' : 'Printer'), bedSelect),
-    rightPanels,
+    [
+      // Laser modules size their own sheet (a setting that reaches the build), so they get no
+      // second sheet picker here.
+      h('section', { class: 'pf-group-static pf-export-section' }, h('h2', { class: 'pf-panel-title' }, 'Export'), exportBox, laser ? null : h('label', { class: 'pf-field-label', for: 'pf-printer' }, 'Printer'), laser ? null : bedSelect),
+      notesBox,
+      rightPanels,
     about,
-    def.manifest.credits || def.manifest.license ? h('p', { class: 'pf-credits' }, [def.manifest.credits, def.manifest.license && `Licence: ${def.manifest.license}`].filter(Boolean).join(' · ')) : null],
+      def.manifest.credits || def.manifest.license ? h('p', { class: 'pf-credits' }, [def.manifest.credits, def.manifest.license && `Licence: ${def.manifest.license}`].filter(Boolean).join(' · ')) : null,
+    ],
   );
+  bedSelect.id = 'pf-printer';
 
   function renderExports() {
     const formats = available(def, result);
     const blocked = (result?.diagnostics ?? []).some((d) => d.level === 'error') || Boolean(error);
     exportBox.replaceChildren(
-      ...def.manifest.exports.map((f, i) =>
-        h(
+      ...def.manifest.exports.map((f, i) => {
+        const l = formatLabel(f, result);
+        return h(
           'button',
           {
             type: 'button',
             class: `pf-btn ${i === 0 ? 'pf-btn-primary' : ''} pf-export-btn`,
             disabled: blocked || building || !formats.includes(f),
-            title: FORMAT_LABELS[f].hint,
+            title: l.hint,
             dataset: { format: f },
             onclick: () => void doExport(f),
           },
           icon('download'),
-          h('span', null, FORMAT_LABELS[f].label),
-          h('small', null, FORMAT_LABELS[f].hint),
-        ),
-      ),
+          h('span', null, l.label),
+          h('small', null, l.hint),
+        );
+      }),
     );
+    const first = def.manifest.exports.find((f) => formats.includes(f)) ?? def.manifest.exports[0];
+    mobileBar.replaceChildren();
+    append(mobileBar, [
+      first
+        ? h('button', { type: 'button', class: 'pf-btn pf-btn-primary', disabled: blocked || building || !formats.includes(first), onclick: () => void doExport(first) }, icon('download'), h('span', null, `Download ${formatLabel(first, result).label}`))
+        : null,
+      h('button', { type: 'button', class: 'pf-btn', onclick: () => right.scrollIntoView({ behavior: 'smooth', block: 'start' }) }, h('span', null, 'More formats')),
+    ]);
   }
 
   /* ---------------------------------------------------------------- stage */
@@ -282,7 +316,8 @@ export function mountModule(target: HTMLElement, def: ModuleDefinition, opts: Mo
     } catch (e) {
       error = (e as Error).message || String(e);
       showDiagnostics([{ level: 'error', message: error }]);
-      summary.textContent = 'Build failed';
+      if (result) stageSection.classList.add('pf-stale');
+      summary.textContent = result ? 'Build failed. Showing the last model that worked.' : 'Build failed';
     } finally {
       if (!engine.busy) {
         building = false;
@@ -293,6 +328,19 @@ export function mountModule(target: HTMLElement, def: ModuleDefinition, opts: Mo
   }
 
   function show(r: BuildResult, fresh: boolean) {
+    // Settings that cannot be built: keep the last good model on the stage, dimmed, and
+    // say which setting is the problem, instead of an empty bed.
+    const failed = (r.diagnostics ?? []).some((d) => d.level === 'error') && !printable(r.parts).length && !r.drawing?.layers.length;
+    if (failed && result && (printable(result.parts).length || result.drawing?.layers.length)) {
+      result = { ...result, diagnostics: r.diagnostics };
+      stageSection.classList.add('pf-stale');
+      summary.textContent = 'These settings can’t be built. Showing the last model that worked.';
+      showDiagnostics(r.diagnostics ?? []);
+      renderExports();
+      if (fresh) resultListeners.forEach((cb) => cb(r));
+      return;
+    }
+    stageSection.classList.remove('pf-stale');
     result = r;
     const parts = r.parts;
     let shift: [number, number, number] = [0, 0, 0];
@@ -320,8 +368,30 @@ export function mountModule(target: HTMLElement, def: ModuleDefinition, opts: Mo
     if (fresh) resultListeners.forEach((cb) => cb(r));
   }
 
+  const DIAG_ICONS = { info: 'info', warning: 'alert', error: 'stop' } as const;
+  const paramsOf = (d: Diagnostic) => (d.param === undefined ? [] : Array.isArray(d.param) ? d.param : [d.param]);
+
   function showDiagnostics(list: Diagnostic[]) {
-    diagList.replaceChildren(...list.map((d) => h('li', { class: `pf-diag pf-diag-${d.level}` }, icon(d.level === 'info' ? 'info' : 'info', 16), h('span', null, d.message))));
+    // Warnings and errors stay on the stage; print notes go to the "How to print" section.
+    const onStage = list.filter((d) => d.level !== 'info');
+    const notes = list.filter((d) => d.level === 'info');
+    diagList.replaceChildren(
+      ...onStage.map((d) => {
+        const names = paramsOf(d);
+        const li = h(
+          'li',
+          { class: `pf-diag pf-diag-${d.level}`, role: d.level === 'error' ? 'alert' : undefined },
+          icon(DIAG_ICONS[d.level], 16),
+          h('span', null, d.message),
+          names.length ? h('button', { type: 'button', class: 'pf-diag-action', onclick: () => form.reveal(names[0]!) }, 'Show setting') : null,
+          d.level === 'error' && history.canUndo ? h('button', { type: 'button', class: 'pf-diag-action', onclick: () => undo() }, 'Undo last change') : null,
+        );
+        return li;
+      }),
+    );
+    form.mark(onStage.flatMap(paramsOf));
+    notesList.replaceChildren(...notes.map((d) => h('li', null, d.message)));
+    notesBox.hidden = !notes.length;
   }
 
   /* ---------------------------------------------------------------- changes */
@@ -440,6 +510,8 @@ export function mountModule(target: HTMLElement, def: ModuleDefinition, opts: Mo
       [
         { label: `Theme: ${p.theme === 'system' ? 'match system' : p.theme}`, hint: 'Light, dark or system', onSelect: () => setPrefs({ theme: p.theme === 'system' ? 'light' : p.theme === 'light' ? 'dark' : 'system' }) },
         { label: `Units: ${p.units === 'mm' ? 'millimetres' : 'inches'}`, hint: 'How lengths are shown; files are always mm', onSelect: () => setPrefs({ units: p.units === 'mm' ? 'in' : 'mm' }) },
+        { label: 'Open project…', hint: 'Ctrl+O', separator: true, onSelect: () => void openProject() },
+        { label: 'Save project', hint: 'Ctrl+S', onSelect: () => void saveProject() },
       ],
       'Settings',
     );

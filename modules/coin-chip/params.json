@@ -6,7 +6,7 @@
     "Rim, border & texture",
     "Casino chip details",
     "Chip edge (barrel)",
-    "Colors",
+    "Colours",
     "Finish & printing"
   ],
   "parameters": [
@@ -246,7 +246,7 @@
     },
     {
       "name": "aSource",
-      "label": "Center artwork",
+      "label": "Centre artwork",
       "type": "enum",
       "default": "text",
       "group": "Front face",
@@ -276,7 +276,7 @@
     },
     {
       "name": "aText",
-      "label": "Center text",
+      "label": "Centre text",
       "type": "string",
       "default": "ARE YOU\nALL IN?",
       "group": "Front face",
@@ -328,7 +328,7 @@
     },
     {
       "name": "aTextColor",
-      "label": "Text color",
+      "label": "Text colour",
       "type": "color",
       "default": [245, 245, 245],
       "group": "Front face",
@@ -337,7 +337,7 @@
     },
     {
       "name": "aArtColor",
-      "label": "Artwork color",
+      "label": "Artwork colour",
       "type": "color",
       "default": [234, 187, 71],
       "group": "Front face",
@@ -408,7 +408,7 @@
     },
     {
       "name": "aNativeColors",
-      "label": "Keep traced image colors",
+      "label": "Keep traced image colours",
       "type": "boolean",
       "default": true,
       "group": "Front face",
@@ -417,7 +417,7 @@
     },
     {
       "name": "bSource",
-      "label": "Center artwork",
+      "label": "Centre artwork",
       "type": "enum",
       "default": "symbol",
       "group": "Back face",
@@ -447,7 +447,7 @@
     },
     {
       "name": "bText",
-      "label": "Center text",
+      "label": "Centre text",
       "type": "string",
       "default": "",
       "group": "Back face",
@@ -499,7 +499,7 @@
     },
     {
       "name": "bTextColor",
-      "label": "Text color",
+      "label": "Text colour",
       "type": "color",
       "default": [234, 187, 71],
       "group": "Back face",
@@ -508,7 +508,7 @@
     },
     {
       "name": "bArtColor",
-      "label": "Artwork color",
+      "label": "Artwork colour",
       "type": "color",
       "default": [234, 187, 71],
       "group": "Back face",
@@ -579,7 +579,7 @@
     },
     {
       "name": "bNativeColors",
-      "label": "Keep traced image colors",
+      "label": "Keep traced image colours",
       "type": "boolean",
       "default": true,
       "group": "Back face",
@@ -640,7 +640,7 @@
       "step": 0.1,
       "unit": "mm",
       "group": "Rim, border & texture",
-      "description": "Sinks the center below a raised rim on both faces, like a minted coin. 0 keeps the faces flat."
+      "description": "Sinks the centre below a raised rim on both faces, like a minted coin. 0 keeps the faces flat."
     },
     {
       "name": "rimFont",
@@ -707,7 +707,7 @@
     },
     {
       "name": "rimTextColor",
-      "label": "Rim text color",
+      "label": "Rim text colour",
       "type": "color",
       "default": [227, 181, 72],
       "palette": [[245, 245, 245], [22, 27, 38], [227, 181, 72], [196, 154, 108], [176, 141, 87], [184, 188, 194], [205, 127, 50], [213, 49, 61], [35, 104, 186], [37, 158, 107], [20, 90, 60], [248, 139, 48], [165, 83, 195], [236, 99, 156], [110, 190, 220], [138, 90, 54]],
@@ -824,13 +824,13 @@
         },
         {
           "value": "color",
-          "label": "Colored inlay"
+          "label": "Coloured inlay"
         }
       ]
     },
     {
       "name": "patternColor",
-      "label": "Texture color",
+      "label": "Texture colour",
       "type": "color",
       "default": [184, 188, 194],
       "palette": [[245, 245, 245], [22, 27, 38], [227, 181, 72], [196, 154, 108], [176, 141, 87], [184, 188, 194], [205, 127, 50], [213, 49, 61], [35, 104, 186], [37, 158, 107], [20, 90, 60], [248, 139, 48], [165, 83, 195], [236, 99, 156], [110, 190, 220], [138, 90, 54]],
@@ -839,7 +839,7 @@
     },
     {
       "name": "centerFieldDiameter",
-      "label": "Center medallion diameter",
+      "label": "Centre medallion diameter",
       "type": "number",
       "default": 25,
       "min": 12,
@@ -873,7 +873,7 @@
     },
     {
       "name": "bandColor",
-      "label": "Outer face band color",
+      "label": "Outer face band colour",
       "type": "color",
       "default": [35, 104, 186],
       "group": "Casino chip details",
@@ -882,7 +882,7 @@
     },
     {
       "name": "bandAltColor",
-      "label": "Alternate band color",
+      "label": "Alternate band colour",
       "type": "color",
       "default": [245, 245, 245],
       "group": "Casino chip details",
@@ -936,7 +936,7 @@
     },
     {
       "name": "alternateSpots",
-      "label": "Alternate face spot colors",
+      "label": "Alternate face spot colours",
       "type": "boolean",
       "default": false,
       "group": "Casino chip details",
@@ -1179,7 +1179,7 @@
       "type": "enum",
       "default": "through",
       "group": "Chip edge (barrel)",
-      "description": "Surface keeps separate face and barrel decorations. Through-body makes each colored spot one continuous insert spanning the front, edge and reverse (flush multicolor inlay).",
+      "description": "Surface keeps separate face and barrel decorations. Through-body makes each coloured spot one continuous insert spanning the front, edge and reverse (flush multicolour inlay).",
       "options": [
         {
           "value": "surface",
@@ -1354,47 +1354,47 @@
     },
     {
       "name": "bodyColor",
-      "label": "Body color",
+      "label": "Body colour",
       "type": "color",
       "default": [22, 27, 38],
-      "group": "Colors",
+      "group": "Colours",
       "palette": [[245, 245, 245], [22, 27, 38], [227, 181, 72], [196, 154, 108], [176, 141, 87], [184, 188, 194], [205, 127, 50], [213, 49, 61], [35, 104, 186], [37, 158, 107], [20, 90, 60], [248, 139, 48], [165, 83, 195], [236, 99, 156], [110, 190, 220], [138, 90, 54]]
     },
     {
       "name": "rimColor",
-      "label": "Border & frame color",
+      "label": "Border & frame colour",
       "type": "color",
       "default": [234, 187, 71],
-      "group": "Colors",
+      "group": "Colours",
       "palette": [[245, 245, 245], [22, 27, 38], [227, 181, 72], [196, 154, 108], [176, 141, 87], [184, 188, 194], [205, 127, 50], [213, 49, 61], [35, 104, 186], [37, 158, 107], [20, 90, 60], [248, 139, 48], [165, 83, 195], [236, 99, 156], [110, 190, 220], [138, 90, 54]]
     },
     {
       "name": "twoTone",
-      "label": "Two-tone (bimetal) center",
+      "label": "Two-tone (bimetal) centre",
       "type": "boolean",
       "default": false,
-      "group": "Colors",
+      "group": "Colours",
       "description": "Prints the middle of the coin in a second filament all the way through, like a two-euro coin."
     },
     {
       "name": "twoToneDiameter",
-      "label": "Center diameter",
+      "label": "Centre diameter",
       "type": "number",
       "default": 26,
       "min": 8,
       "max": 80,
       "step": 0.5,
       "unit": "mm",
-      "group": "Colors",
+      "group": "Colours",
       "showIf": "twoTone"
     },
     {
       "name": "twoToneColor",
-      "label": "Center color",
+      "label": "Centre colour",
       "type": "color",
       "default": [184, 188, 194],
       "palette": [[245, 245, 245], [22, 27, 38], [227, 181, 72], [196, 154, 108], [176, 141, 87], [184, 188, 194], [205, 127, 50], [213, 49, 61], [35, 104, 186], [37, 158, 107], [20, 90, 60], [248, 139, 48], [165, 83, 195], [236, 99, 156], [110, 190, 220], [138, 90, 54]],
-      "group": "Colors",
+      "group": "Colours",
       "showIf": "twoTone"
     },
     {
@@ -1406,8 +1406,8 @@
       "options": [
         {
           "value": "inlay",
-          "label": "Flush multicolor inlay",
-          "description": "Individual color bodies fit into shallow pockets on both faces"
+          "label": "Flush multicolour inlay",
+          "description": "Individual colour bodies fit into shallow pockets on both faces"
         },
         {
           "value": "emboss",
@@ -1417,7 +1417,7 @@
         {
           "value": "engrave",
           "label": "Engraved",
-          "description": "No color inserts; art cut into the faces"
+          "description": "No colour inserts; art cut into the faces"
         }
       ],
       "widget": "cards"
@@ -1439,7 +1439,7 @@
       "type": "boolean",
       "default": false,
       "group": "Finish & printing",
-      "description": "For easy single-sided printing. Two halves align with a centering boss/socket and glue together; unlike the assembled one-piece coin, both designs print face up."
+      "description": "For easy single-sided printing. Two halves align with a centring boss/socket and glue together; unlike the assembled one-piece coin, both designs print face up."
     },
     {
       "name": "joinClearance",
@@ -1463,7 +1463,7 @@
       "step": 0.05,
       "unit": "mm",
       "group": "Finish & printing",
-      "description": "0 for AMS/MMU multicolor printing. Add clearance only when printing inlays separately.",
+      "description": "0 for AMS/MMU multicolour printing. Add clearance only when printing inlays separately.",
       "advanced": true
     },
     {

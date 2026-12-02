@@ -100,7 +100,7 @@ export function faceDecorations(ctx: Ctx, p: Params): Detail[] {
   const out: Detail[] = [];
   if (p.faceBandStyle !== 'none') {
     const band = shape.offset(-.28, 'Round', 2, 24).subtract(disk(ctx, Math.min(centerRadius, R - .78)));
-    if (p.faceBandStyle === 'solid') out.push({ section: band, color: p.bandColor, name: 'colored outer face band' });
+    if (p.faceBandStyle === 'solid') out.push({ section: band, color: p.bandColor, name: 'coloured outer face band' });
     else {
       const chunks: CrossSection[] = [];
       const n = Math.max(4, Math.round(p.spotCount || 8));

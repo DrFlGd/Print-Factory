@@ -22,7 +22,7 @@ no supports. A hex hole on a hex pencil grips the same however it is turned.
 ## Look
 
 Bubble outline, rounded block, or fat letters only. One, two or three colours (a halo
-between the letters and the body). Add any of about 2,900 symbols and one-color emoji, or your own SVG,
+between the letters and the body). Add any of about 2,900 symbols and one-colour emoji, or your own SVG,
 beside or above the name.
 
 ## Printing

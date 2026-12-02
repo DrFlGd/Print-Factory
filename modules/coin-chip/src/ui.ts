@@ -245,7 +245,7 @@ export function ui(api: ModuleUI): () => void {
     const src = String(v[f + 'Source']);
     const text = String(v[f + 'Text'] ?? '').replace(/\s+/g, ' ').trim();
     const icon = String(v[f + 'Symbol'] ?? '').replace(/^tabler:|^coin:/, '').replace(/-/g, ' ');
-    const main = src === 'text' ? (text ? `“${text}”` : 'No center text')
+    const main = src === 'text' ? (text ? `“${text}”` : 'No centre text')
       : src === 'symbol' ? `Icon: ${icon || 'none'}`
       : src === 'svg' ? (api.getInput(f + 'Svg') ? 'Your SVG' : 'SVG (choose a file)')
       : src === 'picture' ? (api.getInput(f + 'Image') ? 'Your picture' : 'Picture (choose a file)')
@@ -289,7 +289,7 @@ export function ui(api: ModuleUI): () => void {
     const upload = h('button', { type: 'button', class: 'pf-btn' }, 'Upload picture…');
     const uploadSvg = h('button', { type: 'button', class: 'pf-btn' }, 'Upload SVG…');
     const browse = h('button', { type: 'button', class: 'pf-btn' }, 'All icons…');
-    const emoji = h('button', { type: 'button', class: 'pf-btn', title: 'Google Noto emoji in 2D color or 3D, printed in up to 5 filament colors' }, 'Color emoji…');
+    const emoji = h('button', { type: 'button', class: 'pf-btn', title: 'Google Noto emoji in 2D colour or 3D, printed in up to 5 filament colours' }, 'Colour emoji…');
     const clear = h('button', { type: 'button', class: 'pf-btn' }, 'Remove file');
     kit.append(
       h('span', { class: 'pf-coin-kit-label' }, 'Quick icons'), icons,
@@ -369,7 +369,7 @@ export function ui(api: ModuleUI): () => void {
       const showsIcon = v[face + 'Source'] === 'symbol' || (v[face + 'Source'] === 'mixed' && !img && !svg);
       icons.querySelectorAll<HTMLElement>('.pf-coin-icon').forEach((b) => b.classList.toggle('pf-on', showsIcon && b.dataset.icon === current));
       clear.hidden = !img && !svg;
-      status.textContent = img ? `${img.name}: ${img.regions.length} traced color${img.regions.length === 1 ? '' : 's'}.`
+      status.textContent = img ? `${img.name}: ${img.regions.length} traced colour${img.regions.length === 1 ? '' : 's'}.`
         : svg ? 'Your SVG is on this face (saved in the project file).'
         : dropTarget === face ? `Tip: drop a picture or SVG anywhere on the app to put it on the ${label}.` : '';
       preview.replaceChildren(...(img ? [tracedPreview(img, 90)] : []));
@@ -407,7 +407,7 @@ export function ui(api: ModuleUI): () => void {
       }));
       themes.append(b);
     }
-    colors.prepend(h('span', { class: 'pf-coin-kit-label' }, 'Color themes'), themes);
+    colors.prepend(h('span', { class: 'pf-coin-kit-label' }, 'Colour themes'), themes);
   }
 
   /* ------------------------------------------------------------ legacy edge notice */
