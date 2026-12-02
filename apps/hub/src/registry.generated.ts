@@ -31,8 +31,9 @@ import thumb29 from '../../../modules/plant-pot/thumbnail.png';
 import thumb30 from '../../../modules/screw-container/thumbnail.png';
 import thumb31 from '../../../modules/suncatcher/thumbnail.png';
 import thumb32 from '../../../modules/swatch/thumbnail.png';
-import thumb33 from '../../../modules/tool-insert/thumbnail.png';
-import thumb34 from '../../../modules/wax-seal/thumbnail.png';
+import thumb33 from '../../../modules/terrain/thumbnail.png';
+import thumb34 from '../../../modules/tool-insert/thumbnail.png';
+import thumb35 from '../../../modules/wax-seal/thumbnail.png';
 import preset1_0 from '../../../modules/bauble/presets/asanoha.webp';
 import preset1_1 from '../../../modules/bauble/presets/deco-onion.webp';
 import preset1_2 from '../../../modules/bauble/presets/easter-egg.webp';
@@ -405,12 +406,19 @@ import preset31_3 from '../../../modules/suncatcher/presets/picture.webp';
 import preset31_4 from '../../../modules/suncatcher/presets/resin.webp';
 import preset31_5 from '../../../modules/suncatcher/presets/rose-large.webp';
 import preset31_6 from '../../../modules/suncatcher/presets/rose.webp';
-import preset34_0 from '../../../modules/wax-seal/presets/address.webp';
-import preset34_1 from '../../../modules/wax-seal/presets/clay.webp';
-import preset34_2 from '../../../modules/wax-seal/presets/head.webp';
-import preset34_3 from '../../../modules/wax-seal/presets/monogram.webp';
-import preset34_4 from '../../../modules/wax-seal/presets/symbol.webp';
-import preset34_5 from '../../../modules/wax-seal/presets/wedding.webp';
+import preset33_0 from '../../../modules/terrain/presets/climbing.webp';
+import preset33_1 from '../../../modules/terrain/presets/map.webp';
+import preset33_2 from '../../../modules/terrain/presets/miles.webp';
+import preset33_3 from '../../../modules/terrain/presets/outline.webp';
+import preset33_4 from '../../../modules/terrain/presets/profile.webp';
+import preset33_5 from '../../../modules/terrain/presets/terrain-plain.webp';
+import preset33_6 from '../../../modules/terrain/presets/terrain.webp';
+import preset35_0 from '../../../modules/wax-seal/presets/address.webp';
+import preset35_1 from '../../../modules/wax-seal/presets/clay.webp';
+import preset35_2 from '../../../modules/wax-seal/presets/head.webp';
+import preset35_3 from '../../../modules/wax-seal/presets/monogram.webp';
+import preset35_4 from '../../../modules/wax-seal/presets/symbol.webp';
+import preset35_5 from '../../../modules/wax-seal/presets/wedding.webp';
 
 export const modules: ModuleEntry[] = [
   {
@@ -604,14 +612,20 @@ export const modules: ModuleEntry[] = [
     thumbnail: thumb32,
   },
   {
+    manifest: {"id":"terrain","name":"Route and Terrain","summary":"Your run, ride or hike from a GPX file as a raised route on a map plate or an elevation-profile plaque with its distance and climb, and terrain models from a heightmap with colour bands by height.","version":"1.0.0","added":"0.9.0","engine":"manifold","process":"3d-print","category":"gifts","tags":["gpx","route","map","running","cycling","hiking","elevation","terrain","heightmap","medal"],"exports":["3mf","stl","zip"],"license":"MIT","thumbnail":{"preset":"climbing","zoom":1.3},"screenshots":["map","profile","terrain"]},
+    load: () => import('../../../modules/terrain/src/index'),
+    thumbnail: thumb33,
+    presetThumbnails: { "climbing": preset33_0, "map": preset33_1, "miles": preset33_2, "outline": preset33_3, "profile": preset33_4, "terrain-plain": preset33_5, "terrain": preset33_6 },
+  },
+  {
     manifest: {"id":"tool-insert","name":"Tool Drawer Insert","summary":"Drawer inserts with a pocket for every tool, traced from a photo of the tools on a sheet of paper: finger notches, a contrasting top layer that shows what is missing, any size.","version":"1.0.0","added":"0.9.0","engine":"manifold","process":"3d-print","category":"storage","tags":["tools","drawer","insert","shadow board","organiser","workshop","photo"],"exports":["3mf","stl","zip"],"license":"MIT","thumbnail":{"preset":"pliers","zoom":1.1},"screenshots":["pliers","shadow"]},
     load: () => import('../../../modules/tool-insert/src/index'),
-    thumbnail: thumb33,
+    thumbnail: thumb34,
   },
   {
     manifest: {"id":"wax-seal","name":"Wax Seal and Stamp","summary":"Wax seals with a monogram, a symbol or words, cut in reverse so the impression reads true, on a knob or a turned handle; and rectangular stamps for ink, clay and soap.","version":"1.0.0","added":"0.9.0","engine":"manifold","process":"3d-print","category":"gifts","tags":["wax seal","stamp","monogram","seal","clay","soap","wedding","stationery"],"exports":["3mf","stl","zip"],"license":"MIT","thumbnail":{"preset":"head","zoom":1.2},"screenshots":["monogram","symbol","address"],"gallery":{"view":"top"}},
     load: () => import('../../../modules/wax-seal/src/index'),
-    thumbnail: thumb34,
-    presetThumbnails: { "address": preset34_0, "clay": preset34_1, "head": preset34_2, "monogram": preset34_3, "symbol": preset34_4, "wedding": preset34_5 },
+    thumbnail: thumb35,
+    presetThumbnails: { "address": preset35_0, "clay": preset35_1, "head": preset35_2, "monogram": preset35_3, "symbol": preset35_4, "wedding": preset35_5 },
   },
 ];
