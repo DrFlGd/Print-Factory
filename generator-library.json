@@ -16,7 +16,7 @@
     {
       "id": "print-factory",
       "name": "Print Factory",
-      "summary": "All 36 Print Factory generators in one app.",
+      "summary": "All 37 Print Factory generators in one app.",
       "process": "tool",
       "category": "collections",
       "icon": "apps/hub/public/favicon.svg",
@@ -1946,6 +1946,71 @@
         "modules/screw-container/screenshots/1.jpg",
         "modules/screw-container/screenshots/2.jpg",
         "modules/screw-container/screenshots/3.jpg"
+      ]
+    },
+    {
+      "id": "pf-snap-dice",
+      "name": "Snap-Together Dice",
+      "version": "1.0.0",
+      "summary": "A six-sided die printed as six identical faces that snap together with angled pins: pips, numbers or your own words, in a different colour on every face, with every face printed flat on the bed.",
+      "process": "3d-print",
+      "exports": [
+        "3mf",
+        "stl"
+      ],
+      "distributions": [
+        {
+          "kind": "bundle",
+          "label": "Build from source",
+          "from": {
+            "type": "repo",
+            "repo": "DrFlGd/Print-Factory"
+          },
+          "entry": "index.html#/m/snap-dice",
+          "build": {
+            "output": "dist",
+            "steps": [
+              [
+                "npm",
+                "run",
+                "build"
+              ]
+            ]
+          }
+        },
+        {
+          "kind": "bundle",
+          "label": "Install release",
+          "from": {
+            "type": "release",
+            "tag": "web-*",
+            "asset": "print-factory-web-*.zip"
+          },
+          "entry": "index.html#/m/snap-dice"
+        }
+      ],
+      "category": "puzzles-games",
+      "tags": [
+        "dice",
+        "die",
+        "d6",
+        "board games",
+        "snap fit",
+        "multicolour",
+        "inlay",
+        "pips",
+        "numbers",
+        "party",
+        "gift"
+      ],
+      "license": "MIT",
+      "icon": "modules/snap-dice/thumbnail.png",
+      "screenshots": [
+        "modules/snap-dice/screenshots/1.jpg",
+        "modules/snap-dice/screenshots/2.jpg",
+        "modules/snap-dice/screenshots/3.jpg",
+        "modules/snap-dice/screenshots/4.jpg",
+        "modules/snap-dice/screenshots/5.jpg"
       ]
     },
     {

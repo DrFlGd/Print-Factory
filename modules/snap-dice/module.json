@@ -1,0 +1,24 @@
+{
+  "id": "snap-dice",
+  "name": "Snap-Together Dice",
+  "summary": "A six-sided die printed as six identical faces that snap together with angled pins: pips, numbers or your own words, in a different colour on every face, with every face printed flat on the bed.",
+  "version": "1.0.0",
+  "added": "0.11.0",
+  "related": [{"id": "dice-fidget", "name": "Dice Fidget", "why": "polyhedral dice with a keyboard switch under every face"}],
+  "engine": "manifold",
+  "process": "3d-print",
+  "category": "puzzles-games",
+  "tags": ["dice", "die", "d6", "board games", "snap fit", "multicolour", "inlay", "pips", "numbers", "party", "gift"],
+  "exports": ["3mf", "stl", "zip"],
+  "license": "MIT",
+  "thumbnail": { "preset": "rainbow", "zoom": 1.3 },
+  "screenshots": ["rainbow", "comic", "classic-black", "chores"],
+  "gallery": {
+    "parts": "preview",
+    "categories": [
+      {"id": "pips", "label": "Pips"},
+      {"id": "numbers", "label": "Numbers"},
+      {"id": "words", "label": "Words"}
+    ]
+  }
+}

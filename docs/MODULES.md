@@ -50,7 +50,9 @@ change into your generator.
   test checks it. Help shows one line until the field is hovered or in use.
 - Units are `mm`, `deg`, `%`, `x`, `u` or `s` (the form shows `deg` as °).
 - Presets take a `category`; with 6 or more presets the shell shows a template gallery,
-  tabbed by the manifest's `gallery.categories` (`gallery.view`: `iso` or `top`). Take
+  tabbed by the manifest's `gallery.categories` (`gallery.view`: `iso` or `top`;
+  `gallery.parts: "preview"` pictures the preview parts, such as an assembled kit whose
+  pieces print with the design face down). Take
   its pictures with `pnpm build && pnpm shots --presets <id>`, then `pnpm gen`.
 - Lengths are always millimetres; the shell converts for display when the user picks
   inches.

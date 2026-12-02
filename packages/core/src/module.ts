@@ -71,9 +71,11 @@ export interface ModuleManifest {
   /**
    * The template gallery above the form (shown when there are 6 or more presets, or when
    * this is set). `view` is how thumbnails look at the model; `categories` are its tabs,
-   * matched by each preset's `category`.
+   * matched by each preset's `category`. `parts: 'preview'` pictures the preview parts
+   * (an assembled model) instead of the print layout, for kits printed with the design
+   * face down.
    */
-  gallery?: { show?: boolean; view?: 'iso' | 'top'; categories?: { id: string; label: string }[] };
+  gallery?: { show?: boolean; view?: 'iso' | 'top'; parts?: 'print' | 'preview'; categories?: { id: string; label: string }[] };
 }
 
 export type InputValue = unknown;

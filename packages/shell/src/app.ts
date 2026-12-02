@@ -12,7 +12,7 @@
  * modules without leaks.
  */
 import type { BuildResult, Diagnostic, ExportFormat, Host, InputValue, ModuleDefinition, ModuleUI, NumberParam, ParamValue, ParamValues, Preset } from '@pf/core';
-import { applyPreset, boundsSize, coerceValue, coerceValues, defaults, estimate, fillSummary, formatEstimate, formatSize, groupName, labelOf as labelOfParam, partBounds, PRINTER_INPUT, printable, QUALITY_INPUT, triangleCount, translateParts } from '@pf/core';
+import { applyPreset, boundsSize, coerceValue, coerceValues, defaults, estimate, fillSummary, formatEstimate, formatSize, groupName, labelOf as labelOfParam, partBounds, pictured, PRINTER_INPUT, printable, QUALITY_INPUT, triangleCount, translateParts } from '@pf/core';
 import type { SummaryPart } from '@pf/core';
 import { BEDS, bed as bedById, checkFit } from '@pf/plate';
 import type { Bed } from '@pf/plate';
@@ -64,7 +64,7 @@ export interface Mounted {
   exportFile(format: ExportFormat): Promise<{ name: string; bytes: number }>;
   /** Points the preview camera (for screenshots): a view, and how much closer than the fit. */
   view(preset: ViewPreset, zoom?: number): void;
-  /** A PNG data URL of the printable parts, as the template gallery shows them (for `pnpm shots`). */
+  /** A PNG data URL of the model as the template gallery shows it (for `pnpm shots`). */
   picture(size?: number, view?: 'iso' | 'top'): Promise<string | null>;
 }
 
@@ -681,7 +681,7 @@ export function mountModule(target: HTMLElement, def: ModuleDefinition, opts: Mo
   /* ---------------------------------------------------------------- my designs */
   let designName = '';
   const currentPicture = async () => {
-    const parts = result ? printable(result.parts) : [];
+    const parts = result ? pictured(result.parts, def.manifest.gallery?.parts) : [];
     return parts.length ? renderPicture(parts, { width: 240, height: 240, view: def.manifest.gallery?.view ?? 'iso' }) : undefined;
   };
   async function saveToDesigns() {
@@ -1129,7 +1129,7 @@ export function mountModule(target: HTMLElement, def: ModuleDefinition, opts: Mo
     exportFile: doExport,
     view: (preset, zoom) => stage?.fit(preset, zoom),
     async picture(size = 240, view) {
-      const parts = result ? printable(result.parts) : [];
+      const parts = result ? pictured(result.parts, def.manifest.gallery?.parts) : [];
       if (!parts.length) return null;
       return renderPicture(parts, { width: size, height: size, view: view ?? def.manifest.gallery?.view ?? 'iso' });
     },
