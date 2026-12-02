@@ -53,7 +53,7 @@
     { "name": "depth", "label": "Legend depth", "type": "number", "default": 0.6, "min": 0.2, "max": 3, "step": 0.1, "unit": "mm", "group": "Finish", "showIf": "product == 'keycap' && style != 'shine'" },
     { "name": "homingBump", "label": "Homing bump", "type": "boolean", "default": false, "group": "Finish", "showIf": "product == 'keycap'", "description": "The ridge on F and J. Needs the cap printed upright." },
 
-    { "name": "tolerance", "label": "Stem clearance", "type": "number", "default": 0, "min": -0.4, "max": 0.4, "step": 0.02, "unit": "mm", "group": "Fit", "description": "+ if the cap is too hard to push on, − if it feels loose. Print a stem fit test to find yours." },
+    { "name": "tolerance", "clearance": true, "label": "Stem clearance", "type": "number", "default": 0, "min": -0.4, "max": 0.4, "step": 0.02, "unit": "mm", "group": "Fit", "description": "+ if the cap is too hard to push on, − if it feels loose. Print a stem fit test to find yours." },
     { "name": "fitStep", "label": "Fit test step", "type": "enum", "default": 0.1, "group": "Fit", "widget": "segmented", "showIf": "product == 'fit-test'", "options": [{ "value": 0.05, "label": "0.05 mm" }, { "value": 0.1, "label": "0.1 mm" }, { "value": 0.2, "label": "0.2 mm" }], "description": "Five stems this far apart, centred on the clearance above." },
 
     { "name": "capColor", "label": "Cap", "type": "color", "default": [242, 244, 248], "group": "Colours", "palette": [[242, 244, 248], [29, 32, 39], [120, 128, 140], [200, 30, 45], [0, 92, 175], [0, 140, 80], [255, 196, 0], [240, 110, 170]] },

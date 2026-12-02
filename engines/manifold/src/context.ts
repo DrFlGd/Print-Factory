@@ -7,7 +7,8 @@
  * Leaking them is not cosmetic: the WebAssembly heap only grows, and a slider dragged for a
  * minute can exhaust it.
  */
-import type { BuildResult, Contour, Part, PartRole, ParamValues, RGB } from '@pf/core';
+import type { BuildResult, Contour, Part, PartRole, ParamValues, PrinterProfile, RGB } from '@pf/core';
+import { isDraft, printerOf } from '@pf/core';
 import { clean } from '@pf/shapes';
 import type { CrossSection, Manifold, ManifoldToplevel } from 'manifold-3d';
 import { cleanup, garbageCollectManifold } from 'manifold-3d/lib/garbage-collector.js';
@@ -54,6 +55,12 @@ export interface ManifoldContext<P = ParamValues> {
   part(m: Manifold, name: string, color: RGB, opts?: { group?: string; role?: PartRole }): Part | null;
   /** Ignore the WebAssembly memory of objects you will free yourself (rarely needed). */
   log(text: string): void;
+  /** The printer and filament from Settings (bed, nozzle, layer height, colour slots, fit offset). */
+  printer: PrinterProfile;
+  /** True while a slider is being dragged: use a coarse mesh; the full build follows on release. */
+  draft: boolean;
+  /** A clearance with the printer's fit offset added, never below 0. */
+  fit(clearance: number): number;
 }
 
 let collecting = false;
@@ -159,9 +166,13 @@ export function createContext<P>(wasm: ManifoldToplevel, params: P, inputs: Reco
     if (!cs.length) return CrossSection.union([]);
     return CrossSection.ofPolygons(cs, rule);
   };
+  const printer = printerOf(inputs);
   return {
     params,
     inputs,
+    printer,
+    draft: isDraft(inputs),
+    fit: (c) => Math.max(0, c + printer.fitOffset),
     wasm,
     Manifold,
     CrossSection,

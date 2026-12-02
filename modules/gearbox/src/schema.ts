@@ -180,6 +180,8 @@ export function schema(): ParamSchema {
         max: 0.5,
         step: 0.01,
         unit: 'mm',
+        // Gaps between fitting parts also get the printer's fit offset from Settings.
+        ...(/_clear$/.test(t.key) ? { clearance: true } : {}),
         description: `Added to the profile's value (PLA ${t.values.PLA}, PETG ${t.values.PETG}, ABS ${t.values.ABS}): ${t.what}.`,
       }),
     ),

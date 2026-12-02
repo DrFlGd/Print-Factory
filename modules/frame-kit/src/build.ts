@@ -198,10 +198,16 @@ export async function build(ctx: Ctx): Promise<BuildResult> {
   /* ------------------------------------------------------------ notes */
   const longest = Math.max(...SIDES.map((s) => sideSpan(d, s).L + 2 * d.W));
   const multi = pieces.some((pc) => pc.parts.length);
+  // The printer from Settings: a piece longer than the bed may still fit across the diagonal.
+  const [bedX, bedY] = ctx.printer.bed;
+  const diagonal = Math.hypot(bedX, bedY) - 10;
+  const fitNote = longest <= Math.max(bedX, bedY) - 5 ? '' : longest <= diagonal ? ` That is longer than your ${bedX} × ${bedY} mm bed: turn it 45° on the plate.` : '';
+  if (longest > diagonal)
+    notes.push({ level: 'warning', message: `The longest piece is ${longest.toFixed(0)} mm, too long for your ${bedX} × ${bedY} mm bed even across the diagonal. Choose a smaller picture or a narrower profile, or set your printer in Settings.`, param: ['photo', 'width'] });
   notes.push({
     level: 'info',
     message:
-      `Print the four pieces on their outer edge, as laid out, with no supports. The longest is ${longest.toFixed(0)} mm${longest > 245 ? ' (turn it 45° if your bed is shorter)' : ''}.` +
+      `Print the four pieces on their outer edge, as laid out, with no supports. The longest is ${longest.toFixed(0)} mm.${fitNote}` +
       (multi ? ' The colours are laid into the face: print the pieces with an AMS or another multi-material printer.' : '') +
       (separate.length ? ` The separate inlays print flat; glue each into its pocket (they stand ${p.artRaise.toFixed(1)} mm proud).` : ''),
   });

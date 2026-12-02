@@ -34,6 +34,18 @@ change into your generator.
 - `showIf`: an expression over other parameters, such as `"layers == 3"` or
   `"shape != 'none' && hole"`. Hidden values are kept.
 - `advanced: true` folds the field under "More settings".
+- `clearance: true` on a number that is a gap between fitting parts: builds get it with
+  the printer's fit offset from Settings added.
+- `draft`: the value builds use while a slider is dragged, usually the coarsest option of
+  a mesh-detail setting (`"draft": "draft"`). The full build follows on release.
+- `groups` entries can be objects: `{ "name": "Size", "summary": "{width} × {height} mm",
+  "collapsed": true }`. The summary sits under the heading (enum labels, colour swatches;
+  a ` · ` part is dropped when its parameter is hidden). `collapsed` folds the section on a
+  first visit; `"numbered": true` beside `groups` numbers the sections. For summaries
+  that need code, `defineModule({ summaries(values) { … } })`.
+- Presets take a `category`; with 6 or more presets the shell shows a template gallery,
+  tabbed by the manifest's `gallery.categories` (`gallery.view`: `iso` or `top`). Take
+  its pictures with `pnpm build && pnpm shots --presets <id>`, then `pnpm gen`.
 - Lengths are always millimetres; the shell converts for display when the user picks
   inches.
 
@@ -57,7 +69,14 @@ export async function build(ctx: ManifoldContext<Params>): Promise<BuildResult> 
   `warning` (probably not what they want), `error` (blocks export).
 - Return `drawing` for laser and 2D output; the shell shows a Drawing view and offers SVG
   and DXF.
+- Give a warning or error `param` (a name or a list) when one setting causes it: the form
+  outlines that field and the message offers Show setting.
 - Throwing is fine: the shell shows the message and keeps the last good model.
+- `ctx.printer` is the printer from Settings: `bed` [x, y, height], `nozzle`,
+  `layerHeight`, `material`, `slots` (colours loaded at once) and `fitOffset`.
+  `ctx.fit(c)` adds the fit offset to a clearance the schema can't mark (an enum's mm).
+  `ctx.draft` is true while a slider is dragged. Leave the bed check, the colour-slot
+  warning and the weight and time estimate to the shell.
 
 ## Extra UI
 

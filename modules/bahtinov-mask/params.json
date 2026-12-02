@@ -150,6 +150,7 @@
   },
   {
    "name": "clearance",
+   "clearance": true,
    "label": "Clearance",
    "type": "number",
    "default": 0.5,
