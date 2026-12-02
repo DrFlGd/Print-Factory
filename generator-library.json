@@ -16,7 +16,7 @@
     {
       "id": "print-factory",
       "name": "Print Factory",
-      "summary": "All 27 Print Factory generators in one app.",
+      "summary": "All 28 Print Factory generators in one app.",
       "process": "tool",
       "category": "collections",
       "icon": "apps/hub/public/favicon.svg",
@@ -788,6 +788,68 @@
         "modules/gearbox/screenshots/1.jpg",
         "modules/gearbox/screenshots/2.jpg",
         "modules/gearbox/screenshots/3.jpg"
+      ]
+    },
+    {
+      "id": "pf-gridfinity",
+      "name": "Gridfinity Bins",
+      "version": "1.0.0",
+      "summary": "Gridfinity bins and baseplates to any size: compartments, scoops, label shelves with engraved or inlaid names, magnet and screw holes, and baseplates sized to a drawer and split to fit the bed.",
+      "process": "3d-print",
+      "exports": [
+        "3mf",
+        "stl"
+      ],
+      "distributions": [
+        {
+          "kind": "bundle",
+          "label": "Build from source",
+          "from": {
+            "type": "repo",
+            "repo": "DrFlGd/Print-Factory"
+          },
+          "entry": "index.html#/m/gridfinity",
+          "build": {
+            "output": "dist",
+            "steps": [
+              [
+                "npm",
+                "run",
+                "build"
+              ]
+            ]
+          }
+        },
+        {
+          "kind": "bundle",
+          "label": "Install release",
+          "from": {
+            "type": "release",
+            "tag": "web-*",
+            "asset": "print-factory-web-*.zip"
+          },
+          "entry": "index.html#/m/gridfinity"
+        }
+      ],
+      "category": "storage",
+      "tags": [
+        "gridfinity",
+        "bin",
+        "baseplate",
+        "organiser",
+        "drawer",
+        "storage",
+        "magnets",
+        "workshop"
+      ],
+      "license": "MIT",
+      "icon": "modules/gridfinity/thumbnail.png",
+      "screenshots": [
+        "modules/gridfinity/screenshots/1.jpg",
+        "modules/gridfinity/screenshots/2.jpg",
+        "modules/gridfinity/screenshots/3.jpg",
+        "modules/gridfinity/screenshots/4.jpg",
+        "modules/gridfinity/screenshots/5.jpg"
       ]
     },
     {

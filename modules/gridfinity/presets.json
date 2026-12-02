@@ -1,0 +1,50 @@
+[
+  {
+    "id": "small",
+    "name": "1 × 1 bin",
+    "description": "One square, three units tall",
+    "values": {"gridX": 1}
+  },
+  {
+    "id": "labelled",
+    "name": "Labelled pair",
+    "description": "2 × 1 with two compartments, a label shelf and engraved names",
+    "values": {"divX": 2, "labelTab": true, "labelText": "M3\nM4"}
+  },
+  {
+    "id": "divided",
+    "name": "Small parts",
+    "description": "3 × 2 with eight compartments, scoops and label shelves",
+    "values": {"gridX": 3, "gridY": 2, "divX": 4, "divY": 2, "scoop": true, "labelTab": true, "bodyColor": [214, 120, 52]}
+  },
+  {
+    "id": "deep",
+    "name": "Deep bin",
+    "description": "2 × 2, six units tall, with a scoop and magnets",
+    "values": {"gridY": 2, "heightUnits": 6, "scoop": true, "holes": "magnets", "bodyColor": [90, 150, 90]}
+  },
+  {
+    "id": "tray",
+    "name": "Low tray",
+    "description": "3 × 2, two units tall, without a lip, for the top of a stack",
+    "values": {"gridX": 3, "gridY": 2, "heightUnits": 2, "lip": false, "divX": 3, "bodyColor": [120, 120, 125]}
+  },
+  {
+    "id": "baseplate",
+    "name": "4 × 4 baseplate",
+    "description": "An open frame, the lightest grid",
+    "values": {"product": "baseplate", "gridX": 4, "gridY": 4}
+  },
+  {
+    "id": "baseplate-magnets",
+    "name": "Magnet baseplate",
+    "description": "3 × 3 with a floor and pockets for 6 × 2 mm magnets",
+    "values": {"product": "baseplate", "gridX": 3, "gridY": 3, "plateStyle": "magnets", "bodyColor": [60, 60, 66]}
+  },
+  {
+    "id": "drawer",
+    "name": "Fill a drawer",
+    "description": "A 400 × 300 mm drawer, split into pieces that fit the bed",
+    "values": {"product": "baseplate", "sizeBy": "drawer", "bodyColor": [60, 60, 66]}
+  }
+]

@@ -1,0 +1,17 @@
+{
+  "id": "gridfinity",
+  "name": "Gridfinity Bins",
+  "summary": "Gridfinity bins and baseplates to any size: compartments, scoops, label shelves with engraved or inlaid names, magnet and screw holes, and baseplates sized to a drawer and split to fit the bed.",
+  "version": "1.0.0",
+  "added": "0.9.0",
+  "related": [{"id": "label", "name": "Bin Label", "why": "icon and text labels for a drawer full of bins"}],
+  "engine": "manifold",
+  "process": "3d-print",
+  "category": "storage",
+  "tags": ["gridfinity", "bin", "baseplate", "organiser", "drawer", "storage", "magnets", "workshop"],
+  "exports": ["3mf", "stl", "zip"],
+  "credits": "Gridfinity is Zack Freedman's open modular storage system (MIT). Bins and baseplates follow its published dimensions; written for Print Factory.",
+  "license": "MIT",
+  "thumbnail": { "preset": "divided", "zoom": 1.1 },
+  "screenshots": ["divided", "labelled", "deep", "baseplate-magnets"]
+}
