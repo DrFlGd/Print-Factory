@@ -1,0 +1,16 @@
+{
+  "id": "layer-art",
+  "name": "Colour Layer Art",
+  "summary": "Photos as layered colour prints: brightness becomes height, and two to four filaments stacked from dark to light blend through each other into a picture. Separate parts for a multi-colour printer, or colour changes for any printer.",
+  "version": "1.0.0",
+  "added": "0.9.0",
+  "related": [{"id": "lithophane", "name": "Lithophane", "why": "photos that appear when lit from behind"}],
+  "engine": "manifold",
+  "process": "3d-print",
+  "category": "home",
+  "tags": ["photo", "picture", "wall art", "multicolour", "filament painting", "heightmap", "gift"],
+  "exports": ["3mf", "stl", "zip"],
+  "license": "MIT",
+  "thumbnail": { "preset": "sunset", "zoom": 1.15 },
+  "screenshots": ["sunset", "mono", "four"]
+}
