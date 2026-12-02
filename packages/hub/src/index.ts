@@ -11,7 +11,7 @@
  */
 import type { Host, ModuleDefinition, ModuleManifest } from '@pf/core';
 import type { Mounted } from '@pf/shell';
-import { applyTheme, browserHost, h, icon, mountModule } from '@pf/shell';
+import { applyTheme, browserHost, h, icon, listDesigns, mountModule, openLater } from '@pf/shell';
 
 export interface ModuleEntry {
   manifest: ModuleManifest;
@@ -31,6 +31,8 @@ export interface HubOptions {
   host?: Host;
   /** Links shown in the gallery footer. */
   links?: { label: string; href: string }[];
+  /** Buttons in the gallery footer; `run` gets the button to show progress on. */
+  actions?: { label: string; run(button: HTMLButtonElement): void }[];
   /** The app version; modules `added` or `updated` in this or the previous minor version get a badge. */
   version?: string;
 }
@@ -194,14 +196,62 @@ export function createHub(root: HTMLElement, opts: HubOptions): { dispose(): voi
     });
     renderChips();
     renderGrid();
+    // My designs: what you saved, newest first, above the generators.
+    const designs = h('section', { class: 'pf-hub-designs', hidden: true, 'aria-label': 'My designs' });
+    void listDesigns().then((list) => {
+      const known = list.filter((d) => opts.modules.some((m) => m.manifest.id === d.module)).slice(0, 12);
+      if (!known.length) return;
+      designs.hidden = false;
+      designs.append(
+        h('h2', null, 'My designs'),
+        h(
+          'ul',
+          null,
+          ...known.map((d) => {
+            const m = opts.modules.find((x) => x.manifest.id === d.module)!;
+            const v = d.versions[0]!;
+            return h(
+              'li',
+              null,
+              h(
+                'button',
+                {
+                  type: 'button',
+                  class: 'pf-hub-design',
+                  onclick: () => {
+                    openLater(v.project);
+                    location.hash = `#/m/${d.module}`;
+                  },
+                },
+                v.picture ? h('img', { src: v.picture, alt: '' }) : null,
+                h('strong', null, d.name),
+                h('small', null, m.manifest.name),
+              ),
+            );
+          }),
+        ),
+      );
+    });
     root.replaceChildren(
       h(
         'div',
         { class: 'pf-hub' },
         h('header', { class: 'pf-hub-head' }, h('div', null, h('h1', null, title), opts.tagline ? h('p', { class: 'pf-muted' }, opts.tagline) : null), search),
+        designs,
         cats.length > 1 ? chips : null,
         grid,
-        opts.links?.length ? h('footer', { class: 'pf-hub-foot' }, ...opts.links.map((l) => h('a', { href: l.href, target: '_blank', rel: 'noopener' }, l.label))) : null,
+        opts.links?.length || opts.actions?.length
+          ? h(
+              'footer',
+              { class: 'pf-hub-foot' },
+              ...(opts.links ?? []).map((l) => h('a', { href: l.href, target: '_blank', rel: 'noopener' }, l.label)),
+              ...(opts.actions ?? []).map((a) => {
+                const b = h('button', { type: 'button', class: 'pf-btn pf-btn-small' }, a.label) as HTMLButtonElement;
+                b.addEventListener('click', () => a.run(b));
+                return b;
+              }),
+            )
+          : null,
       ),
     );
   }

@@ -2205,3 +2205,156 @@ textarea {
   background: var(--pf-line-strong);
   margin: 0 2px;
 }
+
+/* ------------------------------------------------------------------ batch, my designs, compare */
+
+.pf-batch-btn {
+  display: block;
+  margin: -6px 0 14px;
+}
+
+.pf-batch-text {
+  width: 100%;
+  min-height: 160px;
+  font-family: var(--pf-mono, ui-monospace, monospace);
+}
+
+.pf-designs {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 10px;
+}
+
+.pf-design {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  padding: 8px;
+  border: 1px solid var(--pf-line);
+  border-radius: var(--pf-radius);
+}
+
+.pf-design img,
+.pf-design-blank {
+  width: 72px;
+  height: 72px;
+  flex: none;
+  object-fit: contain;
+  border-radius: 8px;
+  background: var(--pf-panel-2);
+}
+
+.pf-design-body {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.pf-design-body small {
+  color: var(--pf-muted);
+}
+
+.pf-design-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 4px;
+}
+
+.pf-design-actions .pf-danger {
+  color: var(--pf-err);
+}
+
+.pf-compare {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.pf-compare figure {
+  margin: 0;
+  text-align: center;
+  background: var(--pf-panel-2);
+  border-radius: var(--pf-radius);
+  padding: 8px;
+}
+
+.pf-compare img {
+  width: 100%;
+  max-width: 240px;
+  aspect-ratio: 1;
+  object-fit: contain;
+}
+
+.pf-compare figcaption {
+  font-size: 12px;
+  color: var(--pf-muted);
+}
+
+.pf-compare-table {
+  width: 100%;
+  margin-top: 14px;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+
+.pf-compare-table th,
+.pf-compare-table td {
+  text-align: left;
+  padding: 5px 8px;
+  border-bottom: 1px solid var(--pf-line);
+}
+
+.pf-hub-foot {
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.pf-hub-designs {
+  margin: 0 0 24px;
+}
+
+.pf-hub-designs h2 {
+  font-size: 15px;
+  margin: 0 0 10px;
+}
+
+.pf-hub-designs ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  gap: 10px;
+}
+
+.pf-hub-design {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  width: 100%;
+  padding: 8px;
+  border: 1px solid var(--pf-line);
+  border-radius: 12px;
+  background: var(--pf-panel);
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.pf-hub-design:hover {
+  border-color: var(--pf-line-strong);
+}
+
+.pf-hub-design img {
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: contain;
+}
+
+.pf-hub-design small {
+  color: var(--pf-muted);
+}

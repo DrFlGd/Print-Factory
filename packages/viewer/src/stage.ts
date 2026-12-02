@@ -10,6 +10,7 @@ import type { Handle, Part } from '@pf/core';
 import { boundsSize, partBounds } from '@pf/core';
 import type { Bed } from '@pf/plate';
 import * as THREE from 'three';
+import { createBacklit } from './backlit';
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
 import { addLights, partObject, plateObject } from './look';
 
@@ -33,6 +34,8 @@ export interface Stage {
   /** Preview-only orbit; full turn reveals the front, edge and reverse face. */
   orbit(phase: number): void;
   setWireframe(on: boolean): void;
+  /** Shows the model lit from behind, on a dark background, as a lithophane or lamp glows. */
+  setBacklit(on: boolean): void;
   /** Hides or shows parts by name (for "show only the base" toggles). */
   setHidden(names: readonly string[]): void;
   /**
@@ -94,10 +97,28 @@ export function createStage(host: HTMLElement, opts: StageOptions = {}): Stage {
   let framed = false;
   let raf = 0;
 
+  let backlitOn = false;
+  const backlit = createBacklit();
+  const DARK = new THREE.Color('#0d0f12');
+  /** One frame, normal or lit from behind (to the screen or a capture target). */
+  const draw = (target: THREE.WebGLRenderTarget | null = null) => {
+    if (!backlitOn) {
+      renderer.setRenderTarget(target);
+      renderer.render(scene, camera);
+      return;
+    }
+    const keep = scene.children.filter((c) => c !== model && c.visible);
+    keep.forEach((c) => (c.visible = false));
+    const bg = scene.background;
+    scene.background = DARK;
+    backlit.render(renderer, scene, camera, model, target);
+    scene.background = bg;
+    keep.forEach((c) => (c.visible = true));
+  };
   const render = () => {
     raf = 0;
     controls.update();
-    renderer.render(scene, camera);
+    draw();
   };
   const invalidate = () => {
     if (!raf) raf = requestAnimationFrame(render);
@@ -108,7 +129,7 @@ export function createStage(host: HTMLElement, opts: StageOptions = {}): Stage {
     let n = 20;
     const tick = () => {
       controls.update();
-      renderer.render(scene, camera);
+      draw();
       if (--n > 0) requestAnimationFrame(tick);
     };
     requestAnimationFrame(tick);
@@ -177,6 +198,7 @@ export function createStage(host: HTMLElement, opts: StageOptions = {}): Stage {
   }
 
   function setParts(parts: readonly Part[]) {
+    backlit.reset();
     for (const c of [...model.children]) {
       model.remove(c);
       disposeObject(c);
@@ -219,8 +241,11 @@ export function createStage(host: HTMLElement, opts: StageOptions = {}): Stage {
     camera.updateProjectionMatrix();
     fit('iso');
     controls.update();
-    renderer.setRenderTarget(rt);
-    renderer.render(scene, camera);
+    // Thumbnails show the model as printed, not lit.
+    const was = backlitOn;
+    backlitOn = false;
+    draw(rt);
+    backlitOn = was;
     const px = new Uint8Array(size * size * 4);
     renderer.readRenderTargetPixels(rt, 0, 0, size, size, px);
     renderer.setRenderTarget(null);
@@ -472,6 +497,10 @@ export function createStage(host: HTMLElement, opts: StageOptions = {}): Stage {
     fit,
     orbit,
     setHandles,
+    setBacklit(on) {
+      backlitOn = on;
+      invalidate();
+    },
     setWireframe(on) {
       wire = on;
       model.traverse((c) => {
@@ -495,6 +524,7 @@ export function createStage(host: HTMLElement, opts: StageOptions = {}): Stage {
       controls.dispose();
       scene.environment?.dispose();
       disposeObject(scene);
+      backlit.dispose();
       renderer.dispose();
       canvas.remove();
     },

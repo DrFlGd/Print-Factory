@@ -94,6 +94,8 @@ export async function build(ctx: ManifoldContext<Params>): Promise<BuildResult> 
   show a picture of each option. `pnpm build && pnpm shots --options <id>` renders them into
   `options/<param>/<value>.webp`, then `pnpm gen`.
 - `view: '2d'` opens the Drawing view first (laser modules).
+- `backlit: true` offers Lit from behind in the 3D view (`'open'` starts in it): the model
+  glows as a printed wall does with a light behind it.
 
 ## Extra UI
 

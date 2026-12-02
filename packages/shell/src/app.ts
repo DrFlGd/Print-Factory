@@ -12,7 +12,7 @@
  * modules without leaks.
  */
 import type { BuildResult, Diagnostic, ExportFormat, Host, InputValue, ModuleDefinition, ModuleUI, NumberParam, ParamValue, ParamValues, Preset } from '@pf/core';
-import { applyPreset, boundsSize, coerceValue, coerceValues, defaults, estimate, fillSummary, formatEstimate, formatSize, groupName, partBounds, PRINTER_INPUT, printable, QUALITY_INPUT, triangleCount, translateParts } from '@pf/core';
+import { applyPreset, boundsSize, coerceValue, coerceValues, defaults, estimate, fillSummary, formatEstimate, formatSize, groupName, labelOf as labelOfParam, partBounds, PRINTER_INPUT, printable, QUALITY_INPUT, triangleCount, translateParts } from '@pf/core';
 import type { SummaryPart } from '@pf/core';
 import { BEDS, bed as bedById, checkFit } from '@pf/plate';
 import type { Bed } from '@pf/plate';
@@ -22,7 +22,7 @@ import { createDrawingView, createStage, renderPicture } from '@pf/viewer';
 import { append, h, icon, iconButton } from './dom';
 import { createEngine } from './engine';
 import { available, baseName, colourCount, exportFiles, formatLabel } from './exporter';
-import { openPrinterSettings, printerProfile } from './printer-settings';
+import { filamentName, openPrinterSettings, printerProfile } from './printer-settings';
 import { createForm } from './form';
 import { createGallery, wantsGallery } from './gallery';
 import type { Gallery } from './gallery';
@@ -30,7 +30,12 @@ import { browserHost, readFile } from './host';
 import { markdown } from './markdown';
 import { customFontData, fontInputKey } from '@pf/text';
 import { customSymbolSvg, symbolInputKey } from '@pf/symbols';
-import { menu, prompt, toast } from './overlay';
+import { dialog, menu, prompt, toast } from './overlay';
+import { openBatch } from './batch';
+import { colourName } from './colour-name';
+import { deleteDesign, listDesigns, OPEN_PROJECT, openLater, saveDesign } from './designs';
+import type { Design } from './designs';
+import { readMadeWith } from '@pf/export';
 import { applyTheme, onPrefs, prefs, setPrefs, themeOf } from './prefs';
 
 export interface MountOptions {
@@ -90,7 +95,10 @@ export function mountModule(target: HTMLElement, def: ModuleDefinition, opts: Mo
   }
   const inputs: Record<string, InputValue> = {};
   const transient = new Set<string>();
-  const history = new History<ParamValues>(values);
+  // Undo covers the settings and the inputs (a picture, an SVG, a model): a step is both.
+  type Step = { values: ParamValues; inputs: Record<string, unknown> };
+  const snapshot = (): Step => ({ values, inputs: { ...inputs } });
+  const history = new History<Step>(snapshot());
   let result: BuildResult | null = null;
   let error: string | null = null;
   let builds = 0;
@@ -169,6 +177,14 @@ export function mountModule(target: HTMLElement, def: ModuleDefinition, opts: Mo
         (e.currentTarget as HTMLElement).classList.toggle('pf-on', wire);
         stage?.setWireframe(wire);
       }),
+      def.manifest.backlit
+        ? iconButton('bulb', 'Lit from behind', (e) => {
+            lit = !lit;
+            (e.currentTarget as HTMLElement).classList.toggle('pf-on', lit);
+            (e.currentTarget as HTMLElement).setAttribute('aria-pressed', String(lit));
+            stage?.setBacklit(lit);
+          }, { class: def.manifest.backlit === 'open' ? 'pf-on' : '' })
+        : null,
     ),
   );
   const stageSection = h('section', { class: 'pf-stage', 'aria-label': 'Preview' }, stageHost, tools, h('div', { class: 'pf-status' }, busy, summary), diagList);
@@ -231,7 +247,30 @@ export function mountModule(target: HTMLElement, def: ModuleDefinition, opts: Mo
     [
       // Laser modules size their own sheet (a setting that reaches the build), so they get no
       // second sheet picker here.
-      h('section', { class: 'pf-group-static pf-export-section' }, h('h2', { class: 'pf-panel-title' }, 'Export'), exportBox, laser ? null : h('label', { class: 'pf-field-label', for: 'pf-printer' }, 'Printer'), laser ? null : bedSelect),
+      h(
+        'section',
+        { class: 'pf-group-static pf-export-section' },
+        h('h2', { class: 'pf-panel-title' }, 'Export'),
+        exportBox,
+        h(
+          'button',
+          {
+            type: 'button',
+            class: 'pf-btn pf-btn-small pf-batch-btn',
+            title: 'One design per line of a list or row of a table, in one zip',
+            onclick: () =>
+              openBatch({
+                def,
+                values: () => values,
+                formats: available(def, result),
+                build: (v) => api.preview(v),
+                exportOne: (format, v, r) => exportFiles(format, { def, values: v, inputs, result: r, bed }),
+                save: (name, data, mime) => host.saveFile(name, data, mime),
+                zipName: `${baseName({ def, values })}-batch.zip`,
+              }),
+          },
+          'Make a batch…',
+        ), laser ? null : h('label', { class: 'pf-field-label', for: 'pf-printer' }, 'Printer'), laser ? null : bedSelect),
       notesBox,
       rightPanels,
       related,
@@ -299,9 +338,11 @@ export function mountModule(target: HTMLElement, def: ModuleDefinition, opts: Mo
   let drawingView: DrawingView | null = null;
   let view: '3d' | '2d' = def.manifest.view ?? (def.manifest.process === 'laser' ? '2d' : '3d');
   let wire = false;
+  let lit = def.manifest.backlit === 'open';
   try {
     stage = createStage(stageHost, STAGE_THEMES[themeOf()]);
     stage.setBed(def.manifest.process === 'laser' ? null : bed);
+    if (lit) stage.setBacklit(true);
   } catch (e) {
     stageHost.append(h('p', { class: 'pf-stage-fallback' }, 'The 3D preview needs WebGL, which this browser has turned off. Export still works.'));
     console.warn(e);
@@ -450,9 +491,15 @@ export function mountModule(target: HTMLElement, def: ModuleDefinition, opts: Mo
     const pr = printable(parts);
     const size = pr.length ? formatSize(boundsSize(partBounds(pr))) : '';
     // Filament, weight and time for every 3D module, unless its own summary already weighs it.
-    const est = pr.length && !laser && !/\d\s?g\b/.test(r.summary ?? '') ? formatEstimate(estimate(pr, printerProfile())) : '';
+    const estimated = pr.length && !laser ? estimate(pr, printerProfile()) : null;
+    const est = estimated && !/\d\s?g\b/.test(r.summary ?? '') ? formatEstimate(estimated) : '';
     summary.textContent = [r.summary ?? size, est, builtDraft ? 'draft preview' : '', pr.length ? `${triangleCount(pr).toLocaleString()} triangles` : '', lastMs ? `${Math.round(lastMs)} ms` : ''].filter(Boolean).join(' · ');
-    if (est) summary.title = 'Filament, weight and time are estimates for typical slicer settings (2 walls, 15 % infill).';
+    // Hovering the status line splits the weight by colour, for multicolour prints.
+    const perColour =
+      estimated && estimated.byColour.length > 1
+        ? `\n${estimated.byColour.map((c) => `${filamentName(c.color) ?? colourName(c.color)}: ${c.grams < 10 ? c.grams.toFixed(1) : Math.round(c.grams)} g`).join('\n')}`
+        : '';
+    summary.title = est || perColour ? `Filament, weight and time are estimates for typical slicer settings (2 walls, 15 % infill).${perColour}` : '';
     const diags = [...(r.diagnostics ?? []), ...(laser ? [] : checkFit(parts, bed)), ...slotWarning(r)];
     showDiagnostics(diags);
     renderExports();
@@ -530,7 +577,7 @@ export function mountModule(target: HTMLElement, def: ModuleDefinition, opts: Mo
     carryCustom(next);
     values = next;
     if (record) {
-      history.push(values);
+      history.push(snapshot());
       if (final) history.seal();
     }
     form.update(values);
@@ -549,7 +596,7 @@ export function mountModule(target: HTMLElement, def: ModuleDefinition, opts: Mo
     values = coerceValues(def.params, v);
     if (record) {
       history.seal();
-      history.push(values);
+      history.push(snapshot());
       history.seal();
     }
     form.update(values);
@@ -564,14 +611,14 @@ export function mountModule(target: HTMLElement, def: ModuleDefinition, opts: Mo
     undoBtn.disabled = !history.canUndo;
     redoBtn.disabled = !history.canRedo;
   }
-  function undo() {
-    const v = history.undo();
-    if (v) replaceAll(v, false);
+  function restore(step: Step | undefined) {
+    if (!step) return;
+    for (const k of Object.keys(inputs)) delete inputs[k];
+    Object.assign(inputs, step.inputs);
+    replaceAll(step.values, false);
   }
-  function redo() {
-    const v = history.redo();
-    if (v) replaceAll(v, false);
-  }
+  const undo = () => restore(history.undo());
+  const redo = () => restore(history.redo());
 
   /* ---------------------------------------------------------------- presets */
   async function openPresets() {
@@ -624,9 +671,157 @@ export function mountModule(target: HTMLElement, def: ModuleDefinition, opts: Mo
         { label: 'Printer and filament…', hint: 'Bed, nozzle, colour slots, fit, my filaments', onSelect: () => openPrinterSettings() },
         { label: 'Open project…', hint: 'Ctrl+O', separator: true, onSelect: () => void openProject() },
         { label: 'Save project', hint: 'Ctrl+S', onSelect: () => void saveProject() },
+        { label: 'Save to My designs…', hint: 'Kept in this browser, with earlier versions', separator: true, onSelect: () => void saveToDesigns() },
+        { label: 'My designs…', hint: 'Open or compare what you saved', onSelect: () => void openDesigns() },
       ],
       'Settings',
     );
+  }
+
+  /* ---------------------------------------------------------------- my designs */
+  let designName = '';
+  const currentPicture = async () => {
+    const parts = result ? printable(result.parts) : [];
+    return parts.length ? renderPicture(parts, { width: 240, height: 240, view: def.manifest.gallery?.view ?? 'iso' }) : undefined;
+  };
+  async function saveToDesigns() {
+    const name = await prompt('Save to My designs', 'Name', designName || def.manifest.name, 'Save');
+    if (!name) return;
+    try {
+      const d = await saveDesign(id, name, makeProject(def, values, persistentInputs(), name), await currentPicture());
+      designName = d.name;
+      toast(d.versions.length > 1 ? `Saved ${d.name}, version ${d.versions.length}.` : `Saved ${d.name} to My designs.`, 'success');
+    } catch (e) {
+      toast((e as Error).message, 'error');
+    }
+  }
+
+  /** Settings that differ between two sets of values, as label, this and that. */
+  function differences(a: ParamValues, b: ParamValues): [string, string, string][] {
+    const show = (p: (typeof def.params.parameters)[number], v: unknown) => {
+      if (p.type === 'enum') return p.options.find((o) => String(o.value) === String(v))?.label ?? String(v);
+      if (p.type === 'color') return Array.isArray(v) ? `#${(v as number[]).map((x) => x.toString(16).padStart(2, '0')).join('')}` : String(v);
+      if (p.type === 'boolean') return v ? 'on' : 'off';
+      if (typeof v === 'number') return `${Number(v.toFixed(3))}${'unit' in p && p.unit ? ` ${p.unit === 'deg' ? '°' : p.unit}` : ''}`;
+      return String(v ?? '') || '(empty)';
+    };
+    return def.params.parameters
+      .filter((p) => JSON.stringify(a[p.name]) !== JSON.stringify(b[p.name]))
+      .map((p) => [labelOfParam(p), show(p, a[p.name]), show(p, b[p.name])]);
+  }
+
+  async function compare(d: Design, i: number) {
+    const v = d.versions[i]!;
+    const theirs = projectValues(def, v.project);
+    const diff = differences(values, theirs);
+    const c = dialog({ title: `Compare with ${d.name}`, wide: true });
+    const now = await currentPicture();
+    c.body.append(
+      h(
+        'div',
+        { class: 'pf-compare' },
+        h('figure', null, now ? h('img', { src: now, alt: 'Your design now' }) : null, h('figcaption', null, 'Now')),
+        h('figure', null, v.picture ? h('img', { src: v.picture, alt: `${d.name}, saved` }) : null, h('figcaption', null, `${d.name}, ${new Date(v.saved).toLocaleString()}`)),
+      ),
+      diff.length
+        ? h('table', { class: 'pf-compare-table' }, h('thead', null, h('tr', null, h('th', null, 'Setting'), h('th', null, 'Now'), h('th', null, 'Saved'))), h('tbody', null, ...diff.map(([l, x, y]) => h('tr', null, h('td', null, l), h('td', null, x), h('td', null, y)))))
+        : h('p', null, 'The settings are the same.'),
+    );
+    c.footer.append(
+      h('button', { type: 'button', class: 'pf-btn', onclick: () => c.close() }, 'Keep mine'),
+      h(
+        'button',
+        {
+          type: 'button',
+          class: 'pf-btn pf-btn-primary',
+          onclick: () => {
+            c.close();
+            void loadProjectText(JSON.stringify(v.project));
+            designName = d.name;
+          },
+        },
+        'Open the saved one',
+      ),
+    );
+  }
+
+  async function openDesigns() {
+    const list = await listDesigns(id);
+    const d = dialog({ title: 'My designs', wide: true });
+    const render = (items: Design[]) => {
+      if (!items.length) {
+        d.body.replaceChildren(h('p', null, 'Nothing saved yet. Use Save to My designs in the Settings menu; saving again under the same name keeps the earlier version.'));
+        return;
+      }
+      d.body.replaceChildren(
+        h(
+          'ul',
+          { class: 'pf-designs' },
+          ...items.map((x) =>
+            h(
+              'li',
+              { class: 'pf-design' },
+              x.versions[0]?.picture ? h('img', { src: x.versions[0].picture, alt: '' }) : h('span', { class: 'pf-design-blank' }),
+              h(
+                'div',
+                { class: 'pf-design-body' },
+                h('strong', null, x.name),
+                h('small', null, `${new Date(x.versions[0]!.saved).toLocaleString()}${x.versions.length > 1 ? ` · ${x.versions.length} versions` : ''}`),
+                h(
+                  'div',
+                  { class: 'pf-design-actions' },
+                  h(
+                    'button',
+                    {
+                      type: 'button',
+                      class: 'pf-btn pf-btn-small pf-btn-primary',
+                      onclick: () => {
+                        d.close();
+                        designName = x.name;
+                        void loadProjectText(JSON.stringify(x.versions[0]!.project));
+                      },
+                    },
+                    'Open',
+                  ),
+                  h('button', { type: 'button', class: 'pf-btn pf-btn-small', onclick: () => void compare(x, 0) }, 'Compare'),
+                  x.versions.length > 1
+                    ? h(
+                        'select',
+                        {
+                          class: 'pf-select pf-select-small',
+                          'aria-label': `Earlier versions of ${x.name}`,
+                          onchange: (e: Event) => {
+                            const i = Number((e.target as HTMLSelectElement).value);
+                            if (i > 0) void compare(x, i);
+                            (e.target as HTMLSelectElement).value = '0';
+                          },
+                        },
+                        h('option', { value: '0' }, 'Earlier versions…'),
+                        ...x.versions.slice(1).map((v, i) => h('option', { value: String(i + 1) }, new Date(v.saved).toLocaleString())),
+                      )
+                    : null,
+                  h(
+                    'button',
+                    {
+                      type: 'button',
+                      class: 'pf-btn pf-btn-small pf-danger',
+                      'aria-label': `Delete ${x.name}`,
+                      onclick: async () => {
+                        await deleteDesign(x.id);
+                        render(await listDesigns(id));
+                      },
+                    },
+                    'Delete',
+                  ),
+                ),
+              ),
+            ),
+          ),
+        ),
+      );
+    };
+    render(list);
+    d.footer.append(h('button', { type: 'button', class: 'pf-btn', onclick: () => d.close() }, 'Done'));
   }
 
   /* ---------------------------------------------------------------- projects and sharing */
@@ -648,8 +843,57 @@ export function mountModule(target: HTMLElement, def: ModuleDefinition, opts: Mo
   }
 
   async function openProject() {
-    const f = await host.openFile('.json,application/json');
-    if (f) await loadProjectText(new TextDecoder().decode(f.bytes));
+    const f = await host.openFile('.json,application/json,.3mf,.zip');
+    if (!f) return;
+    if (!(await openDesign(f.name, f.bytes))) toast(`${f.name} wasn’t made with Print Factory, so it has no settings to open.`, 'warning');
+  }
+
+  /**
+   * Opens a project file, or the design inside a 3MF or "Everything" zip Print Factory
+   * exported. A design from another generator opens there (through the hub). False when
+   * the file holds no design.
+   */
+  async function openDesign(name: string, bytes: Uint8Array): Promise<boolean> {
+    if (/\.json$/i.test(name)) {
+      await loadProjectText(new TextDecoder().decode(bytes));
+      return true;
+    }
+    if (!/\.(3mf|zip)$/i.test(name)) return false;
+    const made = readMadeWith(bytes);
+    if (!made) return false;
+    if (made.module !== id) {
+      if (!opts.moduleLink) {
+        toast(`${name} was made with another generator (${made.module}).`, 'warning');
+        return true;
+      }
+      // A project that is too big for session storage still sends its settings in the link.
+      if (made.project) openLater(made.project);
+      location.href = `${opts.moduleLink(made.module)}${made.settings ? `?s=${made.settings}` : ''}`;
+      return true;
+    }
+    if (made.project) await loadProjectText(made.project);
+    else if (made.settings) {
+      try {
+        replaceAll(decodeSettings(def, made.settings));
+        toast(`Opened the design in ${name}.`, 'success');
+      } catch (e) {
+        toast((e as Error).message, 'error');
+      }
+    }
+    return true;
+  }
+  /** A project handed over by the hub (My designs) or another generator's drop. */
+  function handedProject(): string | null {
+    try {
+      const handed = sessionStorage.getItem(OPEN_PROJECT);
+      if (handed && (JSON.parse(handed) as { module?: string }).module === id) {
+        sessionStorage.removeItem(OPEN_PROJECT);
+        return handed;
+      }
+    } catch {
+      /* ignore */
+    }
+    return null;
   }
 
   async function share() {
@@ -709,10 +953,26 @@ export function mountModule(target: HTMLElement, def: ModuleDefinition, opts: Mo
     const f = e.dataTransfer?.files?.[0];
     if (!f) return;
     e.preventDefault();
-    if (/\.json$/i.test(f.name)) return loadProjectText(await f.text());
+    if (/\.(json|3mf|zip)$/i.test(f.name) && (await openDesign(f.name, new Uint8Array(await f.arrayBuffer())))) return;
     dropHandlers.forEach((cb) => cb(f));
   });
   const dropHandlers = new Set<(f: File) => void>();
+  // Paste a picture or SVG anywhere outside a text box: it goes where a dropped file would.
+  listen(window, 'paste', (e) => {
+    const ev = e as ClipboardEvent;
+    const t = ev.target as HTMLElement | null;
+    if (ev.defaultPrevented || !dropHandlers.size || t?.closest?.('input,textarea,[contenteditable=""],[contenteditable="true"]')) return;
+    const cb = ev.clipboardData;
+    if (!cb) return;
+    let file = [...cb.items].find((i) => i.kind === 'file' && i.type.startsWith('image/'))?.getAsFile() ?? null;
+    const text = file ? '' : cb.getData('text/plain').trim();
+    if (!file && /^(<\?xml[^>]*>\s*)?<svg[\s>]/i.test(text)) file = new File([text], 'pasted.svg', { type: 'image/svg+xml' });
+    if (!file) return;
+    ev.preventDefault();
+    const named = file.name && file.name !== 'image.png' ? file : new File([file], `pasted.${file.type.split('/')[1]?.replace('svg+xml', 'svg') ?? 'png'}`, { type: file.type });
+    dropHandlers.forEach((h) => h(named));
+    toast('Pasted.', 'success');
+  });
 
   /* ---------------------------------------------------------------- background previews */
   // Their own worker, so a preview never holds up the build on show.
@@ -726,10 +986,18 @@ export function mountModule(target: HTMLElement, def: ModuleDefinition, opts: Mo
     set: (name, v) => change({ [name]: v }),
     setMany: (v) => change(v),
     setInput(key, value, o) {
+      const before = inputs[key];
       if (value === undefined) delete inputs[key];
       else inputs[key] = value;
       if (o?.persist === false) transient.add(key);
       else transient.delete(key);
+      // Choosing, replacing or removing a picture is a step undo can take back.
+      if (o?.persist !== false && before !== value) {
+        history.seal();
+        history.push(snapshot());
+        history.seal();
+        updateHistoryButtons();
+      }
       schedule();
       void saveAutosave(host.storage, def, values, persistentInputs());
     },
@@ -819,13 +1087,15 @@ export function mountModule(target: HTMLElement, def: ModuleDefinition, opts: Mo
   renderExports();
   let teardown: void | (() => void);
   const start = async () => {
-    if (!opts.share) {
+    const handed = handedProject();
+    if (handed) await loadProjectText(handed);
+    else if (!opts.share) {
       const saved = await loadAutosave(host.storage, def);
       if (saved) {
         Object.assign(inputs, saved.inputs);
         values = saved.values;
         history.seal();
-        history.push(values);
+        history.push(snapshot());
         form.update(values);
       }
     }

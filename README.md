@@ -14,6 +14,22 @@ pnpm test:browser # every module in headless Chromium (after pnpm build)
 pnpm new:module my-thing "My Thing"
 ```
 
+## What every generator gets
+
+- A form from its parameters, templates in a picture gallery, section summaries, undo
+  (pictures and imported files included), share links and project files.
+- Printer and filament settings: bed checks, colour-slot warnings, a global fit offset,
+  and filament, weight and time estimates (hover the status line for each colour).
+- Export to 3MF, STL, OBJ, SVG, DXF or one zip; **Make a batch** turns a list or a
+  spreadsheet into one file per line.
+- **My designs** (Settings menu): named designs kept in the browser with earlier
+  versions, compared side by side, and listed on the hub.
+- Drop or open a 3MF Print Factory exported and its design opens again, in the right
+  generator. Paste a picture or SVG anywhere.
+- Installable and offline: a service worker keeps every generator you have opened, and
+  the hub's "Save every generator for offline use" fetches the rest.
+- A Lit from behind view for lithophanes and lamps.
+
 ## What is in it
 
 | Folder | What |
