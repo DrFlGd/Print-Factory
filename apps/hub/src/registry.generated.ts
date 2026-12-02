@@ -27,7 +27,8 @@ import thumb25 from '../../../modules/pen-topper/thumbnail.png';
 import thumb26 from '../../../modules/photo-frame/thumbnail.png';
 import thumb27 from '../../../modules/plant-pot/thumbnail.png';
 import thumb28 from '../../../modules/screw-container/thumbnail.png';
-import thumb29 from '../../../modules/swatch/thumbnail.png';
+import thumb29 from '../../../modules/suncatcher/thumbnail.png';
+import thumb30 from '../../../modules/swatch/thumbnail.png';
 import preset1_0 from '../../../modules/bauble/presets/asanoha.webp';
 import preset1_1 from '../../../modules/bauble/presets/deco-onion.webp';
 import preset1_2 from '../../../modules/bauble/presets/easter-egg.webp';
@@ -393,6 +394,13 @@ import preset28_6 from '../../../modules/screw-container/presets/pill-stack.webp
 import preset28_7 from '../../../modules/screw-container/presets/spice.webp';
 import preset28_8 from '../../../modules/screw-container/presets/square-tub.webp';
 import preset28_9 from '../../../modules/screw-container/presets/tea-tins.webp';
+import preset29_0 from '../../../modules/suncatcher/presets/arch.webp';
+import preset29_1 from '../../../modules/suncatcher/presets/harlequin.webp';
+import preset29_2 from '../../../modules/suncatcher/presets/paint.webp';
+import preset29_3 from '../../../modules/suncatcher/presets/picture.webp';
+import preset29_4 from '../../../modules/suncatcher/presets/resin.webp';
+import preset29_5 from '../../../modules/suncatcher/presets/rose-large.webp';
+import preset29_6 from '../../../modules/suncatcher/presets/rose.webp';
 
 export const modules: ModuleEntry[] = [
   {
@@ -565,8 +573,14 @@ export const modules: ModuleEntry[] = [
     presetThumbnails: { "bottle": preset28_0, "canister": preset28_1, "capsule": preset28_2, "hex-jar": preset28_3, "kitchen-jar": preset28_4, "parts-tower": preset28_5, "pill-stack": preset28_6, "spice": preset28_7, "square-tub": preset28_8, "tea-tins": preset28_9 },
   },
   {
+    manifest: {"id":"suncatcher","name":"Stained-Glass Suncatcher","summary":"Suncatchers and window panels like stained glass: a picture traced into coloured panes, or a rose window or harlequin pattern, held in dark lead lines with a hanging loop, printed in translucent filament or filled with resin.","version":"1.0.0","added":"0.9.0","related":[{"id":"lithophane","name":"Lithophane","why":"photos that appear when lit from behind"}],"engine":"manifold","process":"3d-print","category":"home","tags":["suncatcher","stained glass","window","translucent","multicolour","picture","gift"],"exports":["3mf","stl","zip"],"license":"MIT","backlit":true,"thumbnail":{"preset":"rose","zoom":1.15},"screenshots":["rose","harlequin","arch","resin"]},
+    load: () => import('../../../modules/suncatcher/src/index'),
+    thumbnail: thumb29,
+    presetThumbnails: { "arch": preset29_0, "harlequin": preset29_1, "paint": preset29_2, "picture": preset29_3, "resin": preset29_4, "rose-large": preset29_5, "rose": preset29_6 },
+  },
+  {
     manifest: {"id":"swatch","name":"Filament Swatch","summary":"Swatch cards for every spool, with the name, temperatures and a staircase of layer thicknesses to show how it lets light through, and a fit-test card that tells you the fit offset for Settings.","version":"1.0.0","added":"0.9.0","engine":"manifold","process":"3d-print","category":"mechanical","tags":["filament","swatch","colour","sample","calibration","fit test","tolerance","workshop"],"exports":["3mf","stl","zip"],"license":"MIT","thumbnail":{"preset":"pla-red","zoom":1.2},"screenshots":["pla-red","petg","fit-test"]},
     load: () => import('../../../modules/swatch/src/index'),
-    thumbnail: thumb29,
+    thumbnail: thumb30,
   },
 ];

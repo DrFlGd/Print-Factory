@@ -1,0 +1,9 @@
+[
+  {"id": "rose", "name": "Rose window", "description": "Three rings of petals in a 100 mm circle", "values": {}},
+  {"id": "rose-large", "name": "Great rose", "description": "Five rings, 160 mm across", "values": {"rings": 5, "petals": 12, "size": 160, "glass1": [130, 30, 140], "glass2": [20, 70, 180], "glass3": [240, 170, 20]}},
+  {"id": "harlequin", "name": "Harlequin panel", "description": "Diamonds in a rectangle", "values": {"source": "harlequin", "outline": "rectangle", "size": 120, "aspect": 1.3}},
+  {"id": "arch", "name": "Arched window", "description": "A rose in a church window", "values": {"outline": "arch", "size": 140, "aspect": 1.6, "rings": 4, "petals": 6}},
+  {"id": "paint", "name": "Clear floor to paint", "description": "Harlequin lines on a clear floor, for glass paint", "values": {"source": "harlequin", "outline": "circle", "diamonds": 4, "glass": "floor"}},
+  {"id": "resin", "name": "Lines for resin", "description": "Open cells to fill with tinted resin", "values": {"glass": "open", "rings": 4, "petals": 10, "came": 1.8, "cameHeight": 2.6}},
+  {"id": "picture", "name": "From a picture", "description": "Your picture, traced into panes, in a circle", "values": {"source": "picture", "outline": "circle"}}
+]

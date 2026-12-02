@@ -1,0 +1,17 @@
+{
+  "id": "suncatcher",
+  "name": "Stained-Glass Suncatcher",
+  "summary": "Suncatchers and window panels like stained glass: a picture traced into coloured panes, or a rose window or harlequin pattern, held in dark lead lines with a hanging loop, printed in translucent filament or filled with resin.",
+  "version": "1.0.0",
+  "added": "0.9.0",
+  "related": [{"id": "lithophane", "name": "Lithophane", "why": "photos that appear when lit from behind"}],
+  "engine": "manifold",
+  "process": "3d-print",
+  "category": "home",
+  "tags": ["suncatcher", "stained glass", "window", "translucent", "multicolour", "picture", "gift"],
+  "exports": ["3mf", "stl", "zip"],
+  "license": "MIT",
+  "backlit": true,
+  "thumbnail": { "preset": "rose", "zoom": 1.15 },
+  "screenshots": ["rose", "harlequin", "arch", "resin"]
+}
